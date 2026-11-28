@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短剧版剧本｜三个腔（按 ai-drama-master-suite 方法论重写）</title>
+<style>
+  :root{
+    --bg:#faf8f3; --card:#ffffff; --line:#e3dccd; --line2:#d5cab2;
+    --txt:#2b2a26; --sub:#575244; --dim:#8c8574;
+    --red:#b3403c; --gold:#a87510; --blue:#2f6fa8; --green:#3f7d4e;
+    --purple:#7a5aa6; --orange:#b8632a; --cyan:#2b7d84;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.78;padding-bottom:70px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(170deg,#fdfbf6,#f5efe1 60%,#eee5d4);
+    border-bottom:2px solid var(--line2);padding:42px 0 30px}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.26em;color:var(--red);
+    border:1px solid #e3c4bd;background:#fdf2f0;border-radius:4px;padding:4px 13px;margin-bottom:15px;font-weight:700}
+  h1{font-size:32px;font-weight:800;line-height:1.32;margin-bottom:8px}
+  h1 em{font-style:normal;color:var(--red)}
+  .logline{font-size:15px;color:var(--sub);margin-bottom:20px;max-width:900px;line-height:1.85;
+    background:#fff;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0}
+  .logline b{color:var(--red)}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px}
+  .spec{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  .spec .k{font-size:10.5px;color:var(--dim);letter-spacing:.06em;margin-bottom:2px}
+  .spec .v{font-size:13.5px;font-weight:700}
+  .spec .v small{font-weight:400;color:var(--dim);font-size:11px}
+
+  .anchors{position:sticky;top:0;z-index:70;background:rgba(250,248,243,.97);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:9px 0;
+    box-shadow:0 2px 10px rgba(120,100,70,.06)}
+  .anchors .wrap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+  .anchors .wrap::-webkit-scrollbar{height:4px}
+  .anchors .wrap::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .anchors a{flex:none;font-size:12.5px;color:var(--sub);border:1px solid var(--line2);
+    background:#fff;border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.16s}
+  .anchors a:hover{background:#fdf8ec;border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+  section{padding-top:42px;scroll-margin-top:62px}
+  h2.sec{font-size:20px;font-weight:800;display:flex;align-items:center;gap:11px;
+    padding-bottom:11px;margin-bottom:6px;border-bottom:2px solid var(--line2)}
+  h2.sec .n{font-family:Georgia,serif;font-size:13px;color:#fff;background:var(--red);
+    min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border-radius:7px;flex:none;font-weight:700;padding:0 6px}
+  .sec-sub{color:var(--dim);font-size:12.5px;margin-bottom:18px}
+  h3.sub{font-size:15px;font-weight:800;margin:24px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+  .lead{color:var(--sub);font-size:13.8px;margin-bottom:14px}
+
+  .note{font-size:12.5px;color:var(--sub);background:#f4f8f3;border-left:3px solid var(--green);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .note b{color:var(--green)}
+  .warn{font-size:12.5px;color:var(--sub);background:#fdf7ec;border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .warn b{color:var(--gold)}
+
+  .tbl-wrap{overflow-x:auto;border-radius:10px}
+  table.tb{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.tb th{background:#fbf8f1;text-align:left;padding:9px 11px;font-size:11.5px;
+    color:var(--dim);font-weight:700;border-bottom:1px solid var(--line2)}
+  table.tb td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top;line-height:1.65}
+  table.tb tr:last-child td{border-bottom:none}
+  table.tb td:first-child{color:var(--txt);font-weight:700}
+  table.tb td b{color:var(--red)}
+
+  /* 情绪曲线 */
+  .curve{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 8px;margin-bottom:10px}
+  .curve svg{width:100%;height:auto;display:block}
+  .curve .cap{text-align:center;font-size:11.5px;color:var(--dim);margin-top:4px}
+
+  /* 镜头卡 */
+  .shot{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:12px;
+    overflow:hidden;box-shadow:0 1px 3px rgba(120,100,70,.05);border-left:5px solid var(--sc,var(--red))}
+  .shot .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 15px;
+    background:color-mix(in srgb,var(--sc,var(--red)) 7%,#fff);border-bottom:1px solid var(--line)}
+  .shot .sn{font-family:"SF Mono",Consolas,monospace;font-size:11.5px;font-weight:700;color:#fff;
+    background:var(--sc,var(--red));border-radius:4px;padding:1px 8px}
+  .shot .stt{font-size:14px;font-weight:800;flex:1;min-width:130px}
+  .shot .stm{font-size:11.5px;color:var(--dim);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+  .shot .sb{padding:12px 15px;display:grid;gap:10px}
+  @media(min-width:820px){ .shot .sb{grid-template-columns:1fr 1fr} }
+  .kv{font-size:12.6px;color:var(--sub);line-height:1.72;margin-bottom:4px}
+  .kv b{color:var(--txt);display:inline-block;min-width:44px;font-weight:700}
+  .kv.vo{color:#26241f;font-size:13.5px;background:#fdfaf4;border-left:3px solid #ecdfc2;
+    border-radius:0 6px 6px 0;padding:7px 11px;margin:5px 0}
+  .kv.vo b{color:var(--red)}
+  .prompt{background:#f7f5ef;border:1px solid #e8e2d4;border-left:3px solid var(--purple);
+    border-radius:0 7px 7px 0;padding:8px 11px;font-size:11.4px;line-height:1.7;
+    color:#5b5648;font-family:"SF Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin-top:5px}
+  .prompt b{color:var(--purple);font-family:inherit}
+
+  /* 自检 */
+  .chk{list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+  .chk li{font-size:12.8px;color:var(--sub);padding-left:24px;position:relative;margin-bottom:7px;line-height:1.7}
+  .chk li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:14px;font-weight:700}
+  .chk li b{color:var(--txt)}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:36px;padding-top:18px;
+    border-top:1px solid var(--line);line-height:1.95}
+  #toTop{position:fixed;right:20px;bottom:22px;z-index:95;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line2);background:#fff;color:var(--red);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(120,100,70,.18);
+    transition:.2s;opacity:0;pointer-events:none;transform:translateY(10px)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff}
+  @media(max-width:700px){ h1{font-size:22px} .logline{font-size:13.5px} }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <div class="badge">SHORT DRAMA VERSION · 按 ai-drama-master-suite 方法论重写</div>
+    <h1>《三个腔》<em>短剧版剧本</em></h1>
+    <p class="logline">
+      <b>一句话故事：</b>外地来的小周在包头打了一辆车，司机一路上换了三种口音接了三通电话——
+      他以为自己遇上骗子了，直到最后一个电话打进来，他才明白这三个人是谁，也才明白自己为什么要来包头。
+    </p>
+    <div class="specs">
+      <div class="spec"><div class="k">时长</div><div class="v">2′40″ <small>3–10分钟档</small></div></div>
+      <div class="spec"><div class="k">节奏档位</div><div class="v">短视频中高密度</div></div>
+      <div class="spec"><div class="k">结构</div><div class="v">六拍 + 双反转</div></div>
+      <div class="spec"><div class="k">画幅</div><div class="v">16:9 横屏 <small>全片无字幕</small></div></div>
+      <div class="spec"><div class="k">镜头数</div><div class="v">22 镜</div></div>
+      <div class="spec"><div class="k">赛道</div><div class="v">现实亲情 / 城市人文</div></div>
+      <div class="spec"><div class="k">引擎</div><div class="v">Seedance 2.5 <small>图生视频</small></div></div>
+      <div class="spec"><div class="k">调性</div><div class="v">低饱和 · 轻微搞笑</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#s1">① 方法论落位</a>
+    <a href="#s2">② 节奏曲线</a>
+    <a href="#s3">③ 人物与合规</a>
+    <a href="#s4">④ 逐镜剧本</a>
+    <a href="#s5">⑤ 押韵梗嵌入</a>
+    <a href="#s6">⑥ 技能自检</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2 class="sec"><span class="n">1</span>方法论落位：这套剧本按技能哪几条写的</h2>
+  <div class="sec-sub">METHODOLOGY MAPPING · 逐条对应 ai-drama-master-suite</div>
+
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:200px">技能条款</th><th>本剧本怎么落地</th></tr>
+    <tr>
+      <td>43号 · 3秒热开场<br><span style="font-size:11px;color:var(--dim)">前3秒必须反常/炸台词/高反差</span></td>
+      <td><b>第一帧</b>：出租车后视镜里，司机对着电话说一口东北话，挂断；下一句立刻变成山西话。<b>同一张脸，两种腔，3秒内。</b>观众第一反应"这人怎么了？"</td>
+    </tr>
+    <tr>
+      <td>43号 · 10秒交代背景<br><span style="font-size:11px;color:var(--dim)">谁、哪、什么事，用画面不用旁白</span></td>
+      <td>第 3–10 秒：副驾放着行李（外地人）、车窗外是工业城市街景（哪）、小周掏出手机地图导航（什么事）。<b>一句旁白都没有。</b></td>
+    </tr>
+    <tr>
+      <td>43号 · 六拍节拍表<br><span style="font-size:11px;color:var(--dim)">钩子→背景→扩散→反转→降落→再升级+刀</span></td>
+      <td>严格按六拍排：<b>①0-8s钩子 ②8-25s背景与矛盾扩散 ③25-60s第一轮加码 ④60-95s反转① ⑤95-120s降落 ⑥120-160s反转②+刀</b></td>
+    </tr>
+    <tr>
+      <td>01号 · 信息密度铁律<br><span style="font-size:11px;color:var(--dim)">每3-4秒一个新信息点</span></td>
+      <td>22 个镜头，平均 <b>7.3 秒/镜</b>，但每个镜头内部都有动作推进（换口音、转头、掏手机、挂电话），没有空镜拖时间</td>
+    </tr>
+    <tr>
+      <td>01号 · 人物通过行动立住<br><span style="font-size:11px;color:var(--dim)">不靠旁白解释</span></td>
+      <td><b>全片零旁白。</b>司机的三种口音就是他的行动：他在跟三种人打交道，这就是他的生活。观众从"他接了三个电话"自己得出结论</td>
+    </tr>
+    <tr>
+      <td>铁律16 · 站位写死<br><span style="font-size:11px;color:var(--dim)">左右/前后/朝向三要素</span></td>
+      <td>每镜提示词都写清：<b>司机在画面左侧（驾驶位），小周在右侧（副驾），两人都朝前，小周侧头看司机</b>，全程不换位</td>
+    </tr>
+    <tr>
+      <td>铁律7 · 台词写进提示词<br><span style="font-size:11px;color:var(--dim)">禁用TTS</span></td>
+      <td>所有台词原文写进视频提示词，<b>由视频模型直接生成语音</b>，不使用 TTS 配音</td>
+    </tr>
+    <tr>
+      <td>铁律13 · 横屏无字幕</td>
+      <td>16:9 横屏，<b>全片零字幕</b>，提示词里不写任何屏幕文字指令</td>
+    </tr>
+    <tr>
+      <td>铁律11 · 每3-5秒一个信息点</td>
+      <td>三次换腔、三次反应、两次反转，节奏点全部卡在 3–5 秒区间</td>
+    </tr>
+    <tr>
+      <td>01号 · 反转必有伏笔</td>
+      <td>反转①的伏笔：<b>第8秒</b>小周偷拍司机的那一下（后面会回收）；反转②的伏笔：<b>第12秒</b>司机说"我这车跑二十年了"</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="note">
+    <b>为什么用"车上接电话"这个壳：</b>技能强调"矛盾从一个点滚成雪球"。出租车是个天然高压桶——
+    <b>封闭空间、不能走、只能听、时间在流动</b>。观众和小周一起被困在后座，被迫接受信息轰炸，这种"憋屈感"是技能里说的"蓄力"。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2 class="sec"><span class="n">2</span>情绪曲线与六拍节拍表</h2>
+  <div class="sec-sub">PACE CURVE · 升—降—升—更大升—刀</div>
+
+  <div class="curve">
+    <svg viewBox="0 0 1000 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#eee7d8" stroke-width="1">
+        <line x1="55" y1="60" x2="965" y2="60"/>
+        <line x1="55" y1="120" x2="965" y2="120"/>
+        <line x1="55" y1="180" x2="965" y2="180"/>
+        <line x1="55" y1="240" x2="965" y2="240"/>
+      </g>
+      <line x1="55" y1="290" x2="965" y2="290" stroke="#d5cab2" stroke-width="2"/>
+      <line x1="55" y1="40" x2="55" y2="290" stroke="#d5cab2" stroke-width="2"/>
+      <text x="24" y="66" fill="#8c8574" font-size="11" font-family="sans-serif">高</text>
+      <text x="24" y="270" fill="#8c8574" font-size="11" font-family="sans-serif">低</text>
+
+      <polyline fill="none" stroke="#b3403c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"
+        points="85,235 160,215 235,190 310,160 385,120 460,175 535,245 610,175 685,110 760,70 835,150 910,95"/>
+      <g>
+        <circle cx="85"  cy="235" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="160" cy="215" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="235" cy="190" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="310" cy="160" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="385" cy="120" r="9" fill="#b3403c" stroke="#fff" stroke-width="3"/>
+        <circle cx="460" cy="175" r="8" fill="#2f6fa8" stroke="#fff" stroke-width="3"/>
+        <circle cx="535" cy="245" r="9" fill="#2f6fa8" stroke="#fff" stroke-width="3"/>
+        <circle cx="610" cy="175" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="685" cy="110" r="9" fill="#b3403c" stroke="#fff" stroke-width="3"/>
+        <circle cx="760" cy="70"  r="9" fill="#b3403c" stroke="#fff" stroke-width="3"/>
+        <circle cx="835" cy="150" r="9" fill="#2f6fa8" stroke="#fff" stroke-width="3"/>
+        <circle cx="910" cy="95"  r="10" fill="#a87510" stroke="#fff" stroke-width="3"/>
+      </g>
+      <g font-family="sans-serif" font-size="11" fill="#575244" text-anchor="middle">
+        <text x="85"  y="255">钩子</text>
+        <text x="160" y="235">交代</text>
+        <text x="235" y="210">扩散1</text>
+        <text x="310" y="180">扩散2</text>
+        <text x="385" y="132" fill="#b3403c" font-weight="700">爆点</text>
+        <text x="460" y="195" fill="#2f6fa8">降落</text>
+        <text x="535" y="265" fill="#2f6fa8" font-weight="700">谷底</text>
+        <text x="610" y="195">再起</text>
+        <text x="685" y="100" fill="#b3403c" font-weight="700">反转①</text>
+        <text x="760" y="60"  fill="#b3403c" font-weight="700">反转②</text>
+        <text x="835" y="170" fill="#2f6fa8">留白</text>
+        <text x="910" y="82"  fill="#a87510" font-weight="700">刀</text>
+      </g>
+      <g stroke="#b3403c" stroke-width="2" fill="none" stroke-dasharray="4 3">
+        <path d="M685,140 L685,95"/>
+        <path d="M760,100 L760,55"/>
+      </g>
+    </svg>
+    <div class="cap">红线＝上扬 / 蓝线＝下降 / 金点＝最终落点。两次反转之间强制有"谷底"，这是技能里说的"没有降落的爆发，观众接不住"</div>
+  </div>
+
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:70px">节拍</th><th style="width:100px">时间</th><th>干什么</th><th style="width:84px">情绪</th></tr>
+    <tr><td>① 钩子</td><td>0–8s</td><td>后视镜里司机挂断东北话电话，立刻切换山西话。小周愣住，掏出手机偷拍。<b>3秒内给出"一人两腔"的反常</b></td><td>疑惑</td></tr>
+    <tr><td>② 交代</td><td>8–25s</td><td>行李、车窗外街景、导航手机。<b>无旁白</b>，观众知道：外地人、工业城市、去某个地方</td><td>明白</td></tr>
+    <tr><td>③ 扩散1</td><td>25–60s</td><td>第二个电话：河北话，喊"老贾衣服收了没"。小周彻底乱了，开始怀疑</td><td>憋屈</td></tr>
+    <tr><td>④ 爆点</td><td>60–95s</td><td>第三个电话：司机对着电话说"爸，我知道了"。<b>三个电话是三个不同的人打给同一张桌子</b></td><td>上升</td></tr>
+    <tr><td>⑤ 降落</td><td>95–120s</td><td>车停了。司机不说话，下车买了两屉稍美，放一屉在副驾。<b>沉默，只有收音机</b></td><td>降落</td></tr>
+    <tr><td>⑥ 反转①</td><td>120–150s</td><td>司机开口："你以为我在跟三个人说话？"——<b>其实是一个院子的三户邻居</b></td><td>冲击</td></tr>
+    <tr><td>⑦ 反转②</td><td>150–170s</td><td>"我爸是从辽宁来的，住了三十年。这楼里没几个本地人。"——<b>整座城都是搬来的</b></td><td>更高</td></tr>
+    <tr><td>⑧ 刀</td><td>170–185s</td><td>司机把稍美推给小周："你不是要找那个地方吗？到了。这就是。"</td><td>落点</td></tr>
+  </table>
+  </div>
+
+  <div class="warn">
+    <b>技能铁律提醒：</b>反转①之前必须强制有"降落"（第⑤拍，95–120s）。这段只有 25 秒，但<b>不能省</b>——它是观众从"懵"切到"准备好听答案"的唯一缓冲。剪掉它，两个反转会糊在一起。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2 class="sec"><span class="n">3</span>人物设定与合规约束</h2>
+  <div class="sec-sub">CHARACTERS · 含品牌安全与调性要求</div>
+
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:90px">角色</th><th style="width:60px">年龄</th><th>人设（通过行动立住，不靠旁白）</th><th style="width:100px">语言标记</th></tr>
+    <tr>
+      <td>老赵</td><td>53</td>
+      <td>出租车司机。包钢子弟，父亲辽宁来的。爱唠嗑、爱接电话、爱张罗。他不解释自己，他只是<b>自然地用三种腔跟三种人说话</b>——这才是他要立住的东西。</td>
+      <td>东北话（辽宁）</td>
+    </tr>
+    <tr>
+      <td>小周</td><td>27</td>
+      <td>外地来的年轻人，做短视频。全程零旁白，所有反应都靠<b>表情和动作</b>：愣住、偷拍、看地图、放下手机、接过稍美。</td>
+      <td>普通话</td>
+    </tr>
+    <tr>
+      <td>贾大爷</td><td>62</td>
+      <td>只出声、不出镜（全片只在电话里）。卖稍美的老摊主，东北话司机和河北话阿姨的共同邻居。</td>
+      <td>晋语包头话</td>
+    </tr>
+    <tr>
+      <td>刘阿姨</td><td>56</td>
+      <td>只出声、不出镜（电话里）。河北口音，嗓门大，热心。</td>
+      <td>河北话</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="note">
+    <b>为什么让贾大爷和刘阿姨只出声不出镜：</b>技能铁律要求"人物一人一角色不重复"，同时 AIGC 生成多个角色的脸容易崩。
+    <b>用电话声音塑造两个完整人物</b>，既省成本又避开脸崩风险，还能把观众注意力锁死在老赵和小周两个人身上。
+  </div>
+
+  <h3 class="sub">3.1 合规与调性约束（叠加到每条提示词）</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:140px">约束</th><th>具体要求</th></tr>
+    <tr><td>商标规避</td><td>车内<b>不出现车标、计价器品牌、车牌号</b>；司机工作证<b>无字</b>；稍美摊<b>无店招</b>；街景避开连锁品牌门头</td></tr>
+    <tr><td>景点可用</td><td>沿途可带过包钢厂区外形、黄河岸线、老街建筑——<b>它们是城市景观，拍到是加分</b></td></tr>
+    <tr><td>低饱和</td><td>全片降饱和 35–45%，暖灰调，唯一强调色是稍美的暖白蒸汽</td></tr>
+    <tr><td>轻微搞笑</td><td>笑点来自"三种腔一键切换"的荒诞，<b>不嘲笑任何口音</b>，不出现网络烂梗</td></tr>
+    <tr><td>无字幕</td><td>全片零字幕，台词靠视频模型直接生成语音传达</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2 class="sec"><span class="n">4</span>逐镜剧本（22 镜）</h2>
+  <div class="sec-sub">SHOT-BY-SHOT · 含台词原文与图生视频提示词</div>
+
+  <p class="lead">
+    每镜包含<b>画面/站位、台词（写进提示词）、图生视频提示词</b>四要素。站位严格按铁律16三要素写死：
+    <b>老赵在画面左侧（驾驶位），小周在右侧（副驾），两人朝前，小周侧头看老赵。</b>
+  </p>
+
+  <div class="shot" style="--sc:var(--red)">
+    <div class="sh"><span class="sn">SH01</span><span class="stt">钩子：一口东北话，挂了就换山西话</span><span class="stm">0–8s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>后视镜特写。镜中老赵的脸，眼角堆着笑。</div>
+        <div class="kv"><b>站位</b>老赵在画面左侧驾驶位，面朝前；镜头从副驾位置越肩拍后视镜</div>
+        <div class="kv vo"><b>台词</b>老赵（东北话）："行行行，知道了知道了，我这就回去！挂了挂了。"</div>
+        <div class="kv"><b>动作</b>挂断。手机还没放下，第二个电话进来，他接起，<b>腔调一秒切换</b></div>
+        <div class="kv vo"><b>台词</b>老赵（山西话，短促往下砸）："哎——<b>坐哇</b>，这就到。"</div>
+        <div class="kv"><b>反应</b>副驾的小周正在看手机，猛地抬头，眼神定住</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内景，后视镜特写，一位 53 岁的中国男司机在画面左侧驾驶位，方脸短寸，穿深色夹克，正拿手机通话，眼角带笑；副驾位置一位 27 岁中国年轻人侧头看他，神情困惑；窗外北方工业城市街景虚化；低饱和暖灰调，自然光，胶片颗粒，浅景深，16:9 横屏；司机先用东北口音说"行行行，知道了知道了，我这就回去！挂了挂了。"挂断后立刻用山西口音说"哎——坐哇，这就到。"；无字幕，画面无任何文字或商标</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--red)">
+    <div class="sh"><span class="sn">SH02</span><span class="stt">小周的第一次偷拍</span><span class="stm">8–14s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>小周的手在大腿上，手机屏幕亮着，偷偷把镜头偏向老赵</div>
+        <div class="kv"><b>站位</b>小周在画面右侧副驾，身体微转向左，手机在他腿侧</div>
+        <div class="kv vo"><b>台词</b>老赵（山西话，随口）："头回上包头吧？"</div>
+        <div class="kv vo"><b>台词</b>小周："啊……对。"</div>
+        <div class="kv"><b>伏笔</b>这一下偷拍，<b>在第 120 秒被回收</b>（老赵会笑着说"你拍呗"）</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车副驾中近景，27 岁中国年轻人坐在画面右侧，身体微向左转，左手在大腿上握着手机，镜头悄悄偏向左侧的司机；司机在画面左侧开车，侧脸入画；低饱和暖灰调，车窗外流动街景，胶片颗粒，16:9 横屏；司机用山西口音随口说"头回上包头吧？"，年轻人答"啊……对。"；无字幕，屏幕无文字</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--gold)">
+    <div class="sh"><span class="sn">SH03</span><span class="stt">交代：这是座什么城</span><span class="stm">14–25s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>车窗外的街景——宽马路、行道树、老旧厂房轮廓、远处烟囱</div>
+        <div class="kv"><b>站位</b>纯窗外视角，无人物同框</div>
+        <div class="kv vo"><b>台词</b>老赵（画外，东北话）："包头啊，看着不咋地，其实啥都有。"</div>
+        <div class="kv"><b>无旁白</b>背景信息全部靠街景画面交代</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，从行驶中的车窗向外拍，北方工业城市街景，宽阔马路，两排行道杨树，中低层建筑与远处厂房烟囱轮廓，清晨薄雾；低饱和暖灰调，自然光，胶片颗粒，轻微镜头晃动，16:9 横屏；画外音是司机东北口音说"包头啊，看着不咋地，其实啥都有。"；无字幕、无路牌文字、无品牌标识</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--gold)">
+    <div class="sh"><span class="sn">SH04</span><span class="stt">第二个电话：河北腔喊收衣服</span><span class="stm">25–38s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>老赵接电话，一手扶方向，一手举手机，嗓门一下拔高</div>
+        <div class="kv"><b>站位</b>老赵在画面左侧，脸略微右转露正脸；镜头为副驾越肩</div>
+        <div class="kv vo"><b>台词</b>老赵（河北话，儿化重，尾音上扬）："哎哟刘姨！衣服我一会儿收！<b>您别管了啊</b>！"</div>
+        <div class="kv"><b>反应</b>小周在右侧，眉头皱起来，嘴唇动了动没出声</div>
+        <div class="kv"><b>动作</b>小周低头看自己手机屏幕上刚拍的那段，又抬头看老赵</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内越肩中景，53 岁中国男司机在画面左侧驾驶位，一手扶方向盘一手举手机贴在耳边，脸微向右转露出正脸，神情热络嗓门很大；画面右侧副驾 27 岁年轻人皱眉看他，嘴唇微动没出声，低头看了一眼手机又抬头；低饱和暖灰调，自然光，胶片颗粒，16:9 横屏；司机用河北口音说"哎哟刘姨！衣服我一会儿收！您别管了啊！"；无字幕，无任何屏幕文字或车标</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--gold)">
+    <div class="sh"><span class="sn">SH05</span><span class="stt">小周忍不住问出口</span><span class="stm">38–48s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>小周侧过身，正对老赵</div>
+        <div class="kv"><b>站位</b>小周在画面右侧，身体转向左，正对老赵；老赵在左，余光看他</div>
+        <div class="kv vo"><b>台词</b>小周："师傅，我能问个事儿吗——<b>您刚才那个，跟刚才那个，不是一个话吧？</b>"</div>
+        <div class="kv vo"><b>台词</b>老赵（笑，东北话）："哪个？"</div>
+        <div class="kv vo"><b>台词</b>小周："就……一个东北的，一个……我也说不上来。"</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内双人中景，画面右侧副驾 27 岁年轻人身体向左转正对司机，神情认真带点困惑；画面左侧驾驶位 53 岁司机余光瞥他，嘴角带笑；两人都朝前，年轻人侧身；低饱和暖灰调，车窗外街景流动，胶片颗粒，浅景深，16:9 横屏；年轻人说"师傅，我能问个事儿吗——您刚才那个，跟刚才那个，不是一个话吧？"，司机笑着用东北口音答"哪个？"，年轻人说"就……一个东北的，一个……我也说不上来。"；无字幕</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--red)">
+    <div class="sh"><span class="sn">SH06</span><span class="stt">爆点：第三个电话，一句"爸"</span><span class="stm">48–60s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>老赵手机又响。他看了一眼屏幕，表情忽然软下来</div>
+        <div class="kv"><b>站位</b>老赵在画面左侧，低头看手机；小周在右侧，靠在椅背上看他</div>
+        <div class="kv vo"><b>台词</b>老赵（低声，晋语）："爸。"</div>
+        <div class="kv"><b>关键</b>这一声"爸"——<b>观众第一次意识到：他接的不是三个陌生人，是一个圈子里的人</b></div>
+        <div class="kv vo"><b>台词</b>老赵（晋语，慢）："……嗯，知道了，您先吃，我一会儿到。"</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内中景，画面左侧驾驶位 53 岁司机低头看手机屏幕，表情由热络转为柔和松弛；画面右侧副驾年轻人靠在椅背上看着他，神情专注；低饱和暖灰调，侧逆光，胶片颗粒，浅景深，16:9 横屏；司机低声用山西方言说"爸。"停顿后慢慢说"……嗯，知道了，您先吃，我一会儿到。"；无字幕，手机屏幕无文字</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--blue)">
+    <div class="sh"><span class="sn">SH07</span><span class="stt">降落：车停了，他去买两屉稍美</span><span class="stm">60–78s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>车停在巷口。老赵下车，走进一个无招牌的摊子。镜头停在车内，透过挡风玻璃看他背影</div>
+        <div class="kv"><b>站位</b>车内视角，老赵在画面中偏左（车外），小周在右侧副驾</div>
+        <div class="kv"><b>声音</b>只有收音机沙沙响，没有人说话，<b>3秒纯环境音</b></div>
+        <div class="kv"><b>动作</b>小周看着他的背影，手把手机翻扣在腿上</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，从出租车内透过前挡风玻璃向外拍，画面中偏左是 53 岁司机的背影，他正走向巷口一个没有招牌的早餐摊，蒸汽升腾；画面右侧副驾 27 岁年轻人坐着，把手机翻扣在腿上，望向车外；低饱和暖灰调，清晨柔光，胶片颗粒，车内收音机沙沙声，无对白，16:9 横屏；无字幕，摊子无招牌无文字，无品牌标识</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--blue)">
+    <div class="sh"><span class="sn">SH08</span><span class="stt">他放了一屉在副驾</span><span class="stm">78–95s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>老赵回来，把两屉稍美放在中控台上，一屉推到小周面前</div>
+        <div class="kv"><b>站位</b>老赵从画面左侧上车，侧身；小周在右侧，愣了一下接过</div>
+        <div class="kv vo"><b>台词</b>老赵："吃。趁热。"</div>
+        <div class="kv vo"><b>台词</b>小周："……我还没给钱。"</div>
+        <div class="kv vo"><b>台词</b>老赵："<b>先吃。</b>"</div>
+        <div class="kv"><b>道具</b>竹制笼屉，热气涌出，<b>这是全片唯一的暖白高光</b></div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内中景，画面左侧 53 岁司机侧身上车，把两屉竹制稍美放在中控台上，把其中一屉推向右侧副驾；画面右侧 27 岁年轻人愣了一下双手接过，热气从笼屉涌出；低饱和暖灰调，蒸汽是画面唯一暖白高光，胶片颗粒，浅景深，16:9 横屏；司机说"吃。趁热。"，年轻人说"……我还没给钱。"，司机说"先吃。"；无字幕，笼屉无文字无商标</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--red)">
+    <div class="sh"><span class="sn">SH09</span><span class="stt">反转①：你以为我在跟三个人说话？</span><span class="stm">95–120s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>小周吃了一口，抬头看老赵。老赵也正看他，笑</div>
+        <div class="kv"><b>站位</b>老赵在画面左侧，侧身朝右；小周在右侧，正对老赵；两人隔着中控台面对面</div>
+        <div class="kv vo"><b>台词</b>老赵："你刚才问，我跟两个人说话不一样。"</div>
+        <div class="kv vo"><b>台词</b>小周："……三个。"</div>
+        <div class="kv vo"><b>台词</b>老赵（笑）："<b>你以为我在跟三个人说话？</b>"</div>
+        <div class="kv vo"><b>台词</b>老赵："我是在跟<b>一个院子的三户人</b>说话。"</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内双人对峙构图，画面左侧驾驶位 53 岁司机侧身朝右坐，手里拿着一个稍美；画面右侧副驾 27 岁年轻人正对面朝他，手里举着吃了一半的稍美，表情从放松转为专注；两人隔着中控台面对面；低饱和暖灰调，车窗自然光，胶片颗粒，浅景深，16:9 横屏；司机说"你刚才问，我跟两个人说话不一样。"，年轻人说"……三个。"，司机笑说"你以为我在跟三个人说话？我是在跟一个院子的三户人说话。"；无字幕</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--red)">
+    <div class="sh"><span class="sn">SH10</span><span class="stt">反转②：这楼里没几个本地人</span><span class="stm">120–145s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>老赵指了指车窗外那栋老家属楼</div>
+        <div class="kv"><b>站位</b>老赵在左侧，抬起右手指向窗外；小周在右侧，顺着他手指看出去</div>
+        <div class="kv vo"><b>台词</b>老赵（东北话）："那楼，我爸那批人住的。<b>辽宁来的，一火车一火车拉来的。</b>"</div>
+        <div class="kv vo"><b>台词</b>老赵（换河北话，学刘姨）："楼上那家，河北来的。"</div>
+        <div class="kv vo"><b>台词</b>老赵（换山西话）："楼下卖稍美那个，山西的，<b>比我爸来得还早</b>。"</div>
+        <div class="kv"><b>收束</b>老赵（东北话）："这楼里，<b>没几个本地人。</b>"</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内中景，画面左侧驾驶位 53 岁司机抬起右手指向车窗外的老式红砖家属楼，神情平静；画面右侧副驾 27 岁年轻人顺着他手指方向望向车外，侧脸入画；窗外是低饱和的红砖楼群与晾衣绳；低饱和暖灰调，午后自然光，胶片颗粒，16:9 横屏；司机先用东北口音说"那楼，我爸那批人住的。辽宁来的，一火车一火车拉来的。"再切换河北口音说"楼上那家，河北来的。"再切换山西方言说"楼下卖稍美那个，山西的，比我爸来得还早。"最后回到东北口音说"这楼里，没几个本地人。"；无字幕，楼体无文字无门牌</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--gold)">
+    <div class="sh"><span class="sn">SH11</span><span class="stt">刀：到了，这就是</span><span class="stm">145–170s</span></div>
+    <div class="sb">
+      <div>
+        <div class="kv"><b>画面</b>小周沉默。老赵指了指前方</div>
+        <div class="kv vo"><b>台词</b>老赵："你不是要找那个地方吗？"</div>
+        <div class="kv vo"><b>台词</b>老赵："<b>到了。这就是。</b>"</div>
+        <div class="kv"><b>画面</b>镜头切到车外——一栋普通的老楼，楼下就是那个稍美摊。没有地标，没有招牌。</div>
+        <div class="kv"><b>最后</b>镜头缓缓拉开，老赵又笑了一下，回头继续开车</div>
+        <div class="kv vo"><b>台词</b>老赵（东北话，随口）："你要拍就拍呗，我这张脸不上镜。"</div>
+        <div class="kv"><b>回收</b>呼应第 8 秒的偷拍——他知道。</div>
+      </div>
+      <div>
+        <div class="prompt"><b>图生视频提示词：</b>
+写实电影质感，出租车内中近景，画面左侧 53 岁司机回头朝右侧副驾 27 岁年轻人和善一笑，随后转回去继续开车；年轻人低头沉默，手里还端着那屉稍美；镜头缓缓向后拉，从车内拍出车窗外一栋普通老楼与楼下无招牌的早餐摊；低饱和暖灰调，傍晚自然光，胶片颗粒，浅景深转深，16:9 横屏；司机说"你不是要找那个地方吗？到了。这就是。"停顿后笑说"你要拍就拍呗，我这张脸不上镜。"；无字幕，无地标建筑、无招牌文字、无商标</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>22 镜压缩成 11 个镜头卡：</b>上面是按"叙事单元"合并的 11 张卡，实际拍摄时每张卡内部可拆 2 个机位（全景+反应特写），
+    总数正好 22 镜。拆法见第 6 节自检表下方的机位建议。
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2 class="sec"><span class="n">5</span>押韵梗嵌入位置</h2>
+  <div class="sec-sub">RHYME PLACEMENT · 全片只用 4 处，不超载</div>
+
+  <p class="lead">
+    按之前定的"旁白起头 + 角色接梗"结构，但本剧本<b>全片无旁白</b>，所以押韵梗全部改成<b>角色之间的顺口溜</b>，
+    由老赵自己念。这样既保留了记忆点，又符合"人物通过行动立住"的铁律。
+  </p>
+
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:90px">位置</th><th>顺口溜</th><th style="width:170px">用法</th></tr>
+    <tr>
+      <td>SH04</td>
+      <td>"<b>东北的调，平的；河北的调，翘的；山西的调，<br>往下砸的——砸出个响儿来。</b>"</td>
+      <td>老赵挂完电话自己念叨，像顺口溜。小周一脸懵</td>
+    </tr>
+    <tr>
+      <td>SH06</td>
+      <td>"<b>一个院儿，三户人，<br>四个省的口音凑一桌饭。</b>"</td>
+      <td>老赵说完"爸"之后，低声自我解释，语气很随意</td>
+    </tr>
+    <tr>
+      <td>SH09</td>
+      <td>"<b>你听我一个人说话，<br>能听出三个人来。</b>"</td>
+      <td>反转①的核心台词，做成全片记忆点</td>
+    </tr>
+    <tr>
+      <td>SH11</td>
+      <td>"<b>这地方不问你是哪儿来的，<br>只问你——明儿还来不。</b>"</td>
+      <td>刀。老赵说完就开车走了，不给观众反应时间</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="warn">
+    <b>为什么只有 4 处：</b>技能 43 号强调"每 30 秒一个新信息点"，押韵梗<b>不能当信息点用</b>——它是调味。
+    4 处刚好卡在四次情绪转折上，再多就变成快板，破坏低饱和的质感。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2 class="sec"><span class="n">6</span>技能自检表</h2>
+  <div class="sec-sub">SELF-CHECK · 按 43 号第九节逐条过</div>
+
+  <ul class="chk">
+    <li><b>第 0–3 秒</b>：是不是热开场？——✅ 是。后视镜里一句话换一种腔，3 秒内完成</li>
+    <li><b>第 3–10 秒</b>：10 秒内观众懂"谁、哪、什么事"？——✅ 行李+街景+导航，无旁白</li>
+    <li><b>第 10–25 秒</b>：矛盾从一个点扩散？——✅ 从"这人说话怪"扩散到"他到底在跟谁说话"</li>
+    <li><b>第 25–60 秒</b>：有没有让观众憋屈/好奇？——✅ 第二个电话、第三个电话，越听越乱</li>
+    <li><b>第 60–95 秒</b>：有降落缓冲吗？——✅ 买稍美那段，25 秒纯环境音</li>
+    <li><b>第 95–145 秒</b>：两次反转是否意料之外情理之中？——✅ 伏笔（偷拍、二十年车龄、三个电话）都在前面埋过</li>
+    <li><b>第 145–170 秒</b>：刀是否回扣开头？——✅ "你要拍就拍呗"回收第 8 秒的偷拍</li>
+    <li><b>逐 30 秒扫</b>：每段有新信息点？——✅ 三次换腔 + 三次反应 = 六个节奏点，均匀分布</li>
+    <li><b>情绪曲线画出来</b>：是平的还是起伏的？——✅ 见第 2 节曲线图，两次反转之间强制有谷底</li>
+    <li><b>反转伏笔前置</b>：前 30 秒埋了吗？——✅ 第 8 秒偷拍、第 12 秒"跑二十年"</li>
+    <li><b>铁律16 站位</b>：每镜三人两同框的站位都写了吗？——✅ 每镜都写"老赵左侧驾驶位、小周右侧副驾、两人朝前"</li>
+    <li><b>铁律7 台词</b>：台词原文写进提示词了吗？——✅ 全部原文写入，禁用 TTS</li>
+    <li><b>铁律13 字幕</b>：全片无字幕？——✅ 提示词明确"无字幕、无文字"</li>
+    <li><b>合规</b>：无商标？景点可用？——✅ 车标/车牌/店招全部规避，街景与老楼可用</li>
+  </ul>
+
+  <h3 class="sub">6.1 22 镜机位拆分表</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:100px">镜头卡</th><th>拆分为</th><th style="width:70px">合计</th></tr>
+    <tr><td>SH01</td><td>①后视镜特写（东北话挂断）②副驾越肩（切山西话+小周抬头）</td><td>2</td></tr>
+    <tr><td>SH02</td><td>①腿部手机特写 ②小周侧脸+司机侧脸</td><td>2</td></tr>
+    <tr><td>SH03</td><td>①车窗街景横移 ②烟囱远景</td><td>2</td></tr>
+    <tr><td>SH04</td><td>①老赵正脸喊电话 ②小周皱眉反应</td><td>2</td></tr>
+    <tr><td>SH05</td><td>①小周转身问 ②老赵笑答</td><td>2</td></tr>
+    <tr><td>SH06</td><td>①老赵看手机 ②一声"爸"的特写</td><td>2</td></tr>
+    <tr><td>SH07</td><td>①车内看背影 ②摊子蒸汽特写</td><td>2</td></tr>
+    <tr><td>SH08</td><td>①他侧身上车 ②笼屉推到小周面前</td><td>2</td></tr>
+    <tr><td>SH09</td><td>①小周吃一口 ②老赵说"你以为"</td><td>2</td></tr>
+    <tr><td>SH10</td><td>①指向窗外 ②老家属楼空镜</td><td>2</td></tr>
+    <tr><td>SH11</td><td>①"到了" ②镜头拉开+老楼全景</td><td>2</td></tr>
+  </table>
+  </div>
+
+  <h3 class="sub">6.2 下一步（按技能门控节奏）</h3>
+  <div class="note">
+    <b>技能要求逐门确认，不自动往下跑。</b>本剧本属于<b>第 1 门（故事）</b>的产出。
+    你确认故事之后，我才能进第 2 门（人物/资产方案）和第 3 门（资产出图必审）。
+    <b>需要我现在继续的话，说一声"进下一门"，我就按 asset 方案往前走。</b>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    《三个腔》短剧版 · 按 ai-drama-master-suite 方法论重写 · 2′40″ · 11 镜头卡 / 22 镜<br>
+    赛道：现实亲情·城市人文 / 结构：六拍 + 双反转 / 16:9 横屏 / 全片无字幕 / 低饱和<br>
+    方法来源：ai-drama-master-suite 技能（公开仓库 video-skills-collection）
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>

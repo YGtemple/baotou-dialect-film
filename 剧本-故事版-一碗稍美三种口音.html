@@ -1,0 +1,582 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>故事版剧本｜一碗稍美里的三种口音</title>
+<style>
+  :root{
+    --bg:#faf8f3; --card:#ffffff; --line:#e3dccd; --line2:#d5cab2;
+    --txt:#2b2a26; --sub:#575244; --dim:#8c8574;
+    --red:#b3403c; --gold:#a87510; --blue:#2f6fa8; --green:#3f7d4e;
+    --purple:#7a5aa6; --orange:#b8632a; --cyan:#2b7d84;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.78;padding-bottom:70px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(170deg,#fdfbf6,#f5efe1 60%,#eee5d4);
+    border-bottom:2px solid var(--line2);padding:42px 0 30px}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--red);
+    border:1px solid #e3c4bd;background:#fdf2f0;border-radius:4px;padding:4px 13px;margin-bottom:15px;font-weight:700}
+  h1{font-size:31px;font-weight:800;line-height:1.35;margin-bottom:8px}
+  h1 em{font-style:normal;color:var(--red)}
+  .logline{font-size:15.5px;color:var(--sub);margin-bottom:20px;max-width:800px;line-height:1.8;
+    background:#fff;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0}
+  .logline b{color:var(--red)}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+  .spec{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  .spec .k{font-size:10.5px;color:var(--dim);letter-spacing:.06em;margin-bottom:2px}
+  .spec .v{font-size:13.5px;font-weight:700}
+  .spec .v small{font-weight:400;color:var(--dim);font-size:11px}
+
+  .anchors{position:sticky;top:0;z-index:70;background:rgba(250,248,243,.97);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:9px 0;
+    box-shadow:0 2px 10px rgba(120,100,70,.06)}
+  .anchors .wrap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+  .anchors .wrap::-webkit-scrollbar{height:4px}
+  .anchors .wrap::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .anchors a{flex:none;font-size:12.5px;color:var(--sub);border:1px solid var(--line2);
+    background:#fff;border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.16s}
+  .anchors a:hover{background:#fdf8ec;border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+  section{padding-top:42px;scroll-margin-top:62px}
+  h2.sec{font-size:20px;font-weight:800;display:flex;align-items:center;gap:11px;
+    padding-bottom:11px;margin-bottom:6px;border-bottom:2px solid var(--line2)}
+  h2.sec .n{font-family:Georgia,serif;font-size:13px;color:#fff;background:var(--red);
+    min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border-radius:7px;flex:none;font-weight:700;padding:0 6px}
+  .sec-sub{color:var(--dim);font-size:12.5px;margin-bottom:18px}
+  h3.sub{font-size:15px;font-weight:800;margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+  .lead{color:var(--sub);font-size:13.8px;margin-bottom:14px}
+
+  .note{font-size:12.5px;color:var(--sub);background:#f4f8f3;border-left:3px solid var(--green);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .note b{color:var(--green)}
+  .warn{font-size:12.5px;color:var(--sub);background:#fdf7ec;border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .warn b{color:var(--gold)}
+
+  /* 对比表 */
+  table.tb{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.tb th{background:#fbf8f1;text-align:left;padding:9px 11px;font-size:11.5px;
+    color:var(--dim);font-weight:700;border-bottom:1px solid var(--line2)}
+  table.tb td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top;line-height:1.65}
+  table.tb tr:last-child td{border-bottom:none}
+  table.tb td:first-child{color:var(--txt);font-weight:700;white-space:nowrap}
+  table.tb td b{color:var(--red)}
+
+  /* 场景表 */
+  .scene{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:12px;
+    overflow:hidden;box-shadow:0 1px 3px rgba(120,100,70,.05)}
+  .scene .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 15px;
+    background:var(--sc,#fbf8f1);border-bottom:1px solid var(--line)}
+  .scene .sn{font-family:Georgia,serif;font-size:12px;font-weight:700;background:#fff;
+    border-radius:5px;padding:1px 9px;color:var(--sc2,var(--blue));border:1px solid var(--line2)}
+  .scene .st{font-size:14px;font-weight:800;flex:1;min-width:130px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .scene .sd{font-size:11.5px;color:#fff;opacity:.92;background:rgba(0,0,0,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .scene .sb{padding:12px 15px;font-size:13px;color:var(--sub);line-height:1.78}
+  .scene .sb .kv{margin-bottom:5px}
+  .scene .sb .kv b{color:var(--txt);font-weight:700;display:inline-block;min-width:62px}
+
+  /* 对白 */
+  .dlg{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(120,100,70,.05)}
+  .dlg .dh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+  .dlg .where{font-size:11px;color:var(--dim);background:#f6f2e8;border-radius:4px;padding:1px 8px;font-family:Consolas,monospace}
+  .dlg .who{font-size:13.5px;font-weight:800;color:var(--red)}
+  .line{font-size:14.5px;line-height:1.85;color:#26241f;padding:7px 12px;margin-bottom:6px;
+    background:#fdfaf4;border-left:3px solid #ecdfc2;border-radius:0 6px 6px 0}
+  .line b{color:var(--red)}
+  .line em{font-style:normal;color:var(--dim);font-size:12px}
+  .act{font-size:12.5px;color:var(--dim);line-height:1.7;margin:6px 0;padding-left:12px;
+    border-left:2px dotted var(--line2);font-style:italic}
+  .look{font-size:12px;color:var(--purple);background:#f7f4fb;border-radius:5px;padding:5px 10px;line-height:1.65;margin-top:7px}
+  .look b{color:var(--purple)}
+
+  /* 旁白统计卡 */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px;text-align:center}
+  .stat .big{font-size:24px;font-weight:800;color:var(--red);line-height:1.2;font-family:Georgia,serif}
+  .stat .lb{font-size:11.5px;color:var(--dim);margin-top:3px}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:36px;padding-top:18px;
+    border-top:1px solid var(--line);line-height:1.95}
+
+  #toTop{position:fixed;right:20px;bottom:22px;z-index:95;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line2);background:#fff;color:var(--red);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(120,100,70,.18);
+    transition:.2s;opacity:0;pointer-events:none;transform:translateY(10px)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff}
+
+  @media(max-width:700px){
+    h1{font-size:22px} .logline{font-size:13.5px}
+    .line{font-size:13.5px}
+    .scene .st{font-size:13px}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <div class="badge">STORY VERSION · 少旁白 · 强叙事</div>
+    <h1>《一碗稍美里的<em>三种口音</em>》</h1>
+    <p class="logline">
+      <b>一句话故事：</b>东河卖稍美的贾大爷，做了四十年早点。一个雨天的早上，一个操普通话的年轻人来吃早点，
+      掏出手机对着他拍了三段视频——大爷说本地话、楼上的阿姨说河北话、开出租的师傅说东北话。
+      年轻人愣住了：<b>同一个包头，怎么三张嘴三种腔？</b>
+    </p>
+    <div class="specs">
+      <div class="spec"><div class="k">时长</div><div class="v">4′30″ <small>（3–5 分钟）</small></div></div>
+      <div class="spec"><div class="k">旁白字数</div><div class="v">≈280 字 <small>占比 27%</small></div></div>
+      <div class="spec"><div class="k">对白场景</div><div class="v">7 场 <small>情景剧结构</small></div></div>
+      <div class="spec"><div class="k">画幅</div><div class="v">16:9 横屏 <small>16:9 兼容</small></div></div>
+      <div class="spec"><div class="k">台词密度</div><div class="v">≈920 字 <small>全片对白</small></div></div>
+      <div class="spec"><div class="k">核心道具</div><div class="v">一屉稍美 · 一部手机</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#s1">① 改造逻辑</a>
+    <a href="#s2">② 人物小传</a>
+    <a href="#s3">③ 场景大纲</a>
+    <a href="#s4">④ 分场剧本</a>
+    <a href="#s5">⑤ 旁白留白表</a>
+    <a href="#s6">⑥ 视听方案</a>
+    <a href="#s7">⑦ 制作调整</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2 class="sec"><span class="n">1</span>为什么这样改：从"讲述"到"发生"</h2>
+  <div class="sec-sub">THE SHIFT · 同一题材的两种叙事基因</div>
+
+  <p class="lead">原版是<b>知识讲述型</b>：旁白带路，画面配合。故事版要反着来——<b>让事情先发生，道理最后才被说出来</b>。观众先被人物吸引，知识是"看出来的"，不是"听出来的"。</p>
+
+  <table class="tb">
+    <tr><th style="width:110px">维度</th><th>原版（知识讲述）</th><th>故事版（少旁白）</th></tr>
+    <tr><td>叙事驱动</td><td>旁白推理：我说给你听</td><td><b>人物行动</b>：年轻人自己撞上这件事</td></tr>
+    <tr><td>旁白占比</td><td>100%（1054 字）</td><td><b>27%（约 280 字）</b>，只在关键节点出现</td></tr>
+    <tr><td>信息传递</td><td>数据 + 解释</td><td><b>对白 + 场景</b>，数据只出现 1 次（镜子/电视新闻）</td></tr>
+    <tr><td>观众身份</td><td>学生（被科普）</td><td><b>旁观者</b>（跟着年轻人一起发现）</td></tr>
+    <tr><td>情绪曲线</td><td>平稳递增</td><td><b>好奇 → 好笑 → 温暖 → 释然</b></td></tr>
+    <tr><td>传播钩子</td><td>知识点本身</td><td><b>人物关系</b>（大爷和年轻人的对手戏）</td></tr>
+  </table>
+
+  <div class="note">
+    <b>核心改造手法：用"外来者视角"代替旁白。</b>年轻人＝观众的眼睛。他不知道三种口音从哪来，观众也不知道。
+    他的每一次"啊？"就是观众的疑问，他的每一次被解答就是观众的获得感。<b>旁白只需要在他听不懂的地方，轻轻补一句。</b>
+  </div>
+
+  <div class="warn">
+    <b>代价要提前说清：</b>故事版的<b>知识和数据的密度会下降约 60%</b>。原来那句"8万→100多万"的冲击力会被削弱，
+    变成一个"电视新闻一闪而过"的细节。如果这条片子承担的是"科普"KPI，建议保留一个 20 秒的数据插入镜头；如果追求传播和情感，可以彻底放弃数据。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2 class="sec"><span class="n">2</span>人物小传</h2>
+  <div class="sec-sub">CHARACTERS · 四个人撑起一条片</div>
+
+  <table class="tb">
+    <tr><th style="width:110px">角色</th><th style="width:90px">年龄</th><th>小传</th><th style="width:110px">语言标签</th></tr>
+    <tr>
+      <td>贾大爷</td>
+      <td>62</td>
+      <td>东河区人，卖稍美四十年。店门口那口大锅比他的年纪还大。话不多，但句句有分量。年轻时在包钢待过两年，后来回来接了他爸的摊子。<b>全片的"定海神针"</b>。</td>
+      <td>晋语包头话（入声短促）</td>
+    </tr>
+    <tr>
+      <td>小周</td>
+      <td>27</td>
+      <td>外地来的年轻人，做短视频。来包头出差，早上被同事安利"必须吃这家稍美"。说话标准普通话，进入这座城市的方式是<b>举起手机</b>。</td>
+      <td>普通话</td>
+    </tr>
+    <tr>
+      <td>刘阿姨</td>
+      <td>56</td>
+      <td>楼上住户，青山区家属楼长大。河北援建职工的女儿，嗓门大、热心肠、爱张罗。听到楼下热闹就探头。</td>
+      <td>河北话（儿化重）</td>
+    </tr>
+    <tr>
+      <td>老赵</td>
+      <td>53</td>
+      <td>开出租的，昆都仑区人，包钢子弟。父亲是辽宁来的援建工人。爱唠嗑，跑车二十年，包头没有他没走过的路。</td>
+      <td>东北话（辽宁）</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <b>人物设计的关键：</b>四个人的关系不是"对立"，是<b>"同在一个屋檐下"</b>。
+    刘阿姨和贾大爷是楼上楼下几十年的邻居，老赵天天来贾大爷这儿吃早点。
+    <b>他们之间没有隔阂，这才让"三种口音并存"变成一件自然而然的事</b>——观众不用被说服，光看他们相处就明白了。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2 class="sec"><span class="n">3</span>场景大纲（7 场）</h2>
+  <div class="sec-sub">SCENE OUTLINE · 单线叙事，一场接一场</div>
+
+  <div class="scene" style="--sc:#b3403c;--sc2:#b3403c">
+    <div class="sh"><span class="sn">S1</span><span class="st">雨天的稍美摊</span><span class="sd">00:00 – 00:40 · 40s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>东河区老巷，贾大爷的稍美摊，清晨落着小雨</div>
+      <div class="kv"><b>事件：</b>小周举着手机进门，拍下大爷揭笼屉的一刻。大爷头也不抬，一句本地话把他问住了。</div>
+      <div class="kv"><b>功能：</b>建立人物、建立悬念（听不懂）、建立视觉基调</div>
+      <div class="kv"><b>关键道具：</b>笼屉、手机镜头、搪瓷碗</div>
+    </div>
+  </div>
+
+  <div class="scene" style="--sc:#a87510;--sc2:#a87510">
+    <div class="sh"><span class="sn">S2</span><span class="st">楼上探下来的阿姨</span><span class="sd">00:40 – 01:20 · 40s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>同一条巷子，二楼阳台</div>
+      <div class="kv"><b>事件：</b>楼上刘阿姨探头喊大爷收衣服，一口河北话。小周彻底懵了——<b>刚才那个和现在这个，不是一种话</b>。</div>
+      <div class="kv"><b>功能：</b>抛出核心疑问（第一次"啊？"）</div>
+      <div class="kv"><b>笑点：</b>阿姨中气十足，整条巷子都听见</div>
+    </div>
+  </div>
+
+  <div class="scene" style="--sc:#2f6fa8;--sc2:#2f6fa8">
+    <div class="sh"><span class="sn">S3</span><span class="st">出租车上的第三张嘴</span><span class="sd">01:20 – 02:00 · 40s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>出租车内，早高峰</div>
+      <div class="kv"><b>事件：</b>小周打车去包钢附近办事。司机老赵一开口——东北话。小周第二次"啊？"</div>
+      <div class="kv"><b>功能：</b>第三种口音出现，疑问升级为"这城市到底怎么回事"</div>
+      <div class="kv"><b>翻转点：</b>老赵主动讲起他爸从辽宁来的事</div>
+    </div>
+  </div>
+
+  <div class="scene" style="--sc:#3f7d4e;--sc2:#3f7d4e">
+    <div class="sh"><span class="sn">S4</span><span class="st">高炉下的短对话</span><span class="sd">02:00 – 02:40 · 40s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>包钢厂区外，远景高炉</div>
+      <div class="kv"><b>事件：</b>老赵指着高炉说"我爸那批人，就是一火车一火车拉来的"。小周第一次听懂了一个"为什么"。</div>
+      <div class="kv"><b>功能：</b>把抽象移民史变成<b>一个人的父亲</b></div>
+      <div class="kv"><b>旁白介入点：</b>仅此一处，一句"1954 年包钢开建"</div>
+    </div>
+  </div>
+
+  <div class="scene" style="--sc:#7a5aa6;--sc2:#7a5aa6">
+    <div class="sh"><span class="sn">S5</span><span class="st">回程：三张嘴在一张桌上</span><span class="sd">02:40 – 03:30 · 50s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>傍晚，雨停了，回到贾大爷的摊子</div>
+      <div class="kv"><b>事件：</b>小周又来了。这次老赵也在（收车吃口热的），刘阿姨下楼收衣服顺便坐下。<b>三个人，三种口音，一张桌，聊得热热闹闹。</b></div>
+      <div class="kv"><b>功能：</b>全片情绪高点——观众自己看明白"共存"这件事</div>
+      <div class="kv"><b>关键：</b>这一段<b>零旁白</b>，全靠对话</div>
+    </div>
+  </div>
+
+  <div class="scene" style="--sc:#b8632a;--sc2:#b8632a">
+    <div class="sh"><span class="sn">S6</span><span class="st">电视里的一句话</span><span class="sd">03:30 – 04:00 · 30s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>摊子角落的小电视</div>
+      <div class="kv"><b>事件：</b>电视里播包头新闻，念到"建国初期八万人口……"小周抬头看了一眼，然后低头看桌上的三碗稍美。</div>
+      <div class="kv"><b>功能：</b>用一句话把 70 年历史塞进去，<b>不打断叙事</b></div>
+      <div class="kv"><b>手法：</b>电视画外音，不拍屏幕，只拍小周的反应</div>
+    </div>
+  </div>
+
+  <div class="scene" style="--sc:#8a6a45;--sc2:#8a6a45">
+    <div class="sh"><span class="sn">S7</span><span class="st">大爷最后那句</span><span class="sd">04:00 – 04:30 · 30s</span></div>
+    <div class="sb">
+      <div class="kv"><b>地点：</b>巷口，天黑了</div>
+      <div class="kv"><b>事件：</b>小周要走，问大爷："你们仨说话都不一样，从来没觉得别扭过？"大爷擦着桌子，头也不抬地说了句话。</div>
+      <div class="kv"><b>功能：</b>全片价值观落点，<b>用一句家常话讲完</b></div>
+      <div class="kv"><b>收尾：</b>大爷背对镜头收摊，巷子里的灯一盏盏亮起来</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2 class="sec"><span class="n">4</span>分场剧本（含台词）</h2>
+  <div class="sec-sub">FULL SCREENPLAY · 可直接排练</div>
+  <p class="lead">
+    <span style="color:var(--red);font-weight:700">红色</span>＝人物对白；
+    <span style="color:var(--dim);font-style:italic">灰色斜体</span>＝动作描述；
+    <span style="color:var(--purple);font-weight:700">紫色</span>＝镜头与画面提示。
+  </p>
+
+  <!-- S1 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S1 · 内 · 东河区老巷稍美摊 · 清晨 · 小雨</span><span class="who">① 雨天的稍美摊</span></div>
+    <div class="act">雨很小，像雾。巷子里的青砖被淋得发亮。贾大爷的摊子已经开了两个钟头，一口大铁锅冒着白气。</div>
+    <div class="act">小周推门进来，伞收在门口，手机举在胸前，镜头一直开着。</div>
+    <div class="line"><b>小周</b>：大爷，来一屉稍美，一碗砖茶。</div>
+    <div class="act">贾大爷没抬头，手在笼屉上，掀、拿、递，一气呵成。</div>
+    <div class="line"><b>贾大爷</b>：<b>坐哇，就好。<em>（晋语·入声短促，"就好"两个字砸下去）</em></b></div>
+    <div class="act">小周坐下，手机镜头慢慢推到笼屉上。热气把镜头糊住了一层白雾。</div>
+    <div class="line"><b>小周</b><em>（小声，对着镜头）</em>：这就是同事说的那家，说四十年的老摊子。</div>
+    <div class="act">大爷终于抬眼，看了手机一眼。</div>
+    <div class="line"><b>贾大爷</b>：<b>拍啥嘞，我这没啥好看的。</b></div>
+    <div class="line"><b>小周</b><em>（有点不好意思）</em>：啊……大爷，您刚才说的"就好"，是啥意思啊？我没听懂。</div>
+    <div class="act">大爷停了一下，笑了。那是他被问过无数遍之后的那种笑。</div>
+    <div class="line"><b>贾大爷</b>：<b>就好，就是说……行。挺好。能吃。</b></div>
+    <div class="line"><b>小周</b><em>（记下来）</em>：哦，"就好"……</div>
+    <div class="look"><b>镜头提示：</b>全片第一个镜头不要场景大全，<b>直接给笼屉特写 + 揭盖的瞬间</b>，蒸汽冲上来糊住镜头，再从白雾里透出大爷的脸。这样前三秒就有"温度"。</div>
+  </div>
+
+  <!-- S2 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S2 · 外 · 同一条巷子 · 二十分钟后</span><span class="who">② 楼上探下来的阿姨</span></div>
+    <div class="act">小周吃到一半。楼下巷子里突然传来一句响亮的喊声，整条巷子都听得到。</div>
+    <div class="line"><b>刘阿姨</b><em>（二楼阳台，手搭在栏杆上）</em>：<b>老贾！老贾！衣服晾不晾啊？雨停了啊！您赶紧的，别一会儿又下啊！</b></div>
+    <div class="act">这口音带着重重的儿化音，句尾往上挑。小周猛地抬头——他手里的筷子停在半空。</div>
+    <div class="line"><b>贾大爷</b><em>（仰头，不紧不慢）</em>：<b>知道咧——</b></div>
+    <div class="line"><b>刘阿姨</b>：<b>知道啥呀知道，您哪回不磨蹭。我去给您收下来啊？</b></div>
+    <div class="line"><b>贾大爷</b>：<b>劳驾您嘞。</b></div>
+    <div class="act">阿姨扒着栏杆探出半个身子，手一挥，又缩回去了。整段对话不超过二十秒，两个人都没下楼。</div>
+    <div class="act">小周放下筷子，看大爷，眼神有点复杂。</div>
+    <div class="line"><b>小周</b>：大爷，您跟刚才那个阿姨……不是一个地方的人啊？</div>
+    <div class="line"><b>贾大爷</b>：她楼上住三十年了。<b>河北来的。</b></div>
+    <div class="line"><b>小周</b><em>（第二个"啊？"）</em>：<b>啊？</b></div>
+    <div class="line"><b>贾大爷</b>：她爹，<b>一五</b>那会儿来的，给包钢建的。她就在这儿生的。</div>
+    <div class="look"><b>镜头提示：</b>阿姨喊话那段用<b>仰拍</b>，让她的身影压在画面上方，制造"从天上砸下来一句话"的感觉。小周抬头的瞬间给他一个<b>特写</b>，眼神要从"惊讶"变成"有点尴尬"——他意识到自己刚才那个问题有点冒失。</div>
+    <div class="note"><b>表演要点：</b>大爷说"她楼上住三十年了"的时候，语气是平静的、甚至是随口一提。这份"随口"才是关键——<b>对他来说，邻居说河北话是再正常不过的事</b>。</div>
+  </div>
+
+  <!-- S3 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S3 · 内 · 出租车 · 上午</span><span class="who">③ 出租车上的第三张嘴</span></div>
+    <div class="act">小周坐在后座，手机架在车窗边。窗外是早高峰的车流。</div>
+    <div class="line"><b>老赵</b><em>（从后视镜里看了一眼）</em>：<b>去包钢啊？包钢那儿可大了去了。</b></div>
+    <div class="act">小周抬了下眼——这口音是第三种。</div>
+    <div class="line"><b>小周</b>：师傅，您……东北的？</div>
+    <div class="line"><b>老赵</b>：<b>吉林？不是。我是本地人。我爸东北的。</b></div>
+    <div class="line"><b>小周</b>：你爸东北的，你本地人？</div>
+    <div class="line"><b>老赵</b><em>（笑，手在方向盘上拍了拍）</em>：<b>那你咋想呢？</b></div>
+    <div class="act">车拐过一个路口。老赵话匣子开了，语速不快，但停不下来。</div>
+    <div class="line"><b>老赵</b>：<b>我爸五几年来的。那时候我还没出生呢。他跟我说，他跟一帮人，坐了三天的绿皮车，从沈阳一路晃到这儿。</b></div>
+    <div class="line"><b>老赵</b>：<b>下车一看，啥也没有。风一吹，沙子迷眼。他就站在那儿，说"这地方能干"。然后一干，一辈子。</b></div>
+    <div class="act">小周没说话。手机还开着，但他没在看屏幕了。</div>
+    <div class="line"><b>小周</b><em>（轻声）</em>：三天？</div>
+    <div class="line"><b>老赵</b>：<b>三天。那时候哪有高铁啊。</b></div>
+    <div class="look"><b>镜头提示：</b>出租车内空间狭窄，尽量用<b>越肩镜头</b>：从前排拍小周的反应，从他肩膀后面拍到老赵的后脑勺。不说话的时候，画面里要有<b>车窗外流动的街景</b>，让"城市"始终在场。</div>
+  </div>
+
+  <!-- S4 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S4 · 外 · 包钢厂区外 · 上午 · 有风</span><span class="who">④ 高炉下的短对话</span></div>
+    <div class="act">车停下。前面是包钢厂区，高炉在远处冒着白汽。风很大。</div>
+    <div class="act">小周没急着下车。他看着窗外。</div>
+    <div class="line"><b>老赵</b><em>（熄了火，也回头看了一眼）</em>：<b>看见那几个大罐子没？我爸就在那儿干的。烧锅炉的。</b></div>
+    <div class="line"><b>小周</b>：干了多久啊？</div>
+    <div class="act">老赵想了想，好像在心里算。</div>
+    <div class="line"><b>老赵</b>：<b>三十一年。退休那天，他跟我说，这辈子就干了一件事。</b></div>
+    <div class="act">停了一下。</div>
+    <div class="line"><b>老赵</b>：<b>我说，那不挺好吗？</b></div>
+    <div class="act">小周没接话。镜头停在高炉上，蒸汽一直往上冒。</div>
+    <div class="look">
+      <b>唯一一处旁白：</b>就在这之后，画面切高炉全景，旁白轻轻进来：
+      <span style="color:var(--red)">"1954 年包钢开建，全国支援。一列一列火车，把技术工人送进这座空荡荡的城市。"</span>
+      这一段旁白约 40 字，<b>是全片最长的一段旁白</b>，之后整整 50 秒不再有旁白。
+    </div>
+    <div class="note"><b>这是全片的"心脏镜头"。</b>不要在台词里讲移民史，让老赵用"三十一年""就干了一件事"这种家常话把它说出来。观众自己会把它和"三天火车"连起来。</div>
+  </div>
+
+  <!-- S5 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S5 · 内 · 贾大爷的摊子 · 傍晚 · 雨停</span><span class="who">⑤ 三张嘴在一张桌上</span></div>
+    <div class="act">天擦黑。摊子里就剩两个客人：老赵收车了，来吃口热的；刘阿姨下来收衣服，顺手就坐下了。</div>
+    <div class="act">小周又来了，这次手里没拿手机。</div>
+    <div class="line"><b>刘阿姨</b><em>（把小周往凳子上按）</em>：<b>坐这儿！刚出锅的，趁热！</b></div>
+    <div class="line"><b>老赵</b>：<b>哎哟，您这还带管饭的呢。</b></div>
+    <div class="line"><b>刘阿姨</b>：<b>咋的，嫌我多嘴啊？</b></div>
+    <div class="line"><b>老赵</b>：<b>哪能啊！我是说您热情！</b></div>
+    <div class="act">三句话，三种腔。桌上热气腾腾，谁也没觉得奇怪。</div>
+    <div class="line"><b>贾大爷</b><em>（端出最后一屉，往桌上一放）</em>：<b>吃吧。</b></div>
+    <div class="act">小周坐在中间，左右两边都是声音。他忽然笑了。</div>
+    <div class="line"><b>小周</b>：你们仨……说话都不一样啊。</div>
+    <div class="line"><b>刘阿姨</b>：<b>那有啥？我楼上那位也说不一样的呢。</b></div>
+    <div class="line"><b>老赵</b>：<b>就是，这楼里住着，谁跟谁一个腔啊？</b></div>
+    <div class="act">大爷没说话，低头在擦桌子，但嘴角是翘着的。</div>
+    <div class="look"><b>镜头提示：</b>这一段用<b>一个长镜头</b>（或尽量少切），让三个人在画面里来回说话。小周坐中间，肩膀左右各被一个人的声音包围。<b>这一段零旁白、零音乐</b>，只有碗筷声和笑声。</div>
+    <div class="note"><b>这是全片最该"留白"的地方。</b>观众这时候已经自己得出结论了，如果这时候配旁白"你看，三种口音可以共存"，等于把饭嚼碎了喂给人。</div>
+  </div>
+
+  <!-- S6 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S6 · 内 · 摊子角落 · 傍晚</span><span class="who">⑥ 电视里的一句话</span></div>
+    <div class="act">摊子角落有台小电视，一直开着，声音不大。三个人还在聊。</div>
+    <div class="act">忽然电视里飘出一句新闻播报声——</div>
+    <div class="line"><b>电视</b><em>（画外音，不拍屏幕）</em>：<b>……建国初期，包头城区人口仅八万余人……</b></div>
+    <div class="act">小周的动作停了半拍。他没去看电视，而是低头，看了一眼桌上的三碗稍美。</div>
+    <div class="act">电视继续念，被后面的笑声盖过去了。</div>
+    <div class="line"><b>电视</b><em>（越来越模糊）</em>：<b>……到一九六二年，已超过一百万……</b></div>
+    <div class="act">小周把最后一个稍美吃了。</div>
+    <div class="look"><b>镜头提示：</b>绝对不要拍电视屏幕。只拍小周的脸，和桌上三碗热气。</div>
+    <div class="note"><b>这就是"少旁白"的高级做法：</b>把数据交给环境音。观众注意力在人物身上，但数字还是进来了——而且不会觉得被打断。</div>
+  </div>
+
+  <!-- S7 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">S7 · 外 · 巷口 · 夜</span><span class="who">⑦ 大爷最后那句</span></div>
+    <div class="act">人都散了。大爷在收拾摊子，一盏一盏关灯。小周站在巷口，背包背上肩。</div>
+    <div class="line"><b>小周</b>：大爷。</div>
+    <div class="line"><b>贾大爷</b><em>（没回头，继续擦桌子）</em>：<b>嗯。</b></div>
+    <div class="line"><b>小周</b>：我今天问了一整天。你们仨，一个山西话，一个河北话，一个东北话……就没觉得别扭过？</div>
+    <div class="act">大爷擦桌子的手停了。他直起腰，想了想。</div>
+    <div class="line"><b>贾大爷</b>：<b>别扭啥嘞。</b></div>
+    <div class="act">他把抹布搭在肩上，看着巷子里的灯。</div>
+    <div class="line"><b>贾大爷</b>：<b>这地方，本来就是大家一拨一拨来的。</b></div>
+    <div class="act">停了一下。</div>
+    <div class="line"><b>贾大爷</b>：<b>来的时候不熟，住久了，就都是这儿的人了。</b></div>
+    <div class="act">大爷转过头，冲小周摆了摆手。</div>
+    <div class="line"><b>贾大爷</b>：<b>明天早上还来不？给你留一屉。</b></div>
+    <div class="act">小周愣了一下，笑了。他挥了挥手，转身走进巷子。</div>
+    <div class="act">镜头留在原地。大爷继续收摊。巷子里的灯，一盏一盏亮起来。</div>
+    <div class="look">
+      <b>结尾处理：</b>最后三句话说完后<b>不要再加任何旁白</b>。直接出音乐（钢琴单音或马头琴长音），片名浮现：
+      <div style="text-align:center;margin-top:10px;font-size:15px;color:var(--red);font-weight:800;line-height:1.8">
+        一碗稍美<br>三种口音<br><span style="font-size:12px;color:var(--dim);font-weight:400">——包头，一座被搬来又住下来的城</span>
+      </div>
+    </div>
+    <div class="note"><b>为什么用"明天早上还来不"收尾？</b>因为这句话把"包容"具体化了。大爷没有讲道理，他只是<b>邀请一个外地人明天再来</b>。这比任何价值观台词都更有力。</div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2 class="sec"><span class="n">5</span>旁白留白表</h2>
+  <div class="sec-sub">VO PLAN · 全片只出现 5 次旁白</div>
+
+  <div class="stats">
+    <div class="stat"><div class="big">≈280</div><div class="lb">旁白总字数</div></div>
+    <div class="stat"><div class="big">5</div><div class="lb">旁白出现次数</div></div>
+    <div class="stat"><div class="big">27%</div><div class="lb">占全片语言比例</div></div>
+    <div class="stat"><div class="big">≈920</div><div class="lb">对白总字数</div></div>
+  </div>
+
+  <table class="tb">
+    <tr><th style="width:80px">位置</th><th>旁白内容</th><th style="width:70px">字数</th><th style="width:150px">为什么在这里说</th></tr>
+    <tr><td>S1 开头</td><td>"东河区，包头最老的一条街。"</td><td>12</td><td>只交代地点，不解释任何事</td></tr>
+    <tr><td>S3 车内</td><td>"包头的出租车司机，大多能给你讲一段家史。"</td><td>20</td><td>为老赵开口做铺垫</td></tr>
+    <tr><td><b>S4 高炉</b></td><td>"1954 年包钢开建，全国支援。一列一列火车，把技术工人送进这座空荡荡的城市。"</td><td><b>40</b></td><td><b>全片唯一的知识性旁白</b>，也是最重的一句</td></tr>
+    <tr><td>S6 电视</td><td><em>（无旁白，用电视画外音代替）</em></td><td>0</td><td>数据交给环境音</td></tr>
+    <tr><td>S7 结尾前</td><td>"七十年前，这里只有八万人。"</td><td>12</td><td>在大爷说话前垫一句，形成对照</td></tr>
+    <tr><td>S7 无</td><td><em>结尾不加旁白</em></td><td>0</td><td>让大爷的话是最后一句人类语言</td></tr>
+  </table>
+
+  <div class="note">
+    <b>规则：</b>凡是"人物可以说出来的"，一律不写旁白；凡是"人物说了会显得像在讲课的"，才交给旁白。
+    按这个标准筛下来，全片只剩 5 处旁白，合计约 280 字。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2 class="sec"><span class="n">6</span>视听方案（配合少旁白）</h2>
+  <div class="sec-sub">AUDIO-VISUAL · 没有旁白的地方，靠什么撑住</div>
+
+  <h3 class="sub">6.1 镜头语言</h3>
+  <table class="tb">
+    <tr><th style="width:120px">手法</th><th>用法</th></tr>
+    <tr><td>大特写优先</td><td>笼屉、蒸汽、搪瓷碗、筷子、雨滴、抹布。<b>少旁白＝靠细节叙事</b>，观众的眼睛要有东西吃。</td></tr>
+    <tr><td>长镜头</td><td>S5 三人同桌用长镜头，<b>让观众自己发现</b>三种口音在同一个画面里流动。</td></tr>
+    <tr><td>手机视角穿插</td><td>小周的手机画面作为一个"画中画"出现 2–3 次，提示"外来者视角"。</td></tr>
+    <tr><td>固定机位对话</td><td>S7 结尾用<b>固定全景</b>，不动。动的是灯和人的离开。</td></tr>
+  </table>
+
+  <h3 class="sub">6.2 声音设计（对少旁白至关重要）</h3>
+  <table class="tb">
+    <tr><th style="width:120px">元素</th><th>设计</th></tr>
+    <tr><td>环境音</td><td><b>成为主角</b>：雨声、蒸笼"嘶"声、锅铲声、自行车铃、远处汽车、电视杂音。<b>旁白少，环境音就必须厚。</b></td></tr>
+    <tr><td>方言对比</td><td>三个角色的声音要有明显的音色差异：大爷低、慢、哑；阿姨高、快、亮；老赵平、宽、带笑。</td></tr>
+    <tr><td>音乐</td><td>全片只出现两次：S4 高炉全景（低沉弦乐）+ S7 结尾（钢琴单音）。<b>其余全片无配乐</b>，只有环境音和对白。</td></tr>
+    <tr><td>静默</td><td>S6 电视那句之后，故意留 3 秒纯环境音。这是全片的"呼吸点"。</td></tr>
+  </table>
+  <div class="warn"><b>最容易翻车的地方：</b>少旁白的片子如果没有足够的环境音设计，会显得"空"和"业余"。比旁白更费工的是音响设计，这一块预算不能省。</div>
+
+  <h3 class="sub">6.3 色彩与光线</h3>
+  <table class="tb">
+    <tr><th style="width:120px">段落</th><th>基调</th></tr>
+    <tr><td>S1–S2 清晨</td><td>冷灰蓝 + 雨后的湿亮，唯独笼屉蒸汽是暖白</td></tr>
+    <tr><td>S3–S4 上午</td><td>偏黄的自然光，高炉是冷蓝，形成"人暖景冷"</td></tr>
+    <tr><td>S5–S7 傍晚到夜</td><td>暖橙，灯泡的钨丝色，巷子的灯一盏盏亮起来</td></tr>
+  </table>
+  <div class="note"><b>一条暗线：</b>从早上的冷，到晚上的暖。观众不会察觉，但情绪会被带着走。</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2 class="sec"><span class="n">7</span>相比原版的制作调整</h2>
+  <div class="sec-sub">PRODUCTION CHANGES · 什么变了，什么没变</div>
+
+  <table class="tb">
+    <tr><th style="width:130px">项目</th><th>原版（知识讲述）</th><th>故事版</th><th style="width:90px">影响</th></tr>
+    <tr><td>旁白</td><td>1054 字，全程覆盖</td><td><b>280 字，5 处点缀</b></td><td>工作量↓</td></tr>
+    <tr><td>对白</td><td>基本没有</td><td><b>约 920 字，4 个角色</b></td><td><b>工作量↑↑</b></td></tr>
+    <tr><td>人物</td><td>方言角色（工具性）</td><td><b>有名字、有来历、有关系</b></td><td><b>难度↑</b></td></tr>
+    <tr><td>场景</td><td>东河、青山、昆区三处</td><td><b>集中在一条巷子 + 一辆车</b></td><td>成本↓</td></tr>
+    <tr><td>实拍占比</td><td>20%</td><td><b>提高到约 60%</b>（人物对手戏难 AIGC）</td><td><b>成本↑</b></td></tr>
+    <tr><td>AIGC 用途</td><td>主体画面</td><td>转为<b>氛围镜头 + 年代复原 + 转场</b></td><td>定位改变</td></tr>
+    <tr><td>配音</td><td>4 个音色</td><td><b>4 个真人演员</b>（或数字人 + 真人声）</td><td><b>成本↑↑</b></td></tr>
+    <tr><td>知识点密度</td><td>高</td><td><b>低</b>（只留包钢 1954 + 人口两个点）</td><td>定位改变</td></tr>
+  </table>
+
+  <h3 class="sub">7.1 如果你的 AIGC 能力有限，怎么折中</h3>
+  <div class="note">
+    <b>方案：</b>把"S1–S7 全部实拍"降级为"<b>S1、S2、S5、S7 实拍（棚内或真摊子），S3、S4、S6 用 AIGC 生成</b>"。
+    这样只需要 <b>1 个真实场景（巷子里的稍美摊）</b> + 出租车内景（可搭建或用 AIGC 合成），
+    其余交给生成。人物一致性用图生视频锁定。<b>成本可以压缩一半以上。</b>
+  </div>
+
+  <h3 class="sub">7.2 与原文件的对应关系</h3>
+  <table class="tb">
+    <tr><th style="width:170px">文件</th><th>关系</th></tr>
+    <tr><td><a href="剧本-包头三种方言.html">剧本-包头三种方言.html</a></td><td>原版知识讲述剧本（1054 字旁白），<b>保留作为"科普版"</b></td></tr>
+    <tr><td><a href="立项书-包头三种方言.html">立项书-包头三种方言.html</a></td><td>立项书，本故事版可作为其"创作方向 D"的落地实现</td></tr>
+    <tr><td><a href="包头AIGC科普视频选题库.html">包头AIGC科普视频选题库.html</a></td><td>选题总库，24 号</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>一个建议：</b>两个版本不要二选一。最好的做法是——
+    <b>故事版做主线（传播用）</b>，在片尾或评论区置顶一条 60 秒的"知识版"切片（讲清楚三种口音的历史由来）。
+    一条片子吃两种流量：情感共鸣 + 知识搜索。
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    《一碗稍美里的三种口音》故事版剧本 · 4′30″ · 旁白 280 字 · 7 场对白<br>
+    需要我把这版拆成 <b>拍摄通告单</b>（含演员、场景、机位、日程），或者按这个剧本重出 <b>分镜提示词包</b>，随时说。
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>

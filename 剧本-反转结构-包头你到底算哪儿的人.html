@@ -1,0 +1,732 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反转结构剧本｜包头，你到底算哪儿的人</title>
+<style>
+  :root{
+    --bg:#faf8f3; --card:#ffffff; --line:#e3dccd; --line2:#d5cab2;
+    --txt:#2b2a26; --sub:#575244; --dim:#8c8574;
+    --red:#b3403c; --gold:#a87510; --blue:#2f6fa8; --green:#3f7d4e;
+    --purple:#7a5aa6; --orange:#b8632a; --cyan:#2b7d84;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.78;padding-bottom:70px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(170deg,#fdfbf6,#f5efe1 60%,#eee5d4);
+    border-bottom:2px solid var(--line2);padding:42px 0 30px}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--red);
+    border:1px solid #e3c4bd;background:#fdf2f0;border-radius:4px;padding:4px 13px;margin-bottom:15px;font-weight:700}
+  h1{font-size:31px;font-weight:800;line-height:1.35;margin-bottom:8px}
+  h1 em{font-style:normal;color:var(--red)}
+  .logline{font-size:15px;color:var(--sub);margin-bottom:20px;max-width:850px;line-height:1.85;
+    background:#fff;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0}
+  .logline b{color:var(--red)}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px}
+  .spec{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  .spec .k{font-size:10.5px;color:var(--dim);letter-spacing:.06em;margin-bottom:2px}
+  .spec .v{font-size:13.5px;font-weight:700}
+  .spec .v small{font-weight:400;color:var(--dim);font-size:11px}
+
+  .anchors{position:sticky;top:0;z-index:70;background:rgba(250,248,243,.97);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:9px 0;
+    box-shadow:0 2px 10px rgba(120,100,70,.06)}
+  .anchors .wrap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+  .anchors .wrap::-webkit-scrollbar{height:4px}
+  .anchors .wrap::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .anchors a{flex:none;font-size:12.5px;color:var(--sub);border:1px solid var(--line2);
+    background:#fff;border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.16s}
+  .anchors a:hover{background:#fdf8ec;border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+  section{padding-top:42px;scroll-margin-top:62px}
+  h2.sec{font-size:20px;font-weight:800;display:flex;align-items:center;gap:11px;
+    padding-bottom:11px;margin-bottom:6px;border-bottom:2px solid var(--line2)}
+  h2.sec .n{font-family:Georgia,serif;font-size:13px;color:#fff;background:var(--red);
+    min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border-radius:7px;flex:none;font-weight:700;padding:0 6px}
+  .sec-sub{color:var(--dim);font-size:12.5px;margin-bottom:18px}
+  h3.sub{font-size:15px;font-weight:800;margin:24px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+  .lead{color:var(--sub);font-size:13.8px;margin-bottom:14px}
+  .note{font-size:12.5px;color:var(--sub);background:#f4f8f3;border-left:3px solid var(--green);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .note b{color:var(--green)}
+  .warn{font-size:12.5px;color:var(--sub);background:#fdf7ec;border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .warn b{color:var(--gold)}
+
+  table.tb{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.tb th{background:#fbf8f1;text-align:left;padding:9px 11px;font-size:11.5px;
+    color:var(--dim);font-weight:700;border-bottom:1px solid var(--line2)}
+  table.tb td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top;line-height:1.65}
+  table.tb tr:last-child td{border-bottom:none}
+  table.tb td:first-child{color:var(--txt);font-weight:700}
+  table.tb td b{color:var(--red)}
+
+  /* ===== 情绪曲线图 ===== */
+  .curve{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px;margin-bottom:8px}
+  .curve svg{width:100%;height:auto;display:block}
+  .curve .cap{text-align:center;font-size:11.5px;color:var(--dim);margin-top:6px}
+
+  /* ===== 节拍卡 ===== */
+  .beat{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:12px;overflow:hidden;
+    box-shadow:0 1px 3px rgba(120,100,70,.05);border-left:5px solid var(--c,var(--red))}
+  .beat .bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 15px;
+    background:color-mix(in srgb,var(--c,var(--red)) 7%,#fff);border-bottom:1px solid var(--line)}
+  .beat .bn{font-family:Georgia,serif;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--red));border-radius:5px;padding:1px 9px}
+  .beat .bt{font-size:14.5px;font-weight:800;flex:1;min-width:130px}
+  .beat .bdir{font-size:11px;font-weight:800;border-radius:4px;padding:1px 8px;border:1px solid;
+    color:var(--c,var(--red));border-color:color-mix(in srgb,var(--c,var(--red)) 35%,#fff);
+    background:color-mix(in srgb,var(--c,var(--red)) 8%,#fff)}
+  .beat .btm{font-size:11.5px;color:var(--dim);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+  .beat .bb{padding:12px 15px;font-size:13px;color:var(--sub);line-height:1.75}
+  .beat .bb .k{margin-bottom:4px}
+  .beat .bb .k b{color:var(--txt);display:inline-block;min-width:60px;font-weight:700}
+  .beat .bb .punch{background:#fdfaf4;border-left:3px solid #ecdfc2;border-radius:0 6px 6px 0;
+    padding:8px 12px;margin-top:8px;color:#26241f;font-size:13.5px;line-height:1.8}
+  .beat .bb .punch b{color:var(--red)}
+
+  /* ===== 分场 ===== */
+  .dlg{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(120,100,70,.05)}
+  .dlg .dh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+  .dlg .where{font-size:11px;color:var(--dim);background:#f6f2e8;border-radius:4px;padding:1px 8px;font-family:Consolas,monospace}
+  .dlg .who{font-size:13.5px;font-weight:800;color:var(--red)}
+  .line{font-size:14.3px;line-height:1.85;color:#26241f;padding:7px 12px;margin-bottom:6px;
+    background:#fdfaf4;border-left:3px solid #ecdfc2;border-radius:0 6px 6px 0}
+  .line b{color:var(--red)}
+  .line em{font-style:normal;color:var(--dim);font-size:12px}
+  .act{font-size:12.5px;color:var(--dim);line-height:1.7;margin:6px 0;padding-left:12px;
+    border-left:2px dotted var(--line2);font-style:italic}
+  .look{font-size:12px;color:var(--purple);background:#f7f4fb;border-radius:5px;padding:5px 10px;line-height:1.65;margin-top:7px}
+  .look b{color:var(--purple)}
+  .twist{background:#fdf2f0;border:1px solid #e8cdc7;border-radius:7px;padding:8px 12px;margin:8px 0;
+    font-size:12.5px;color:#8f4a45;line-height:1.7}
+  .twist b{color:var(--red)}
+
+  /* ===== 宣传落点 ===== */
+  .cityval{background:linear-gradient(170deg,#fffdf8,#fdf6e8);border:1px solid #e8dcc0;
+    border-radius:12px;padding:18px;margin-bottom:12px}
+  .cityval h4{font-size:14.5px;color:var(--gold);margin-bottom:8px;font-weight:800}
+  .cityval p{font-size:13px;color:var(--sub);line-height:1.8;margin-bottom:6px}
+  .cityval p b{color:var(--txt)}
+  .cityval .slogan{text-align:center;margin-top:14px;padding-top:12px;border-top:1px dashed #e0d2b0;
+    font-size:16px;font-weight:800;color:var(--red);line-height:1.9}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:36px;padding-top:18px;
+    border-top:1px solid var(--line);line-height:1.95}
+  #toTop{position:fixed;right:20px;bottom:22px;z-index:95;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line2);background:#fff;color:var(--red);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(120,100,70,.18);
+    transition:.2s;opacity:0;pointer-events:none;transform:translateY(10px)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff}
+  @media(max-width:700px){
+    h1{font-size:22px} .logline{font-size:13.5px}
+    .line{font-size:13.4px}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <div class="badge">TWIST STRUCTURE · 钩子·递增·反转·回落·再递增·再反转</div>
+    <h1>《包头，你<em>到底算哪儿的人</em>》</h1>
+    <p class="logline">
+      <b>故事前提：</b>小周从外地来包头出差，被本地同事反复叮嘱"去了包头你会懵"。
+      他带着手机一路拍，拍到的全是"不像包头"的画面——没有草原、没有蒙古包、满街东北话和山西话。
+      他就在镜头前一句话一句话地推翻自己对包头的想象，
+      直到最后，贾大爷一句话把他（也把观众）<b>彻底翻过来</b>。
+    </p>
+    <div class="specs">
+      <div class="spec"><div class="k">时长</div><div class="v">5′00″ <small>（3–5 分钟上限）</small></div></div>
+      <div class="spec"><div class="k">叙事节拍</div><div class="v">8 拍 <small>2递进 · 2反转 · 1回落</small></div></div>
+      <div class="spec"><div class="k">旁白</div><div class="v">≈220 字 <small>压到极低</small></div></div>
+      <div class="spec"><div class="k">对白</div><div class="v">≈880 字</div></div>
+      <div class="spec"><div class="k">落点</div><div class="v">城市宣传 <small>包头城市形象片基因</small></div></div>
+      <div class="spec"><div class="k">画幅</div><div class="v">16:9 / 16:9 双版</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#s1">① 情绪曲线总图</a>
+    <a href="#s2">② 八拍节拍表</a>
+    <a href="#s3">③ 分场剧本</a>
+    <a href="#s4">④ 反转设计说明</a>
+    <a href="#s5">⑤ 城市宣传落点</a>
+    <a href="#s6">⑥ 制作建议</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1 情绪曲线 ============ -->
+<section id="s1">
+  <h2 class="sec"><span class="n">1</span>情绪曲线设计与总图</h2>
+  <div class="sec-sub">EMOTIONAL CURVE · 先给观众一个"错"的包头，再把它一层层纠正</div>
+
+  <p class="lead">
+    你描述的"递增→反转→递减→再递增→再反转"，在剧作上叫<b>双重反转结构</b>（double reversal）。
+    它的关键在于：<b>第一次反转是用来推翻观众的预期，第二次反转是用来推翻观众的"新预期"。</b>
+    如果第二次照搬第一次，就成了平铺直叙。
+  </p>
+
+  <div class="curve">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 背景网格 -->
+      <g stroke="#eee7d8" stroke-width="1">
+        <line x1="60" y1="60" x2="960" y2="60"/>
+        <line x1="60" y1="120" x2="960" y2="120"/>
+        <line x1="60" y1="180" x2="960" y2="180"/>
+        <line x1="60" y1="240" x2="960" y2="240"/>
+        <line x1="60" y1="300" x2="960" y2="300"/>
+      </g>
+      <!-- 坐标轴 -->
+      <line x1="60" y1="330" x2="960" y2="330" stroke="#d5cab2" stroke-width="2"/>
+      <line x1="60" y1="40" x2="60" y2="330" stroke="#d5cab2" stroke-width="2"/>
+      <text x="20" y="70" fill="#8c8574" font-size="12" font-family="sans-serif">高</text>
+      <text x="20" y="300" fill="#8c8574" font-size="12" font-family="sans-serif">低</text>
+      <text x="30" y="200" fill="#8c8574" font-size="11" font-family="sans-serif" transform="rotate(-90 30 200)">情绪强度</text>
+
+      <!-- 情绪曲线（8拍） -->
+      <!-- 起点 B1 -->
+      <polyline fill="none" stroke="#b3403c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"
+        points="90,250 180,230 270,210 360,170 450,120 540,270 630,320 720,210 810,120 900,60"/>
+      <!-- 数据点 -->
+      <g>
+        <circle cx="90"  cy="250" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="180" cy="230" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="270" cy="210" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="360" cy="170" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="450" cy="120" r="9" fill="#b3403c" stroke="#fff" stroke-width="3"/>
+        <circle cx="540" cy="270" r="9" fill="#2f6fa8" stroke="#fff" stroke-width="3"/>
+        <circle cx="630" cy="320" r="9" fill="#2f6fa8" stroke="#fff" stroke-width="3"/>
+        <circle cx="720" cy="210" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="810" cy="120" r="8" fill="#fff" stroke="#b3403c" stroke-width="3"/>
+        <circle cx="900" cy="60"  r="10" fill="#a87510" stroke="#fff" stroke-width="3"/>
+      </g>
+      <!-- 标注 -->
+      <g font-family="sans-serif" font-size="11.5" fill="#575244" text-anchor="middle">
+        <text x="90"  y="270">B1 钩子</text>
+        <text x="180" y="250">B2</text>
+        <text x="270" y="230">B3</text>
+        <text x="360" y="190">B4</text>
+        <text x="450" y="105" fill="#b3403c" font-weight="700">B5 反转①</text>
+        <text x="540" y="292" fill="#2f6fa8" font-weight="700">B6 回落</text>
+        <text x="630" y="342" fill="#2f6fa8" font-weight="700">B7 低谷</text>
+        <text x="720" y="230">B8 再起</text>
+        <text x="810" y="105">B9</text>
+        <text x="900" y="45" fill="#a87510" font-weight="700">B10 反转②</text>
+      </g>
+      <!-- 反转箭头 -->
+      <g stroke="#b3403c" stroke-width="2" fill="none">
+        <path d="M450,140 L450,265" stroke-dasharray="4 3"/>
+        <path d="M442,258 L450,268 L458,258" />
+      </g>
+      <g stroke="#2f6fa8" stroke-width="2" fill="none">
+        <path d="M630,300 L630,130" stroke-dasharray="4 3"/>
+        <path d="M622,138 L630,128 L638,138" />
+      </g>
+      <g stroke="#a87510" stroke-width="2" fill="none">
+        <path d="M900,80 L900,45" stroke-dasharray="4 3"/>
+      </g>
+    </svg>
+    <div class="cap">红线＝情绪上行 / 蓝线＝下行 / 金点＝最终落点（片名 + 城市形象）</div>
+  </div>
+
+  <div class="note">
+    <b>这张曲线怎么读：</b>
+    前 4 拍（B1–B4）一路往上爬，观众以为"哦，是个讲方言的笑话"；
+    B5 是第一次反转——<b>不是笑话，是历史</b>；
+    B6–B7 回落，情绪往下走，进入"以为看完了"的松懈；
+    B8–B9 再次起势，观众以为"要升华讲道理了"；
+    <b>B10 是第二次反转——不讲道理，直接给邀请。</b>
+  </div>
+</section>
+
+<!-- ============ 2 八拍节拍表 ============ -->
+<section id="s2">
+  <h2 class="sec"><span class="n">2</span>八拍节拍表（Beats）</h2>
+  <div class="sec-sub">BEAT SHEET · 每一拍解决一个问题，制造一个问题</div>
+
+  <div class="beat" style="--c:var(--red)">
+    <div class="bh"><span class="bn">B1</span><span class="bt">钩子：同事的警告</span><span class="bdir">↑ 起势</span><span class="btm">00:00–00:25</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>小周在高铁上拍 vlog，同事在电话里说："你去包头啊？提醒你一句，那边跟你说的话，你可能一句都听不懂。"</div>
+      <div class="k"><b>观众获得：</b>好奇心（"有多听不懂？"）</div>
+      <div class="k"><b>制造新问题：</b>包头难道不说普通话？</div>
+      <div class="punch"><b>钩子台词：</b>"包头？那地方你注意点，人会跟你说话，但你八成听不懂。"</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--red)">
+    <div class="bh"><span class="bn">B2</span><span class="bt">第一次误判：这不是我想的包头</span><span class="bdir">↑ 递增</span><span class="btm">00:25–00:50</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>下车，出站。满街高楼、车流，没有草原、没有蒙古包。小周在镜头前有点失望。</div>
+      <div class="k"><b>观众获得：</b>确认"包头是座工业城市"</div>
+      <div class="k"><b>制造新问题：</b>那"包头味儿"在哪儿？</div>
+      <div class="punch"><b>台词：</b>"我以为是草原，结果是个钢铁城市。"</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--gold)">
+    <div class="bh"><span class="bn">B3</span><span class="bt">第二跳：稍美摊，第一句听不懂</span><span class="bdir">↑ 递增</span><span class="btm">00:50–01:20</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>贾大爷的摊子。大爷一句本地话，小周愣住。</div>
+      <div class="k"><b>观众获得：</b>第一个笑点 + 第一次认同"是真听不懂"</div>
+      <div class="k"><b>制造新问题：</b>这什么话？</div>
+      <div class="punch"><b>台词：</b>"坐哇，就好。" —— "就好？啥叫就好？"</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--gold)">
+    <div class="bh"><span class="bn">B4</span><span class="bt">第三跳：楼上又是一种话</span><span class="bdir">↑ 递增</span><span class="btm">01:20–01:55</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>刘阿姨在阳台喊话，一口河北话。小周彻底乱了。</div>
+      <div class="k"><b>观众获得：</b>"一个城市两种话？"的错愕</div>
+      <div class="k"><b>制造新问题：</b>到底有多少种？</div>
+      <div class="punch"><b>台词：</b>"等等……这跟刚才那个，不是一个味儿啊。"</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--red)">
+    <div class="bh"><span class="bn">B5</span><span class="bt">【反转①】不是笑话，是一场四十年的搬迁</span><span class="bdir">⇅ 反转·最高点</span><span class="btm">01:55–02:45</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>出租车上，老赵讲他父亲：从沈阳坐了三天绿皮车来，下车啥也没有，风一吹沙子迷眼，一干三十一年。</div>
+      <div class="k"><b>观众获得：</b>从"好笑"突然变"沉"——原来这些口音是搬来的</div>
+      <div class="k"><b>制造新问题：</b>那为什么他们能住在一起？</div>
+      <div class="punch"><b>关键台词：</b>"他就站在那儿，说'这地方能干'。然后一干，一辈子。"</div>
+      <div class="twist"><b>反转设计：</b>此前所有的"搞笑"情绪在这一刻被清空。观众意识到自己笑错了对象——<b>笑的是三代人的迁徙史。</b></div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--blue)">
+    <div class="bh"><span class="bn">B6</span><span class="bt">回落：以为看明白了</span><span class="bdir">↓ 递减</span><span class="btm">02:45–03:20</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>傍晚回到摊子。三个人一桌，三种腔，热热闹闹。小周放松下来，觉得自己懂了。</div>
+      <div class="k"><b>观众获得：</b>答案——"三种口音共存"</div>
+      <div class="k"><b>制造新问题：</b>（故意不制造）让观众以为已经结束</div>
+      <div class="punch"><b>台词：</b>"你咋才来呢？""吃饭儿了没？""坐哇。" —— 三句同时响。</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--blue)">
+    <div class="bh"><span class="bn">B7</span><span class="bt">低谷：电视里的一句，把人砸醒</span><span class="bdir">↓ 最低点</span><span class="btm">03:20–03:45</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>电视飘出一句"建国初期，包头城区人口仅八万余人"。小周低头看桌上的三碗稍美，笑容收住了。</div>
+      <div class="k"><b>观众获得：</b>情绪最低点 + 一个沉重的事实</div>
+      <div class="k"><b>制造新问题：</b>八万人怎么变成一座城？</div>
+      <div class="punch"><b>处理：</b>全片唯一一次"静"——环境音保留，音乐撤掉，3 秒空白。</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--red)">
+    <div class="bh"><span class="bn">B8</span><span class="bt">再起：小周的反问</span><span class="bdir">↑ 陡升</span><span class="btm">03:45–04:20</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>人都走了。小周终于问出全片的核心问题："你们仨，一个山西话一个河北话一个东北话，从来没觉得别扭过？"</div>
+      <div class="k"><b>观众获得：</b>"要升华了"的预期</div>
+      <div class="k"><b>制造新问题：</b>大爷会怎么回答？</div>
+      <div class="punch"><b>台词：</b>"我今天问了一整天……就没觉得别扭过？"</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--red)">
+    <div class="bh"><span class="bn">B9</span><span class="bt">大爷的第一句：不别扭</span><span class="bdir">↑ 峰值前</span><span class="btm">04:20–04:35</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>大爷擦着桌子，头也不抬："别扭啥嘞。"</div>
+      <div class="k"><b>观众获得：</b>松了口气（果然是温情结局）</div>
+      <div class="k"><b>制造新问题：</b>就这一句？</div>
+      <div class="punch"><b>台词：</b>"别扭啥嘞。"</div>
+    </div>
+  </div>
+
+  <div class="beat" style="--c:var(--gold)">
+    <div class="bh"><span class="bn">B10</span><span class="bt">【反转②】不谈包容，只留一屉稍美</span><span class="bdir">⇄ 反转·落点</span><span class="btm">04:35–05:00</span></div>
+    <div class="bb">
+      <div class="k"><b>内容：</b>大爷没有讲"包容""融合"这种大道理。他想了想，说了句家常话，然后问："明天早上还来不？给你留一屉。"</div>
+      <div class="k"><b>观众获得：</b>被"邀请"——不是被教育</div>
+      <div class="k"><b>解决：</b>包头的城市性格：<b>不解释，只招待</b></div>
+      <div class="punch"><b>落点台词：</b>"这地方本来就是大家一拨一拨来的。来的时候不熟，住久了，就都是这儿的人了。"<br>"明天早上还来不？给你留一屉。"</div>
+      <div class="twist"><b>反转设计：</b>观众以为会听到一段"城市宣传语"，结果听到的是<b>一句早饭的邀请</b>——而这恰恰是最好的宣传语。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 分场剧本 ============ -->
+<section id="s3">
+  <h2 class="sec"><span class="n">3</span>分场剧本（含台词）</h2>
+  <div class="sec-sub">SCREENPLAY · 10 场 / 5′00″</div>
+  <p class="lead">
+    <span style="color:var(--red);font-weight:700">红色</span>＝对白；
+    <span style="color:var(--dim);font-style:italic">灰色斜体</span>＝动作；
+    <span style="color:var(--purple);font-weight:700">紫色</span>＝镜头与执行提示。
+  </p>
+
+  <!-- B1 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B1 · 内 · 高铁上 · 白天</span><span class="who">① 同事的警告</span></div>
+    <div class="act">高铁车厢。窗外的风景从城市变成荒地，再变成山。小周把手机架在小桌板上，镜头对着自己。</div>
+    <div class="line"><b>小周</b><em>（对镜头）</em>：今天去包头，出差三天。</div>
+    <div class="act">手机响了，同事打来的。</div>
+    <div class="line"><b>同事</b><em>（画外音，电话）</em>：你去包头啊？</div>
+    <div class="line"><b>小周</b>：嗯，咋了？</div>
+    <div class="line"><b>同事</b>：<b>提醒你一句，那边的人跟你说话，你可能一句都听不懂。</b></div>
+    <div class="line"><b>小周</b><em>（笑）</em>：怎么可能，又不是出国。</div>
+    <div class="line"><b>同事</b>：<b>你去了就知道。</b></div>
+    <div class="act">挂了。小周对着镜头耸肩。</div>
+    <div class="line"><b>小周</b>：他说我会听不懂。我倒要看看。</div>
+    <div class="look"><b>镜头提示：</b>开场 3 秒必须出现"听不懂"这三个字。画面用<b>手机前置摄像头质感</b>，刻意粗糙一点，建立"素人 vlog"的身份。</div>
+    <div class="note"><b>B1 的任务：</b>不解释任何背景，只给观众一个"赌约"。观众会想看小周被打脸。</div>
+  </div>
+
+  <!-- B2 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B2 · 外 · 出站口 / 街面 · 上午</span><span class="who">② 这不是我想的包头</span></div>
+    <div class="act">小周拖着箱子出来，手机举着环拍一圈。高楼、立交、车流、远处的烟囱。</div>
+    <div class="line"><b>小周</b><em>（画外）</em>：说实话，我第一反应是——<b>这哪是包头啊。</b></div>
+    <div class="act">镜头扫过一栋栋楼，扫过路牌"钢铁大街"。</div>
+    <div class="line"><b>小周</b>：我脑子里想的包头，是草原、是蒙古包、是风吹草低见牛羊。</div>
+    <div class="act">他站在路口，四周全是车和人。</div>
+    <div class="line"><b>小周</b>：结果来了发现，<b>这是座钢铁城市。</b></div>
+    <div class="act">他有点失望地叹了口气，把镜头放下了一会儿。再举起来时，画面里是一条早餐街，白汽腾腾。</div>
+    <div class="line"><b>小周</b>：不过同事说，有一家稍美必须吃。</div>
+    <div class="look"><b>镜头提示：</b>这一段要故意把"期待落空"拍实：观众也跟着想"原来包头不是草原啊"。<b>这个"误判"是后面第一次反转的支点。</b></div>
+  </div>
+
+  <!-- B3 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B3 · 内 · 贾大爷的稍美摊 · 上午</span><span class="who">③ 第一句听不懂</span></div>
+    <div class="act">摊子不大，六张桌子。贾大爷在灶台前面，白汽把他半个人罩住。</div>
+    <div class="line"><b>小周</b>：大爷，来一屉稍美，一碗砖茶。</div>
+    <div class="act">大爷没抬头，手一直在笼屉上。</div>
+    <div class="line"><b>贾大爷</b>：<b>坐哇，就好。</b></div>
+    <div class="act">小周坐下，脑门上写着一个问号。</div>
+    <div class="line"><b>小周</b><em>（小声对镜头）</em>：他说"坐哇，就好"。<b>"就好"是什么意思？</b></div>
+    <div class="line"><b>小周</b>：大爷，您刚才说"就好"是……</div>
+    <div class="act">大爷这才抬头，看了他一眼，笑了。</div>
+    <div class="line"><b>贾大爷</b>：<b>就好，就是行。挺好。能吃。</b></div>
+    <div class="line"><b>小周</b><em>（记）</em>：哦……行，挺好，能吃。</div>
+    <div class="act">大爷把一屉稍美放他面前，热气冲上来。</div>
+    <div class="line"><b>贾大爷</b>：<b>趁热。</b></div>
+    <div class="line"><b>小周</b><em>（咬一口，愣住）</em>：……这个真好吃。</div>
+    <div class="look"><b>镜头提示：</b>揭笼屉的瞬间给<b>大特写</b>，蒸汽糊镜头，再从雾里透出大爷的脸。<b>前三秒的钩子就是这口热气。</b></div>
+    <div class="note"><b>B3 的任务：</b>给观众第一个"被打脸"的爽点——同事说得对，真听不懂。同时用稍美把"好感"先建立起来。</div>
+  </div>
+
+  <!-- B4 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B4 · 外 · 同一条巷子 · 二十分钟后</span><span class="who">④ 楼上又是一种话</span></div>
+    <div class="act">小周吃了一半。楼上突然传来一声中气十足的喊。</div>
+    <div class="line"><b>刘阿姨</b><em>（二楼阳台）</em>：<b>老贾！老贾！衣服晾不晾啊？雨停了啊！您赶紧的，别一会儿又下啊！</b></div>
+    <div class="act">小周的筷子停在半空。这个口音的儿化音特别重，尾音往上翘。</div>
+    <div class="line"><b>贾大爷</b><em>（仰头，不紧不慢）</em>：<b>知道咧——</b></div>
+    <div class="line"><b>刘阿姨</b>：<b>知道啥呀知道，您哪回不磨蹭！</b></div>
+    <div class="act">阿姨缩回屋里。小周缓缓放下筷子，看大爷，再看楼上。</div>
+    <div class="line"><b>小周</b>：大爷……<b>她刚才说的，跟您说的不是一个味儿啊。</b></div>
+    <div class="line"><b>贾大爷</b>：她啊。<b>河北的。</b></div>
+    <div class="line"><b>小周</b>：啊？那您呢？</div>
+    <div class="line"><b>贾大爷</b>：<b>我山西的。老山西，我爷那辈儿来的。</b></div>
+    <div class="act">小周低头，吃了一口，又抬头。</div>
+    <div class="line"><b>小周</b>：那……<b>你们俩是邻居，还不是一个地方的人？</b></div>
+    <div class="line"><b>贾大爷</b>：<b>楼上楼下住三十年了。</b></div>
+    <div class="look"><b>镜头提示：</b>阿姨喊话用<b>仰拍</b>，让她压住画面上方；小周抬头时给<b>特写</b>，眼神从"惊讶"变成"懵"。</div>
+    <div class="note"><b>B4 的任务：</b>"一个城市两种话"的错愕。这也是观众此刻的情绪——和 B1 的警告形成了呼应，观众开始相信"这地方真邪门"。</div>
+  </div>
+
+  <!-- B5 反转一 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B5 · 内 · 出租车 / 包钢厂区外 · 上午—中午</span><span class="who">⑤ 【反转①】三天绿皮车与三十一年</span></div>
+    <div class="act">小周上车。后座，手机架在窗边。</div>
+    <div class="line"><b>老赵</b><em>（从后视镜看一眼）</em>：<b>去包钢啊？包钢可大了去了。</b></div>
+    <div class="act">小周抬头。第三种口音。</div>
+    <div class="line"><b>小周</b>：师傅，您是东北的？</div>
+    <div class="line"><b>老赵</b>：<b>我本地人。我爸东北的。</b></div>
+    <div class="line"><b>小周</b>：您本地人，您爸东北的？</div>
+    <div class="line"><b>老赵</b><em>（笑，手在方向盘上拍了拍）</em>：<b>那你咋想呢？</b></div>
+    <div class="act">车过路口。老赵话匣子开了。</div>
+    <div class="line"><b>老赵</b>：<b>我爸五几年来的。那时候我还没生呢。他跟我说，他跟一帮人坐了三天的绿皮车，从沈阳一路晃到这儿。</b></div>
+    <div class="line"><b>小周</b>：三天？</div>
+    <div class="line"><b>老赵</b>：<b>三天。那时候哪有什么高铁。</b></div>
+    <div class="act">车停下。前面就是包钢厂区，高炉在远处冒白汽。风很大。</div>
+    <div class="line"><b>老赵</b><em>（熄火，回头看了一眼）</em>：<b>看见那几个大罐子没？我爸就在那儿，烧锅炉。</b></div>
+    <div class="line"><b>小周</b>：干了多久？</div>
+    <div class="act">老赵想了想。</div>
+    <div class="line"><b>老赵</b>：<b>三十一年。</b></div>
+    <div class="line"><b>老赵</b>：<b>他跟我说，下车一看，啥也没有。风一吹，沙子迷眼。他就站在那儿，说"这地方能干"。</b></div>
+    <div class="act">停了停。</div>
+    <div class="line"><b>老赵</b>：<b>然后一干，一辈子。</b></div>
+    <div class="act">小周没说话。手机还开着，但他没看屏幕了。</div>
+    <div class="look">
+      <b>唯一一处知识旁白（约 40 字）：</b>切高炉全景，旁白轻入——
+      <span style="color:var(--red)">"1954 年包钢开建，全国支援。一列一列火车，把技术工人送进这座空荡荡的城市。"</span>
+    </div>
+    <div class="twist"><b>反转①的机制：</b>前面 B2–B4 是"好笑、离谱、这地方真怪"。到这里观众才发现——<b>这些奇怪的口音，是三代人背井离乡留下来的证据。</b>笑声被清空，情绪从"猎奇"翻成"沉重"。</div>
+    <div class="note"><b>执行要点：</b>老赵说这些的时候<b>不要煽情</b>，越平常越好。"三十一年""一干一辈子"这种话，用闲聊的语气说出来，杀伤力最大。</div>
+  </div>
+
+  <!-- B6 回落 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B6 · 内 · 贾大爷的摊子 · 傍晚 · 雨停</span><span class="who">⑥ 回落：三张嘴一张桌</span></div>
+    <div class="act">天擦黑。摊子里就剩三个人：老赵收车了来吃口热的，刘阿姨下楼收衣服顺手坐下，小周又来了。</div>
+    <div class="line"><b>刘阿姨</b><em>（把小周往凳子上按）</em>：<b>坐这儿！刚出锅的，趁热！</b></div>
+    <div class="line"><b>老赵</b>：<b>哎哟，您这还带管饭的呢。</b></div>
+    <div class="line"><b>刘阿姨</b>：<b>咋的，嫌我多嘴啊？</b></div>
+    <div class="line"><b>老赵</b>：<b>哪能啊！我是说您热情！</b></div>
+    <div class="act">三句话，三种腔。桌上热气腾腾，谁也没觉得奇怪。</div>
+    <div class="line"><b>贾大爷</b><em>（端出最后一屉，往桌上一放）</em>：<b>吃吧。</b></div>
+    <div class="act">小周坐在中间，左右都是声音。他笑了。</div>
+    <div class="line"><b>小周</b>：你们仨……说话都不一样啊。</div>
+    <div class="line"><b>刘阿姨</b>：<b>那有啥？我楼上那位说的还不一样呢。</b></div>
+    <div class="line"><b>老赵</b>：<b>就是。这楼里住着，谁跟谁一个腔啊。</b></div>
+    <div class="look"><b>镜头提示：</b>这一段用<b>一个长镜头</b>，尽量不切。三个人在画面里来回说话，小周坐中间被夹在中间。<b>零旁白、零配乐</b>，只有碗筷声和笑。</div>
+    <div class="note"><b>B6 的任务（关键）：</b>让观众以为"结束了，答案是包容"。<b>这里必须让观众放松警惕，后面的反转才有效。</b></div>
+  </div>
+
+  <!-- B7 低谷 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B7 · 内 · 摊子角落 · 傍晚</span><span class="who">⑦ 低谷：电视里的一句话</span></div>
+    <div class="act">摊子角落的小电视一直开着，声音不大。三个人还在聊。</div>
+    <div class="act">忽然电视里飘出一句新闻播报——</div>
+    <div class="line"><b>电视</b><em>（画外音，不拍屏幕）</em>：<b>……建国初期，包头城区人口仅八万余人……</b></div>
+    <div class="act">小周的动作停了半拍。他没看电视，低头看了一眼桌上的三碗稍美。</div>
+    <div class="act">笑声还在继续，但在他耳朵里退远了。</div>
+    <div class="line"><b>电视</b><em>（越来越模糊）</em>：<b>……到一九六二年，已超过一百万……</b></div>
+    <div class="act">小周慢慢把最后一个稍美吃了。</div>
+    <div class="look"><b>镜头提示：</b>绝对不要拍电视屏幕。只拍小周的脸，和桌上三碗热气。<b>这里要撤掉音乐，只留环境音 3 秒。</b></div>
+    <div class="twist"><b>低谷设计：</b>情绪从"热闹"直坠"沉重"。八万人到一百万，这些数字背后是<b>几代人的背井离乡</b>。观众和小周同时意识到：刚才那顿饭，一点都不轻松。</div>
+  </div>
+
+  <!-- B8 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B8 · 外 · 巷口 · 夜</span><span class="who">⑧ 再起：小周的反问</span></div>
+    <div class="act">人都散了。大爷在收摊子，一盏一盏关灯。小周背上包，站在巷口。</div>
+    <div class="line"><b>小周</b>：大爷。</div>
+    <div class="line"><b>贾大爷</b><em>（继续擦桌子）</em>：<b>嗯。</b></div>
+    <div class="line"><b>小周</b>：我今天问了一整天。</div>
+    <div class="act">大爷的手慢了下来。</div>
+    <div class="line"><b>小周</b>：您是山西来的，阿姨是河北来的，赵师傅他爸是东北来的。<b>你们这几个地方，说话都不一样。</b></div>
+    <div class="line"><b>小周</b>：就没觉得别扭过？</div>
+    <div class="act">大爷直起腰，看着他。镜头停在两个人的侧脸。</div>
+    <div class="look"><b>镜头提示：</b>这里是全片<b>节奏最慢的一段</b>，镜头不要切，让沉默停留 2 秒再让大爷开口。</div>
+  </div>
+
+  <!-- B9 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B9 · 外 · 巷口 · 夜</span><span class="who">⑨ 大爷的第一句：不别扭</span></div>
+    <div class="line"><b>贾大爷</b>：<b>别扭啥嘞。</b></div>
+    <div class="act">他把抹布搭在肩上，抬头看了看巷子里的灯。</div>
+    <div class="look"><b>镜头提示：</b>说完这句<b>不要马上接话</b>，让观众以为到此为止，甚至可以让画面稍暗半拍。<b>这个"停顿"是第二次反转的引信。</b></div>
+  </div>
+
+  <!-- B10 反转二 -->
+  <div class="dlg">
+    <div class="dh"><span class="where">B10 · 外 · 巷口 / 巷子深处 · 夜</span><span class="who">⑩ 【反转②】只留一屉稍美</span></div>
+    <div class="line"><b>贾大爷</b>：<b>这地方，本来就是大家一拨一拨来的。</b></div>
+    <div class="act">停了一下。</div>
+    <div class="line"><b>贾大爷</b>：<b>来的时候不熟，住久了，就都是这儿的人了。</b></div>
+    <div class="act">大爷转过头，看着小周。</div>
+    <div class="line"><b>贾大爷</b>：<b>明天早上还来不？给你留一屉。</b></div>
+    <div class="act">小周愣了一下，笑了。他挥手，转身走进巷子。</div>
+    <div class="act">镜头留在原地。大爷继续收摊。巷子里的灯，一盏一盏亮起来。</div>
+    <div class="twist"><b>反转②的机制：</b>观众在 B8–B9 已经预期"要讲一段关于包容的大道理"甚至"城市宣传语"。<b>但大爷讲的是一屉稍美。</b>没有任何价值宣导，只有一个本地人对异乡人最朴素的邀请。</div>
+    <div class="look">
+      <b>片尾处理：</b>最后一句说完后<b>不加任何旁白</b>。音乐（钢琴单音或马头琴长音）起，画面留在亮灯的巷子上，片名浮现：
+      <div style="text-align:center;margin-top:10px;font-size:16px;color:var(--red);font-weight:800;line-height:1.9">
+        包头，你到底算哪儿的人<br>
+        <span style="font-size:12px;color:var(--dim);font-weight:400">——这座城从不回答，只是留你一屉稍美</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 反转说明 ============ -->
+<section id="s4">
+  <h2 class="sec"><span class="n">4</span>两次反转的设计说明</h2>
+  <div class="sec-sub">WHY IT WORKS · 为什么这个结构能抓住人</div>
+
+  <h3 class="sub">4.1 两次反转不能一样</h3>
+  <table class="tb">
+    <tr><th style="width:80px">反转</th><th>观众原本以为</th><th>实际发生</th><th>情绪变化</th></tr>
+    <tr>
+      <td><b>第一次</b><br>B5</td>
+      <td>"这是个搞笑方言视频，看外地人出糗"</td>
+      <td>口音背后是三代人的迁移与孤身奉献</td>
+      <td>轻浮 → <b>沉重</b>（笑不出来了）</td>
+    </tr>
+    <tr>
+      <td><b>第二次</b><br>B10</td>
+      <td>"接下来要讲包容、讲融合，一段煽情的宣传"</td>
+      <td>大爷只问了一句"明天还来不"</td>
+      <td>期待说教 → <b>被邀请</b>（放下防备）</td>
+    </tr>
+  </table>
+  <div class="note">
+    <b>区别：</b>第一次反转是<b>信息反转</b>（原来口音不是笑话而是历史）；第二次反转是<b>态度反转</b>（原来不用讲道理，一顿早饭就够了）。<b>一次改认知，一次改情感</b>，所以不会重复。
+  </div>
+
+  <h3 class="sub">4.2 每一步都在"建立—打破"</h3>
+  <table class="tb">
+    <tr><th style="width:70px">拍数</th><th>建立（观众信什么）</th><th>打破（观众发现什么）</th></tr>
+    <tr><td>B1</td><td>"包头就是内蒙古，应该是草原"</td><td>同事警告：你会听不懂</td></tr>
+    <tr><td>B2</td><td>"包头应该有草原味儿"</td><td>落空：满街高楼烟囱</td></tr>
+    <tr><td>B3</td><td>"方言就是口音重一点"</td><td>完全听不懂</td></tr>
+    <tr><td>B4</td><td>"一个城市说一种话"</td><td>楼上楼下两种话</td></tr>
+    <tr><td><b>B5</b></td><td>"这是好笑的怪事"</td><td><b>这是三代人的迁徙</b></td></tr>
+    <tr><td>B6</td><td>"答案就是包容共存"</td><td>（先让观众以为猜对了）</td></tr>
+    <tr><td>B7</td><td>"这是个轻松的故事"</td><td>八万人到一百万，背后是离别</td></tr>
+    <tr><td>B8</td><td>"要开始升华了"</td><td>（把球交给大爷）</td></tr>
+    <tr><td><b>B10</b></td><td>"要听到一段城市宣言"</td><td><b>只是一屉稍美</b></td></tr>
+  </table>
+
+  <h3 class="sub">4.3 为什么这样适合"宣传包头"</h3>
+  <div class="warn">
+    <b>宣传片最大的毛病是"说得太满"。</b>城市形象片习惯性地说"包头是一座开放包容的城市"——但这句话说了等于没说，观众记不住。
+    <br><br>
+    <b>这个结构把宣传做成了"体验"：</b>
+    <br>· 观众先<b>看不见</b>包头的样子（B2 落空）
+    <br>· 再被口音<b>甩一脸困惑</b>（B3、B4）
+    <br>· 然后被告知口音背后的<b>牺牲</b>（B5）
+    <br>· 接着亲眼看到<b>不同口音的人坐一张桌子</b>（B6）
+    <br>· 最后被一句"明天还来不"<b>邀请进来</b>（B10）
+    <br><br>
+    观众看完不会复述"包头很包容"，但会记住<b>"那个大爷说我明天还来，他给我留一屉"</b>。这就是宣传的胜利——<b>让城市变成一个人，让观众想见他。</b>
+  </div>
+</section>
+
+<!-- ============ 5 城市宣传落点 ============ -->
+<section id="s5">
+  <h2 class="sec"><span class="n">5</span>城市宣传的落点设计</h2>
+  <div class="sec-sub">CITY PLACEMENT · 让包头自己成为主角</div>
+
+  <p class="lead">这条片子表面讲方言，<b>实际是包头城市形象片</b>。所有宣传元素都不能"贴上去"，而要"长在故事里"。</p>
+
+  <div class="cityval">
+    <h4>落点一：工业城市的"硬"与人情的"软"</h4>
+    <p>观众开局看到的是<b>钢铁城市</b>（高楼、烟囱、立交），落空失望。最后发现这座城市最软的东西是<b>一张桌子、一屉稍美、一句"明天还来"</b>。</p>
+    <p><b>宣传点：</b>包头不是冷的工业城，是热乎的。</p>
+  </div>
+
+  <div class="cityval">
+    <h4>落点二：移民城市＝"谁都能进来"</h4>
+    <p>三套口音、三种来历、一张桌子——<b>这是最有说服力的"包容"证据，比任何口号都硬。</b></p>
+    <p><b>宣传点：</b>包头的底色就是"大家一拨一拨来的"，来的人最后都成了本地人。</p>
+  </div>
+
+  <div class="cityval">
+    <h4>落点三：不解释，只招待</h4>
+    <p>大爷从头到尾没有解释过一句"包头有多好"。他只是<b>做了四十年早点、招呼了三十年邻居、留了一屉给外地人</b>。</p>
+    <p><b>宣传点：</b>包头人不太会说漂亮话，但会给你留饭。这是城市性格，也是最难复制的城市品牌。</p>
+  </div>
+
+  <div class="cityval">
+    <h4>落点四：从"草原想象"到"工业现实"再到"生活真相"</h4>
+    <p>观众的心路：想来看草原（B1–B2）→ 发现是工业城（失望）→ 被口音搞懵（困惑）→ 看见人情（温暖）→ 记住这座城（认同）。</p>
+    <p><b>宣传点：</b>包头的魅力不在标签上，在生活里。</p>
+  </div>
+
+  <div class="slogan">
+    "这地方，本来就是大家一拨一拨来的。"<br>
+    ——包头的城市底色
+  </div>
+
+  <h3 class="sub">5.1 可植入的城市元素清单</h3>
+  <table class="tb">
+    <tr><th style="width:120px">元素</th><th>植入位置</th><th>方式</th></tr>
+    <tr><td>钢铁大街</td><td>B2 出站后</td><td>路牌入镜，小周念出"钢铁大街"</td></tr>
+    <tr><td>包钢厂区</td><td>B5 出租车后段</td><td>高炉全景，老赵指认"我爸就在那儿"</td></tr>
+    <tr><td>东河老巷</td><td>B3、B4、B6、B8</td><td>全片主场景，青砖门楼、晾衣绳</td></tr>
+    <tr><td>稍美</td><td>全片</td><td>核心道具，揭笼屉大特写</td></tr>
+    <tr><td>市民生活</td><td>B6 长镜头</td><td>街坊聊天、下棋、上下班</td></tr>
+    <tr><td>黄河流向</td><td>B10 片尾</td><td>可选：巷子尽头远景带过河面</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>注意：</b>不要出现"某某景区""某某公园"的硬广镜头。这条片子的宣传力来自<b>生活质感</b>，一旦插入航拍景区，调性会立刻掉档。景区可以留给另一条片子。
+  </div>
+</section>
+
+<!-- ============ 6 制作建议 ============ -->
+<section id="s6">
+  <h2 class="sec"><span class="n">6</span>制作建议</h2>
+  <div class="sec-sub">PRODUCTION NOTES</div>
+
+  <h3 class="sub">6.1 节奏控制（最重要的执行点）</h3>
+  <table class="tb">
+    <tr><th style="width:100px">段落</th><th>镜头长度</th><th>剪辑节奏</th></tr>
+    <tr><td>B1–B2</td><td>2–4 秒/镜</td><td>快切，建立"vlog 感"</td></tr>
+    <tr><td>B3–B4</td><td>3–5 秒/镜</td><td>中间偏快，保留笑点停顿</td></tr>
+    <tr><td><b>B5</b></td><td><b>6–10 秒/镜</b></td><td><b>明显放慢，给情绪沉底的时间</b></td></tr>
+    <tr><td>B6</td><td>长镜头</td><td>一个镜头拍完，不要切碎</td></tr>
+    <tr><td><b>B7</b></td><td><b>8–12 秒/镜</b></td><td><b>最慢，留 3 秒静默</b></td></tr>
+    <tr><td>B8–B9</td><td>5–8 秒/镜</td><td>回到对话，安静</td></tr>
+    <tr><td><b>B10</b></td><td>固定镜头</td><td>不切，让灯一盏盏亮起来</td></tr>
+  </table>
+  <div class="note"><b>一句话原则：</b>越接近反转，镜头越长；越接近笑点，镜头越短。<b>剪辑节奏本身就是情绪的一部分。</b></div>
+
+  <h3 class="sub">6.2 配音与表演</h3>
+  <table class="tb">
+    <tr><th style="width:90px">角色</th><th>表演关键</th></tr>
+    <tr><td>小周</td><td>前期话多、爱自嘲、爱对着镜头说；<b>从 B5 开始话变少、表情变沉</b>。全片的情绪变化主要由他承担。</td></tr>
+    <tr><td>贾大爷</td><td>全程不紧不慢，<b>越到后面越慢</b>。最后那几句不要煽情，像在说一件再平常不过的事。</td></tr>
+    <tr><td>刘阿姨</td><td>能量最高，负责全片的"热气"。台词要快、要响。</td></tr>
+    <tr><td>老赵</td><td>闲聊天语气，讲父亲时不要停顿太久——<b>越平常越扎心</b>。</td></tr>
+  </table>
+
+  <h3 class="sub">6.3 拍摄顺序建议</h3>
+  <div class="note">
+    <b>先拍 B10 和 B9</b>（最难的落点），再拍 B5（情绪最重），最后拍 B1–B4（轻松段）。<br>
+    原因：演员越往后越松，如果先拍轻松段，后面的重场很容易演过头。<b>先重后轻，情绪更真。</b>
+  </div>
+
+  <h3 class="sub">6.4 与已有文件的对应</h3>
+  <table class="tb">
+    <tr><th style="width:190px">文件</th><th>关系</th></tr>
+    <tr><td><a href="剧本-故事版-一碗稍美三种口音.html">剧本-故事版-一碗稍美三种口音.html</a></td><td>故事版 V1，线性叙事</td></tr>
+    <tr><td><a href="剧本-包头三种方言.html">剧本-包头三种方言.html</a></td><td>知识讲述版（1054 字旁白），可作科普切片</td></tr>
+    <tr><td><a href="立项书-包头三种方言.html">立项书-包头三种方言.html</a></td><td>立项书，本结构可作为其"创作方向"的进阶实现</td></tr>
+    <tr><td><a href="包头AIGC科普视频选题库.html">包头AIGC科普视频选题库.html</a></td><td>选题总库 24 号</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>版本建议：</b>故事版 V1（线性温情叙事）适合<b>视频号长视频</b>；本反转结构版适合<b>抖音 / 小红书主发</b>——因为它前 25 秒就有钩子，第 1 分 55 秒的第一次反转正好卡在完播瓶颈上，能显著拉高完播率。
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    《包头，你到底算哪儿的人》反转结构剧本 · 5′00″ · 10 拍 / 2 次反转 / 0 次说教<br>
+    需要我把这版做成 <b>分镜提示词包</b> 或 <b>拍摄通告单</b>，随时说。
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>剧本｜包头人一张嘴，你就知道他家住哪个区</title>
+<style>
+  :root{
+    --bg:#faf8f3; --bg2:#f3eee3; --card:#ffffff; --line:#e3dccd; --line2:#d5cab2;
+    --txt:#2b2a26; --sub:#575244; --dim:#8c8574;
+    --red:#b3403c; --gold:#a87510; --blue:#2f6fa8; --green:#3f7d4e;
+    --purple:#7a5aa6; --orange:#b8632a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.78; padding-bottom:70px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== 头部 ===== */
+  header{
+    background:linear-gradient(180deg,#fdfbf6,#f4eee0);
+    border-bottom:1px solid var(--line); padding:38px 0 28px;
+  }
+  .kicker{
+    display:inline-block;font-size:11.5px;letter-spacing:.28em;color:var(--gold);
+    border:1px solid #e6d8b0;background:#fdf7e6;border-radius:999px;padding:4px 14px;margin-bottom:16px;
+  }
+  h1{font-size:30px;font-weight:800;line-height:1.35;letter-spacing:.3px;margin-bottom:10px}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{color:var(--sub);font-size:14.5px;max-width:760px;margin-bottom:20px}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+  .spec{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+  .spec .k{font-size:11px;color:var(--dim);letter-spacing:.06em;margin-bottom:2px}
+  .spec .v{font-size:14px;font-weight:700;color:var(--txt)}
+  .spec .v small{font-weight:400;color:var(--dim);font-size:11.5px}
+
+  /* ===== 锚点导航 ===== */
+  .anchors{
+    position:sticky;top:0;z-index:60;background:rgba(250,248,243,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);
+    padding:9px 0;margin-bottom:26px;box-shadow:0 2px 10px rgba(120,100,70,.06);
+  }
+  .anchors .wrap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+  .anchors .wrap::-webkit-scrollbar{height:4px}
+  .anchors .wrap::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .anchors a{
+    flex:none;font-size:12.5px;color:var(--sub);border:1px solid var(--line2);
+    background:#fff;border-radius:999px;padding:5px 12px;white-space:nowrap;transition:.16s;
+  }
+  .anchors a:hover{background:#fdf8ec;border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+  /* ===== 通用块 ===== */
+  section{margin-bottom:38px;scroll-margin-top:64px}
+  h2.sec{
+    font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;
+    padding-bottom:10px;margin-bottom:16px;border-bottom:2px solid var(--line2);
+  }
+  h2.sec .n{
+    font-family:Georgia,serif;font-size:13px;color:#fff;background:var(--red);
+    width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+    border-radius:7px;flex:none;font-weight:700;
+  }
+  .lead{color:var(--sub);font-size:14px;margin-bottom:16px}
+
+  /* ===== 人物设定 ===== */
+  .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .who{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px;position:relative;border-top:3px solid var(--c,var(--blue))}
+  .who .name{font-size:15px;font-weight:800;margin-bottom:3px}
+  .who .role{font-size:11.5px;color:var(--c,var(--blue));font-weight:600;margin-bottom:6px;letter-spacing:.02em}
+  .who .desc{font-size:12.8px;color:var(--sub);line-height:1.65}
+  .who .tts{margin-top:8px;font-size:11px;color:var(--dim);background:#f8f5ed;border-radius:5px;padding:5px 8px;line-height:1.6}
+
+  /* ===== 时间轴 ===== */
+  .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tl-i{background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+  .tl-i .t{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.03em}
+  .tl-i .d{font-size:12.8px;color:var(--sub);margin-top:3px;line-height:1.55}
+
+  /* ===== 分镜表 ===== */
+  .shot{
+    background:#fff;border:1px solid var(--line);border-radius:11px;
+    margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(120,100,70,.05);
+  }
+  .shot .head{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:11px 15px;background:#fbf8f1;border-bottom:1px solid var(--line);
+  }
+  .shot .head .sn{
+    font-family:Georgia,serif;font-size:12px;font-weight:700;color:#fff;background:var(--sc,var(--blue));
+    border-radius:5px;padding:2px 8px;
+  }
+  .shot .head .ttl{font-size:14.5px;font-weight:800;flex:1;min-width:150px}
+  .shot .head .tm{font-size:11.5px;color:var(--dim);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .shot .body{padding:13px 15px 15px;display:grid;grid-template-columns:1fr;gap:11px}
+  @media(min-width:720px){ .shot .body{grid-template-columns:1.15fr 1fr} }
+  .col-v{font-size:11px;color:var(--dim);letter-spacing:.1em;margin-bottom:4px;font-weight:700}
+  .col-v.vo{color:var(--red)}
+  .col-v.vi{color:var(--blue)}
+  .vo p{
+    font-size:14.5px;line-height:1.85;color:#26241f;
+    padding:9px 12px;background:#fdfaf4;border-left:3px solid #ecdfc2;border-radius:0 6px 6px 0;margin-bottom:8px;
+  }
+  .vo p:last-child{margin-bottom:0}
+  .vo p b{color:var(--red)}
+  .vi p{font-size:12.8px;color:var(--sub);line-height:1.72;margin-bottom:7px;padding-left:13px;position:relative}
+  .vi p::before{content:"▸";position:absolute;left:0;color:#c9bda1;font-size:11px;top:1px}
+  .vi p:last-child{margin-bottom:0}
+  .vi p b{color:var(--txt);font-weight:600}
+  .vi p .prompt{display:block;margin-top:3px;color:#7d7666;font-size:11.8px;font-style:italic;background:#f7f5ef;border-radius:4px;padding:4px 7px;line-height:1.6}
+  .note{
+    margin-top:10px;font-size:12px;color:var(--sub);background:#f4f8f3;
+    border-left:3px solid var(--green);border-radius:0 6px 6px 0;padding:8px 11px;line-height:1.7;
+  }
+  .note b{color:var(--green)}
+
+  /* ===== 音频脚本 ===== */
+  .audio{background:#fff;border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:0 10px 10px 0;padding:15px 17px;margin-bottom:12px}
+  .audio h4{font-size:14px;color:var(--purple);margin-bottom:7px}
+  .audio table{width:100%;border-collapse:collapse;font-size:12.8px}
+  .audio th{text-align:left;color:var(--dim);font-weight:600;font-size:11.5px;padding:5px 8px;border-bottom:1px solid var(--line)}
+  .audio td{padding:6px 8px;border-bottom:1px dashed var(--line);color:var(--sub);vertical-align:top}
+  .audio td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+
+  /* ===== 素材清单 ===== */
+  .mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:11px}
+  .mat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .mat h4{font-size:13px;color:var(--orange);margin-bottom:6px;font-weight:800}
+  .mat ul{list-style:none}
+  .mat li{font-size:12.6px;color:var(--sub);padding-left:12px;position:relative;margin-bottom:4px;line-height:1.62}
+  .mat li::before{content:"·";position:absolute;left:2px;color:var(--orange);font-weight:800}
+
+  /* ===== 注意事项 ===== */
+  .tips{background:#fffaf2;border:1px solid #eadfc4;border-radius:10px;padding:16px 18px}
+  .tips li{font-size:13px;color:var(--sub);margin-left:18px;margin-bottom:7px;line-height:1.72}
+  .tips li b{color:var(--red)}
+
+  /* ===== 标题 & 发布 ===== */
+  .pub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:11px}
+  .pub-i{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .pub-i .k{font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:5px}
+  .pub-i .v{font-size:13.5px;color:var(--txt);line-height:1.7}
+  .pub-i .v small{display:block;color:var(--dim);font-size:11.5px;margin-top:4px}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);line-height:1.9}
+
+  #toTop{
+    position:fixed;right:20px;bottom:22px;z-index:90;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line2);background:#fff;color:var(--red);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(120,100,70,.18);
+    transition:.2s;opacity:0;pointer-events:none;transform:translateY(10px);
+  }
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff}
+  @media(max-width:640px){
+    h1{font-size:22px} .sub{font-size:13.5px}
+    .vo p{font-size:14px}
+    .shot .head .ttl{font-size:13.5px}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <div class="kicker">包头 AIGC 科普 · 完整制作剧本</div>
+    <h1>包头人一张嘴，<em>你就知道他家住哪个区</em></h1>
+    <p class="sub">
+      选题库第 24 号 · 语言 &amp; 移民题材。风格：活泼、口语、带梗，不端着。<br>
+      全片 4 个方言角色、6 个分镜、约 <b>4 分 10 秒</b>，含完整旁白、AIGC 画面提示词、配音方案和素材清单。
+    </p>
+    <div class="specs">
+      <div class="spec"><div class="k">TYPE 类型</div><div class="v">语言科普 / 城市人文</div></div>
+      <div class="spec"><div class="k">DURATION 时长</div><div class="v">4′10″ <small>（3–5 分钟区间）</small></div></div>
+      <div class="spec"><div class="k">RATIO 画幅</div><div class="v">16:9 横屏 <small>9:16 竖版可裁切</small></div></div>
+      <div class="spec"><div class="k">VOICE 配音</div><div class="v">1 主述 + 4 角色</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#s1">① 设定</a>
+    <a href="#s2">② 节奏</a>
+    <a href="#s3">③ 逐镜剧本</a>
+    <a href="#s4">④ 配音脚本</a>
+    <a href="#s5">⑤ 素材清单</a>
+    <a href="#s6">⑥ 避坑</a>
+    <a href="#s7">⑦ 标题封面</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ========== 1 设定 ========== -->
+<section id="s1">
+  <h2 class="sec"><span class="n">1</span>人物设定与一句钩子</h2>
+  <p class="lead">
+    <b>核心命题：</b>包头不是一座"有历史"的城市，是一座"被搬来"的城市。70 年三次移民潮，把山西话、河北话、东北话一起按在了一张地图上。
+    这条片子的爽点不是讲语言学，是讲<b>身份辨认</b>——每个包头人都能对号入座。
+  </p>
+  <p class="lead" style="background:#fdf7e6;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 7px 7px 0">
+    <b>黄金三秒钩子：</b>"包头有个特别邪门的现象——你随便拉一个本地人开口说三句话，我基本能猜出他家住哪个区。"
+  </p>
+  <div class="cast">
+    <div class="who" style="--c:var(--red)">
+      <div class="name">主述（你/旁白）</div>
+      <div class="role">NARRATOR · 全程</div>
+      <div class="desc">不端着，像个懂行的本地朋友。偶尔自嘲，偶尔抖包袱。语速中偏快，句尾上扬。</div>
+      <div class="tts">音色建议：年轻男声 / 明亮女声，语速 1.1×，不要"播音腔"</div>
+    </div>
+    <div class="who" style="--c:var(--gold)">
+      <div class="name">东河区大爷</div>
+      <div class="role">角色A · 晋语包头话</div>
+      <div class="desc">60 岁上下，卖稍美的老板或者修自行车的。说话自带一种"我啥没见过"的松弛感。入声短促，句尾爱拖。</div>
+      <div class="tts">关键词：<b>入声、短促、拖尾</b>。参考晋语大同包头片</div>
+    </div>
+    <div class="who" style="--c:var(--blue)">
+      <div class="name">青山阿姨</div>
+      <div class="role">角色B · 河北话</div>
+      <div class="desc">55 岁上下，操着一口比北京话更"往南一点"的河北味。热情、嗓门大、爱反问。</div>
+      <div class="tts">关键词：<b>儿化偏高、上扬、语速快</b></div>
+    </div>
+    <div class="who" style="--c:var(--green)">
+      <div class="name">昆区大哥</div>
+      <div class="role">角色C · 东北话</div>
+      <div class="desc">50 岁上下，钢厂子弟，一口辽宁味。自带幽默感，"整""咋""贼"高频输出。</div>
+      <div class="tts">关键词：<b>平翘舌不分、音调平、语气词多</b></div>
+    </div>
+    <div class="who" style="--c:var(--purple)">
+      <div class="name">达茂老牧人</div>
+      <div class="role">角色D · 蒙古语</div>
+      <div class="desc">70 岁上下，安静，语速慢。全片只出现一次，是情绪落点，不是搞笑点。</div>
+      <div class="tts">关键词：<b>低沉、慢、留白多</b>。念地名用蒙古语原音</div>
+    </div>
+    <div class="who" style="--c:var(--orange)">
+      <div class="name">"外地人"（可选彩蛋）</div>
+      <div class="role">角色E · 普通话</div>
+      <div class="desc">结尾 3 秒出场，被三种方言包围后一脸懵。用来引出价值观收尾。</div>
+      <div class="tts">关键词：<b>标准普通话、略带迟疑</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2 节奏 ========== -->
+<section id="s2">
+  <h2 class="sec"><span class="n">2</span>时间轴与节奏设计</h2>
+  <p class="lead">横屏短视频最怕"平"。全片用 <b>钩子 → 立论 → 三个方言 → 反差反转 → 情绪落点 → 价值观收尾</b> 的六段式，每 40 秒必须出现一次变化。</p>
+  <div class="tl">
+    <div class="tl-i"><div class="t">00:00–00:15</div><div class="d"><b>钩子</b><br>三个方言角色闪电出场</div></div>
+    <div class="tl-i"><div class="t">00:15–00:50</div><div class="d"><b>东河区</b><br>走西口 + 入声</div></div>
+    <div class="tl-i"><div class="t">00:50–01:30</div><div class="d"><b>青山区</b><br>河北援建 + 儿化</div></div>
+    <div class="tl-i"><div class="t">01:30–02:10</div><div class="d"><b>昆都仑区</b><br>包钢 + 东北话</div></div>
+    <div class="tl-i"><div class="t">02:10–02:35</div><div class="d"><b>数据高潮</b><br>8万人 → 100多万</div></div>
+    <div class="tl-i"><div class="t">02:35–03:30</div><div class="d"><b>反转</b><br>谁说这三种话其实不冲突</div></div>
+    <div class="tl-i"><div class="t">03:30–04:10</div><div class="d"><b>落点</b><br>蒙古语 + 价值观收尾</div></div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <b>节奏铁律：</b>每 20–25 秒必须换一次画面；每 40 秒必须换一次语速或情绪；全片至少三次"数据/地图硬切"，防止观众划走。
+  </div>
+</section>
+
+<!-- ========== 3 逐镜剧本 ========== -->
+<section id="s3">
+  <h2 class="sec"><span class="n">3</span>逐镜剧本（旁白 · 画面 · 提示词）</h2>
+  <p class="lead">
+    左侧是<b>可直接录的旁白</b>（≈1100 字，按 260 字/分钟的语速算出 4′10″）；右侧是<b>画面</b>与<b>AIGC 提示词</b>。
+    加粗处是重音，实际录音时该重读。
+  </p>
+
+  <!-- 镜 1 -->
+  <div class="shot" style="--sc:var(--red)">
+    <div class="head">
+      <span class="sn">SH 01</span>
+      <span class="ttl">钩子：三种人，三种口音</span>
+      <span class="tm">00:00 – 00:15</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v vo">旁白 VO</div>
+        <div class="vo">
+          <p>包头有个特别邪门的现象——</p>
+          <p>你在街上随便拉一个本地人，让他说三句话，我基本能猜出他家住哪个区。</p>
+          <p>不信？咱们试一下。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v vi">画面 / 提示词</div>
+        <div class="vi">
+          <p><b>画面：</b>快切三连——卖稍美的摊子、菜市场、钢厂门口。三个中景人物正面直视镜头，像在跟观众说话。<b>字幕打在人物脸上。</b></p>
+          <p>快节奏鼓点，每切一次画面"咚"一声。</p>
+          <p><b>AIGC 提示词：</b><span class="prompt">realistic documentary photo, Chinese street scene in Baotou Inner Mongolia, middle-aged man selling shaomai at a breakfast stall, morning light, shallow depth of field, handheld camera feel, 16:9</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 镜 2 -->
+  <div class="shot" style="--sc:var(--gold)">
+    <div class="head">
+      <span class="sn">SH 02</span>
+      <span class="ttl">东河区：走西口带来的短促感</span>
+      <span class="tm">00:15 – 00:50</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v vo">旁白 VO</div>
+        <div class="vo">
+          <p>先说东河区。老包头的心脏，当年叫"包头镇"。</p>
+          <p>这儿的口音，叫<b>"此地话"</b>，属于晋语。说白了就是——山西味儿。</p>
+          <p>为啥？因为清朝末年，成千上万的山西人一路往北走，走到包头就不走了。这就是"走西口"。东河区的移民后代，府谷、河曲来的最多。</p>
+          <p>所以东河人说话，短、快、往下砸。最绝的是，直到今天，包头话还是<b>中国保留入声的最北地区之一</b>。</p>
+          <p>啥叫入声？就是字念到一半"咔"一声就停住，特别有劲儿。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v vi">画面 / 提示词</div>
+        <div class="vi">
+          <p><b>画面：</b>东河区老城巷子，砖墙、青瓦、老门楼。老人坐在门口择菜。横幅字幕"此地话 = 晋语"。</p>
+          <p>中段插入一张"走西口路线图"动画：山西 → 杀虎口 → 归化 → 包头，一条线慢慢点亮。</p>
+          <p><b>音效：</b>远处传来二人台小调，压低做人声背景。</p>
+          <p><b>AIGC 提示词：</b><span class="prompt">old Chinese town alley in Donghe district, grey brick walls, tiled roof gate, elderly Chinese man sitting on a stool sorting vegetables, warm afternoon light, documentary photography, 16:9</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>小技巧：</b>说到"咔一声"的时候，让画面里的老人真的把一句话掐断，配一个木鱼似的短促音效，观众会笑。</div>
+  </div>
+
+  <!-- 镜 3 -->
+  <div class="shot" style="--sc:var(--blue)">
+    <div class="head">
+      <span class="sn">SH 03</span>
+      <span class="ttl">青山区：一口"援建味儿"的河北话</span>
+      <span class="tm">00:50 – 01:30</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v vo">旁白 VO</div>
+        <div class="vo">
+          <p>再往北走，青山区。</p>
+          <p>这儿的老人一张嘴，你可能会以为自己在河北。没错——青山区是"一五"时期为包钢配套建起来的，大批河北、天津、山东的援建人员被分配到这儿。</p>
+          <p>所以青山话，儿化音特别重，句尾还爱往上扬。</p>
+          <p>"您<b>吃饭儿</b>了吗？""<b>哪儿</b>去呀？"——听着倍儿亲切。</p>
+          <p>有意思的是，这些人的孩子生在这儿、长在这儿，说的是普通话，但只要一着急，那个河北味儿"唰"就上来了。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v vi">画面 / 提示词</div>
+        <div class="vi">
+          <p><b>画面：</b>青山区家属楼，红砖楼、水泥台阶、楼下一排晾着的被子。一位阿姨在阳台上收衣服，冲楼下喊人。</p>
+          <p>插入老照片风格画面：1950 年代火车站，扛着行李的年轻人下车。</p>
+          <p><b>字幕：</b>"一五计划·内蒙古5个苏援项目全部落地包头"</p>
+          <p><b>AIGC 提示词：</b><span class="prompt">1950s Soviet-style red brick residential building in Qingshan district Baotou, Chinese woman on balcony hanging laundry, shouting to neighbor, vintage film grain, warm nostalgic tone, 16:9</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>小技巧：</b>"只要一着急，那个河北味儿唰就上来了"——这一句一定要配"平时普通话 → 突然变河北话"的瞬切画面，是全片最好笑的点之一。</div>
+  </div>
+
+  <!-- 镜 4 -->
+  <div class="shot" style="--sc:var(--green)">
+    <div class="head">
+      <span class="sn">SH 04</span>
+      <span class="ttl">昆都仑区：钢厂门口的辽宁话</span>
+      <span class="tm">01:30 – 02:10</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v vo">旁白 VO</div>
+        <div class="vo">
+          <p>然后是昆都仑区。这个区更直接——它是<b>包钢</b>长出来的。</p>
+          <p>1954 年包钢开建，全国支援。鞍钢的人、设备，一火车一火车地往这儿拉。来的人里头，辽宁的最多。</p>
+          <p>所以昆区话，是东北话。</p>
+          <p>"你<b>咋</b>才来呢？""这玩意儿<b>贼</b>好吃！""<b>整</b>两口？"——一句话三个东北词，不带喘气的。</p>
+          <p>有意思的地方在这儿：昆区人和青山人，一个说东北话，一个说河北话，明明是两个省的口音，坐在同一张桌上吃饭，居然完全不觉得别扭。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v vi">画面 / 提示词</div>
+        <div class="vi">
+          <p><b>画面：</b>包钢厂区外景，高炉剪影、蒸汽、管道。切到老钢厂食堂，几个老工人围桌吃饭，笑着说话。</p>
+          <p><b>字幕位置</b>：东北话三个词"咋 / 贼 / 整"依次弹出，配"叮叮叮"音效。</p>
+          <p><b>AIGC 提示词：</b><span class="prompt">industrial steel plant in Baotou, blast furnace silhouette with steam at dusk, cinematic wide shot, cold blue and warm orange contrast, documentary, 16:9</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 镜 5 -->
+  <div class="shot" style="--sc:var(--orange)">
+    <div class="head">
+      <span class="sn">SH 05</span>
+      <span class="ttl">数据高潮：8 万 → 100 多万</span>
+      <span class="tm">02:10 – 02:35</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v vo">旁白 VO</div>
+        <div class="vo">
+          <p>你现在捋一下：</p>
+          <p>东河区，山西话。青山区，河北话。昆都仑区，东北话。</p>
+          <p>一个市，三个区，三种口音，互相还都能听懂。</p>
+          <p>凭什么？看一组数字——</p>
+          <p>建国初期，包头城只有 <b>8 万人</b>。到 1962 年，<b>一百多万</b>。</p>
+          <p>十几年，人口翻了十几倍。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v vi">画面 / 提示词</div>
+        <div class="vi">
+          <p><b>画面：</b>包头市域地图，三个区依次亮起，各配一个口音图标。</p>
+          <p>然后是一个<b>人口计数器动画</b>：80,000 一路狂飙到 1,000,000+，数字滚动，背景音是火车汽笛 + 打字机声。</p>
+          <p><b>AIGC 提示词：</b><span class="prompt">animated map of Baotou city districts glowing sequentially, data visualization style, population counter rolling from 80000 to 1000000, clean modern infographic aesthetic, 16:9</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>这是全片的数据高潮。</b>计数器一定要有"刹车感"——滚到 1,000,000 之后停半秒，画面静一拍，再说话。</div>
+  </div>
+
+  <!-- 镜 6 -->
+  <div class="shot" style="--sc:var(--purple)">
+    <div class="head">
+      <span class="sn">SH 06</span>
+      <span class="ttl">反转 + 落点：包头不是"有历史"，是"被搬来"</span>
+      <span class="tm">02:35 – 04:10</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v vo">旁白 VO</div>
+        <div class="vo">
+          <p>那这 90 多万人，都是从哪儿来的？</p>
+          <p>一部分是山西、陕西的农民，走西口走过来的；一部分是东北、河北的军转人员和技术工人，坐着火车来的；还有一部分，是本地世居的蒙古族。</p>
+          <p>三种人，挤进一座城。</p>
+          <p>然后你猜怎么着——他们谁也没说服谁。山西话没吃掉东北话，东北话也没改成山西话。就这么并存了七十年。</p>
+          <p>而且你知道吗，包头话里其实还混着蒙古语和满语的词。所以严格来说，"此地话"本身就已经是一次混血了。</p>
+          <p>再说个更反常识的：官方语言里还有蒙古语，全市机关单位和商店招牌上都有。你在包头街头，可能同时看见三种语言：<b>汉字、蒙古文、拼音</b>。</p>
+          <p>所以下回你在包头听到一个人说话，觉得"这口音怎么这么熟"——</p>
+          <p>别怀疑，你听到的不是口音，是<b>一座城市的身世</b>。</p>
+          <p>包头不是一座"有历史"的城。它是一座"被搬来"的城。</p>
+          <p>而它最厉害的地方在于：搬来的人，最后都成了本地人。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v vi">画面 / 提示词</div>
+        <div class="vi">
+          <p><b>画面：</b>三条支流汇成一条河的水墨动画（代表三股移民）。</p>
+          <p>接：街头招牌特写——汉字、蒙古文、拼音同框。</p>
+          <p>接：快速蒙太奇——老人下棋、小孩上学、工人下班、菜市场。</p>
+          <p><b>结尾镜头：</b>黄河流过包头的远景，镜头慢慢拉起，字幕浮现。</p>
+          <p><b>AIGC 提示词：</b><span class="prompt">three streams of water merging into one river, Chinese ink wash animation style, elegant minimal, 16:9；<br>close-up of bilingual Chinese and Mongolian street signage in Baotou, warm dusk light, documentary, 16:9</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <b>情绪落点：</b>最后四句一定要<b>放慢、压低</b>，音乐从鼓点切到钢琴或马头琴单音。前面越闹，这里越静，反差才成立。
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== 4 配音 ========== -->
+<section id="s4">
+  <h2 class="sec"><span class="n">4</span>配音与方言脚本（可直接给 TTS / 配音员）</h2>
+  <p class="lead">如果用 AI 配音，建议<b>主述一个音色、四个角色各一个音色</b>，角色台词单独拎出来录，不要混在旁白里，否则很容易糊成一团。</p>
+
+  <div class="audio">
+    <h4>主述（Narrator）· 全程约 1100 字</h4>
+    <p style="font-size:12.8px;color:var(--sub);line-height:1.8">
+      参数建议：语速 <b>1.08–1.15×</b>，音调中性偏上，<b>关闭"播音腔"</b>，句尾允许轻微拖尾。
+      全片停顿点：每个"？"后停 0.4 秒，每个数据后停 0.6 秒，"包头不是一座有历史的城"后停 1.0 秒。
+    </p>
+  </div>
+
+  <div class="audio">
+    <h4>角色台词表（4 人 + 1 彩蛋）</h4>
+    <table>
+      <tr><th>角色</th><th>台词</th><th>配音要点</th></tr>
+      <tr>
+        <td>东河大爷</td>
+        <td>"吃了没？没吃来碗稍美——"<br>"这娃，怎介介的。"</td>
+        <td>入声短促，"没""碗"往下砸。句尾带一点笑。参考晋语包头话发音，<b>不要念成太原话</b>。</td>
+      </tr>
+      <tr>
+        <td>青山阿姨</td>
+        <td>"您吃饭儿了吗？"<br>"哪儿去呀？"<br>"哎哟我的妈呀，这孩子！"</td>
+        <td>儿化音到位，"饭儿"不能念成"饭"，要粘在一起。"呀"拖长上扬。</td>
+      </tr>
+      <tr>
+        <td>昆区大哥</td>
+        <td>"你咋才来呢？"<br>"这玩意儿贼好吃！"<br>"整两口？"</td>
+        <td>平翘舌不分（"咋"读 zǎ），语调平，句尾不升。"整"要重读。</td>
+      </tr>
+      <tr>
+        <td>达茂老牧人</td>
+        <td>"赛汗塔拉"<br>"包克图"<br>（蒙古语念法）</td>
+        <td>慢、低、留白。全片只出现一次，是情绪点。<b>不要配搞笑效果音</b>。</td>
+      </tr>
+      <tr>
+        <td>外地人（彩蛋）</td>
+        <td>"……啊？"</td>
+        <td>3 秒，一脸懵。标准普通话，轻微迟疑。</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>方言真实性提醒：</b>如果找不到会说的本地人，<b>宁可弱化成"语气模仿"</b>，也不要用 AI 硬套一个错的口音——包头本地观众一听就出戏。最稳的做法：请一位东河区、一位青山区、一位昆区的本地人各录一句，用真声，比任何 TTS 都强。
+  </div>
+</section>
+
+<!-- ========== 5 素材 ========== -->
+<section id="s5">
+  <h2 class="sec"><span class="n">5</span>素材与资产清单</h2>
+  <div class="mats">
+    <div class="mat">
+      <h4>A. 必拍实景（4 处）</h4>
+      <ul>
+        <li>东河区老城巷弄（砖墙、门楼、老门牌）</li>
+        <li>青山区家属楼（红砖楼 + 晾衣绳）</li>
+        <li>昆都仑区包钢外景（高炉、管道、蒸汽）</li>
+        <li>街头双语招牌特写（汉字 + 蒙古文）</li>
+      </ul>
+    </div>
+    <div class="mat">
+      <h4>B. 需要 AIGC 生成的画面</h4>
+      <ul>
+        <li>1950 年代火车站人流（老照片质感）</li>
+        <li>走西口路线图动画</li>
+        <li>三区地图点亮 + 人口计数器</li>
+        <li>三股水流汇成一条河的水墨动画</li>
+      </ul>
+    </div>
+    <div class="mat">
+      <h4>C. 字幕卡（6 张）</h4>
+      <ul>
+        <li>此地话 = 晋语</li>
+        <li>中国保留入声的最北地区之一</li>
+        <li>一五计划：内蒙古 5 个苏援项目全在包头</li>
+        <li>建国初期 8 万人</li>
+        <li>1962 年 100 多万人</li>
+        <li>包头不是"有历史"，是"被搬来"</li>
+      </ul>
+    </div>
+    <div class="mat">
+      <h4>D. 音乐与音效</h4>
+      <ul>
+        <li>前段：轻快鼓点 / 拨弦（俏皮、接地气）</li>
+        <li>中段数据：打字机 + 火车汽笛</li>
+        <li>结尾：钢琴单音 或 马头琴长音</li>
+        <li>音效：木鱼短音（入声）、叮叮叮（三个东北词）</li>
+      </ul>
+    </div>
+    <div class="mat">
+      <h4>E. 字体与字幕规范</h4>
+      <ul>
+        <li>主字幕：思源黑体 Medium，白字 + 深色描边</li>
+        <li>关键词放大 1.3 倍、换红色</li>
+        <li>方言台词用"引号 + 手写体"区分</li>
+        <li>横屏安全区：上下各留 15%</li>
+      </ul>
+    </div>
+    <div class="mat">
+      <h4>F. 封面与首帧</h4>
+      <ul>
+        <li>首帧：三张脸并排（东河 / 青山 / 昆区）</li>
+        <li>大字："说三句话，猜你住哪个区"</li>
+        <li>小字：包头 · 三种方言</li>
+        <li>配色：米白底 + 红色大字（呼应本选题库风格）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6 避坑 ========== -->
+<section id="s6">
+  <h2 class="sec"><span class="n">6</span>事实核查与避坑</h2>
+  <ol class="tips">
+    <li><b>内蒙古"5 个苏援项目"的说法：</b>包头官方表述为"第一个五年计划中苏联援建的 156 个项目中内蒙古的 5 个全部在包头市"。可以说，但要说"内蒙古的 5 个"，<b>别直接说"156 项全在包头"</b>——那是错的。</li>
+    <li><b>人口数字的口径：</b>"建国初期 8 万"和"1962 年 100 多万"来自公开地方资料，但<b>统计口径（城区/市域）可能不同</b>。建议字幕标注"据地方志资料，口径或有差异"，避免被较真。</li>
+    <li><b>"东北官话"用词：</b>包头昆区的东北移民"主要来源于辽宁"，说"东北话"没问题；但<b>不要具体说成"沈阳话"或"哈尔滨话"</b>，那是另一个精度了。</li>
+    <li><b>"蒙古语在民间使用人数很少"：</b>资料明确写了官方招牌广泛使用、但民间使用少。所以台词里说"招牌上有"，<b>不要说成"街上人人会说蒙古语"</b>。</li>
+    <li><b>方言本身不是"标准语"：</b>包头话（晋语）本质是<b>汉语方言</b>，不是独立语言；蒙古语才是另一语种。片中"三种语言系统"要改成"三种方言/口音"，否则语言学上不严谨。</li>
+    <li><b>不要拿口音开玩笑过头：</b>这条片子的立意是"多样性"，任何一句如果显得在嘲笑某地口音，就会翻车。建议在片尾加一句"没有谁的话更标准，只有谁先来"。</li>
+  </ol>
+</section>
+
+<!-- ========== 7 发布 ========== -->
+<section id="s7">
+  <h2 class="sec"><span class="n">7</span>标题、封面与发布配置</h2>
+  <div class="pub">
+    <div class="pub-i">
+      <div class="k">主标题（首选）</div>
+      <div class="v">包头人一张嘴，我就知道他家住哪个区<small>信息差 + 身份认同，最容易被本地人转发</small></div>
+    </div>
+    <div class="pub-i">
+      <div class="k">备选标题 A</div>
+      <div class="v">一座城，三种口音：包头到底是怎么"混"出来的<small>偏知识向，适合搜索流量</small></div>
+    </div>
+    <div class="pub-i">
+      <div class="k">备选标题 B</div>
+      <div class="v">东河说山西话，青山说河北话，昆区说东北话<small>直接把最强的三条信息铺在标题上，点击率最高</small></div>
+    </div>
+    <div class="pub-i">
+      <div class="k">封面文案</div>
+      <div class="v">"说三句话<br>猜你住哪个区"<small>配三张脸并排，大字红色，米白底</small></div>
+    </div>
+    <div class="pub-i">
+      <div class="k">开头 3 秒（黄金钩子）</div>
+      <div class="v">"包头有个特别邪门的现象——你随便拉一个本地人，说三句话，我基本能猜出他家住哪个区。"</div>
+    </div>
+    <div class="pub-i">
+      <div class="k">结尾引导（评论钩子）</div>
+      <div class="v">"你是哪个区的？评论区报个到，我看你口音对不对。"<small>强互动，评论区会自己长起来</small></div>
+    </div>
+    <div class="pub-i">
+      <div class="k">推荐标签</div>
+      <div class="v">#包头 #老包头 #走西口 #方言 #内蒙古 #城市记忆 #包钢</div>
+    </div>
+    <div class="pub-i">
+      <div class="k">系列化建议</div>
+      <div class="v">可拆成 3 条：东河篇 / 青山篇 / 昆区篇，每条 60–90 秒，最后合一条完整版<small>一条吃三波流量</small></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    包头 AIGC 科普 · 选题 24 号完整剧本 · 4′10″ · 活泼口语风<br>
+    需要我把这条拆成 3 条 60 秒短版，或者直接生成每镜的 AI 视频提示词（Veo / 可灵 / 即梦格式），跟我说一声。
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内蒙古包头市 AIGC 科普视频选题库（58个选题）</title>
+<style>
+  :root{
+    --bg:#faf8f3;          /* 米白纸底 */
+    --bg2:#f2eee4;
+    --card:#ffffff;
+    --line:#e3dccd;
+    --line2:#d3c9b4;
+    --txt:#2b2a26;
+    --sub:#575244;
+    --dim:#8c8574;
+    --red:#b3403c;
+    --gold:#b07d12;
+    --blue:#2f6fa8;
+    --green:#3f7d4e;
+    --purple:#7a5aa6;
+    --orange:#b8632a;
+    --cyan:#2b7d84;
+    --brown:#8a6a45;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.75; padding:0 0 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+
+  /* ===== Hero ===== */
+  header{
+    padding:50px 0 34px; text-align:center;
+    background:linear-gradient(180deg,#fdfbf6 0%,#f6f1e5 100%);
+    border-bottom:1px solid var(--line);
+  }
+  header .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.32em;color:var(--gold);
+    border:1px solid #e5d6ae;background:#fdf6e3;border-radius:999px;padding:5px 16px;margin-bottom:18px;
+  }
+  header h1{font-size:36px;font-weight:800;letter-spacing:.5px;margin-bottom:14px;color:#26241f;line-height:1.35}
+  header h1 em{font-style:normal;color:var(--red)}
+  header .sub{color:var(--sub);font-size:15px;max-width:840px;margin:0 auto}
+  header .sub b{color:var(--red)}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 15px;font-size:12.5px;color:var(--sub);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .fact b{color:var(--txt);font-weight:700}
+
+  /* ===== 导航条 ===== */
+  .nav{
+    position:sticky;top:0;z-index:80;
+    background:rgba(250,248,243,.96);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line2);
+    box-shadow:0 2px 10px rgba(120,100,70,.07);
+  }
+  .nav-inner{display:flex;align-items:center;gap:10px;padding:10px 0;overflow-x:auto;scrollbar-width:thin}
+  .nav-inner::-webkit-scrollbar{height:5px}
+  .nav-inner::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .nav-lbl{font-size:11.5px;color:var(--dim);white-space:nowrap;letter-spacing:.05em;padding-right:2px;border-right:1px solid var(--line2);margin-right:2px}
+  .chip{
+    cursor:pointer;border:1px solid var(--line2);background:#fff;color:var(--sub);
+    border-radius:999px;padding:6px 13px;font-size:12.5px;transition:.16s;white-space:nowrap;
+    font-family:inherit;line-height:1.5;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold);background:#fdf8ec}
+  .chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;
+    box-shadow:0 2px 8px rgba(179,64,60,.28)}
+  .chip .c{opacity:.7;font-size:11px;margin-left:3px}
+
+  /* ===== 板块 ===== */
+  section{padding-top:46px;scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px;
+    padding-bottom:12px;border-bottom:2px solid var(--line2)}
+  .sec-no{font-size:32px;font-weight:800;color:#ded4bd;font-family:Georgia,serif;line-height:1}
+  .sec-title{font-size:23px;font-weight:800;line-height:1.3}
+  .sec-title .en{display:block;font-size:11.5px;color:var(--dim);font-weight:400;letter-spacing:.14em;margin-top:3px}
+  .sec-count{margin-left:auto;font-size:12px;color:var(--dim);background:#f3eee2;
+    border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+  .sec-desc{color:var(--sub);font-size:14px;margin:14px 0 22px;padding-left:13px;
+    border-left:3px solid #e8dfc9;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:16px}
+
+  /* ===== 选题卡片 ===== */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 18px 14px;position:relative;overflow:hidden;transition:.18s;
+    display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(120,100,70,.05);
+  }
+  .card:hover{transform:translateY(-2px);border-color:#d9cba9;
+    box-shadow:0 8px 22px rgba(120,100,70,.13)}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--blue))}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:7px}
+  .no{font-family:Georgia,serif;font-size:12px;color:var(--dim);letter-spacing:.05em;
+    background:#f6f2e8;border-radius:4px;padding:1px 7px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;white-space:nowrap;
+    background:color-mix(in srgb,var(--c) 10%,#fff);
+    color:var(--c);
+    border:1px solid color-mix(in srgb,var(--c) 26%,#fff)}
+  .card h3{font-size:16.5px;font-weight:700;margin-bottom:5px;line-height:1.45;color:#22201c}
+  .card .hook{font-size:12.5px;color:var(--gold);margin-bottom:11px;font-style:italic;
+    line-height:1.6;padding-left:9px;border-left:2px solid #efe3c6}
+  .card ul{list-style:none;margin-bottom:11px}
+  .card ul li{font-size:13px;color:var(--sub);padding-left:13px;position:relative;margin-bottom:4px;line-height:1.62}
+  .card ul li::before{content:"›";position:absolute;left:1px;color:var(--c);font-size:14px;top:-2px;font-weight:700}
+  .meta{margin-top:auto;border-top:1px dashed var(--line2);padding-top:9px;
+    display:flex;flex-wrap:wrap;gap:5px 13px;font-size:11.5px;color:var(--dim)}
+  .meta span b{color:var(--sub);font-weight:600}
+  .diff{display:inline-block;padding:0 6px;border-radius:3px;font-size:11px;font-weight:600}
+  .d1{background:#e8f2e9;color:var(--green)}
+  .d2{background:#fbf1dc;color:var(--gold)}
+  .d3{background:#f8e7e6;color:var(--red)}
+
+  /* ===== 附录 ===== */
+  .appendix{background:#fffdf8;border:1px solid var(--line2);border-radius:14px;
+    padding:28px;margin-top:50px;box-shadow:0 1px 3px rgba(120,100,70,.05)}
+  .appendix h2{font-size:21px;margin-bottom:6px;color:var(--red)}
+  .appendix .lead{color:var(--sub);font-size:13.5px;margin-bottom:20px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .col{background:#faf8f2;border:1px solid var(--line);border-radius:9px;padding:15px}
+  .col h4{font-size:13.5px;color:var(--blue);margin-bottom:7px;font-weight:700}
+  .col p{font-size:12.5px;color:var(--sub);margin-bottom:5px;line-height:1.62}
+  .col p b{color:var(--txt)}
+  .src{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+  .src b{color:var(--sub)}
+  .src ol{margin:8px 0 0 20px}
+  .src li{margin-bottom:4px;line-height:1.6}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:36px;padding-top:18px;
+    border-top:1px solid var(--line);line-height:1.9}
+
+  /* ===== 回到顶部 ===== */
+  #toTop{
+    position:fixed;right:22px;bottom:26px;z-index:90;
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);
+    background:#fff;color:var(--red);font-size:19px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 16px rgba(120,100,70,.18);transition:.2s;
+    opacity:0;pointer-events:none;transform:translateY(10px);
+  }
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-2px)}
+  #toTop small{position:absolute;bottom:-17px;font-size:10px;color:var(--dim);white-space:nowrap}
+
+  /* 阅读进度条 */
+  #prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+    background:linear-gradient(90deg,var(--gold),var(--red));transition:width .1s linear}
+
+  @media(max-width:700px){
+    header{padding:34px 0 24px}
+    header h1{font-size:23px}
+    header .sub{font-size:13.5px}
+    .grid{grid-template-columns:1fr}
+    .sec-title{font-size:18px}
+    .sec-no{font-size:24px}
+    .sec-count{display:none}
+    .appendix{padding:18px}
+    .card{padding:16px 15px 12px}
+    #toTop{right:14px;bottom:18px;width:42px;height:42px}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header id="top">
+  <div class="wrap">
+    <div class="kicker">BAOTOU · AIGC · 科普选题库 · 2025</div>
+    <h1>内蒙古包头市 <em>AIGC 科普视频选题库</em></h1>
+    <p class="sub">
+      只讲<b>包头市域</b>——昆都仑区、青山区、东河区、九原区、石拐区、白云鄂博矿区、土默特右旗、达尔罕茂明安联合旗、固阳县、稀土高新区。
+      共 <b>58 个选题</b>，分 <b>9 大方向</b>。每个选题 = 一句抓人的钩子 + 4 条大纲 + 制作要点。<br>
+      语气活泼、口语化，适合 AIGC 科普短视频。挑中编号告诉我，我给你写完整分镜脚本。
+    </p>
+    <div class="facts">
+      <div class="fact">📍 面积 <b>27,768 km²</b></div>
+      <div class="fact">👥 常住人口 <b>277 万</b></div>
+      <div class="fact">🏷️ <b>鹿城 / 草原钢城 / 稀土之都 / 世界绿色硅都</b></div>
+      <div class="fact">🏛️ 建城 <b>公元前307年·赵武灵王九原县</b></div>
+      <div class="fact">🌊 黄河 <b>过境 220 公里</b></div>
+      <div class="fact">💎 白云鄂博 <b>世界最大稀土矿</b></div>
+      <div class="fact">🧱 一五计划 <b>内蒙古5个苏援项目全在包头</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <span class="nav-lbl">快速跳转</span>
+      <button class="chip on" data-s="s1">红色革命<span class="c">1-11</span></button>
+      <button class="chip" data-s="s2">古代史·考古<span class="c">12-21</span></button>
+      <button class="chip" data-s="s3">近现代·走西口<span class="c">22-28</span></button>
+      <button class="chip" data-s="s4">地理·生态<span class="c">29-37</span></button>
+      <button class="chip" data-s="s5">人文·非遗<span class="c">38-44</span></button>
+      <button class="chip" data-s="s5b">美食·市井<span class="c">45-49</span></button>
+      <button class="chip" data-s="s6">工业·科技<span class="c">50-55</span></button>
+      <button class="chip" data-s="s6b">城市·民生<span class="c">56-58</span></button>
+      <button class="chip" data-s="s7">附录资料</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 01 红色革命 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <h2 class="sec-title">红色革命题材<span class="en">RED REVOLUTION</span></h2>
+    <span class="sec-count">11 个选题 · 1–11</span>
+  </div>
+  <p class="sec-desc">包头这片地方的红色故事，密度高得离谱：一间客栈里抓走一个中央特派员、草原上一千人雪夜起义、煤矿里一场七天大罢工……随便拎一个出来都够拍一条。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">01</span><span class="tag">红色·人物</span></div>
+      <h3>泰安客栈三号房间：王若飞被捕的那个晚上</h3>
+      <p class="hook">"1931年11月21号晚上，他把党的文件塞进嘴里嚼碎咽了下去。这个动作，换来了后面五年零七个月。"</p>
+      <ul>
+        <li>王若飞化名"黄敬斋"，扮皮毛商人来包头，建中共西北特别委员会</li>
+        <li>东河区通顺街3号泰安客栈，与乌兰夫接头交接文件</li>
+        <li>叛徒潘恩普出卖，三号房间被捕；假枪毙逼供，他只回一句"开枪吧"</li>
+        <li>乌兰夫第二天一早趁茶房接电话翻墙脱身</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>东河区通顺街3号</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">02</span><span class="tag">红色·罢工</span></div>
+      <h3>1925年石拐煤矿：一场连闹七天的大罢工</h3>
+      <p class="hook">"包头第一个共产党工委，居然开在一家照相馆里。成立半年后，他们就去石拐煤矿搞了件大事。"</p>
+      <ul>
+        <li>1925年春中共包头工委成立，李裕智任书记，机关设在福征寺</li>
+        <li>李裕智和王瑞甫筹资开办"明德照相馆"当掩护据点</li>
+        <li>1925年9月李裕智进石拐煤矿，矿工罢工连闹7天，成功</li>
+        <li>同一批人还在农牧区建农民协会，喊"团结一致，打倒列强"</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>石拐区 + 东河区福征寺</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">03</span><span class="tag">红色·事件</span></div>
+      <h3>百灵庙暴动：内蒙古蒙古族抗日的第一枪</h3>
+      <p class="hook">"零下二十几度，一千多人踏着雪往南走，走了十五个小时、一百多里，粒米未进，一口水没喝。"</p>
+      <ul>
+        <li>德王在百灵庙搞"蒙政会"，日本间谍中岛万藏天天在附近转</li>
+        <li>中共西蒙工委派朱实夫、云青、赵诚钻进保安队做地下工作</li>
+        <li>1936年2月21日深夜提前发动，云蔚击毙李凤城，砸电台、开军械库</li>
+        <li>撤离时把两万多元银洋扔在原地——"我们是革命的队伍，怎么能拿银洋"</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d3">较高</span></span><span>时长 <b>5-8 分钟</b></span><span>取景 <b>达茂旗百灵庙镇</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">04</span><span class="tag">红色·抗战</span></div>
+      <h3>大青山：八路军是骑着马打鬼子的</h3>
+      <p class="hook">"日军进了归绥，国民党驻军一声不吭就撤了。只有一支从固阳赶来的队伍，硬顶了日军一昼夜。"</p>
+      <ul>
+        <li>1938年大青山支队挺进绥远，在阴山里扎下抗日根据地</li>
+        <li>骑兵游击、马背上的司令部，靠地形跟日军兜圈子</li>
+        <li>1937年10月蒙旗独立旅从固阳星夜驰援归绥南郊，激战一昼夜</li>
+        <li>这支部队的骨干，正是百灵庙暴动那批人</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d3">较高</span></span><span>时长 <b>5-8 分钟</b></span><span>取景 <b>大青山 / 固阳 / 土右旗</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">05</span><span class="tag">红色·民族</span></div>
+      <h3>福征寺里藏着个"照相馆"：包头的第一颗火种</h3>
+      <p class="hook">"一座蒙古族召庙，一间照相馆，一个22岁的蒙古族青年——1925年，包头的革命就从这三样东西开始。"</p>
+      <ul>
+        <li>李裕智：土默特旗人，蒙古族第一代共产主义者，1924年入党</li>
+        <li>包头城内唯一的蒙古族召庙——福征寺，成了工委机关</li>
+        <li>1926年内蒙古人民革命党中央西迁到包头</li>
+        <li>1926年秋内蒙古人民革命军成立，李裕智任副总指挥，发展到3个旅近2000人</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>东河区拐子街福征寺</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">06</span><span class="tag">红色·解放</span></div>
+      <h3>九·一九：包头和平解放那天，一枪没放</h3>
+      <p class="hook">"1949年9月19日，一份通电发出去，这座兵城换了颜色。没打，没炸，没死一个人。"</p>
+      <ul>
+        <li>董其武率绥远军政干部通电起义，绥远和平解放</li>
+        <li>1950年2月13日包头市人民政府正式成立</li>
+        <li>从日伪"包头特别市"到人民政权，中间只隔了几年</li>
+        <li>1953年撤县留市，1954年划归内蒙古自治区</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>东河区旧城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">07</span><span class="tag">红色·工业</span></div>
+      <h3>1959.9.26：一号高炉出铁，那天包头疯了</h3>
+      <p class="hook">"一炉铁水，比原计划提前了一年。全国支援一个戈壁滩上的工地，这就是'齐心协力建包钢'。"</p>
+      <ul>
+        <li>一五计划苏联援建156项，内蒙古的5项全部落在包头</li>
+        <li>1955年包头列进国家重点规划8个城市之一</li>
+        <li>鞍钢调人、调设备，"包钢为全国，全国为包钢"</li>
+        <li>城市人口从8万一路飙到1962年的100多万</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>昆都仑区包钢厂区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">08</span><span class="tag">红色·少年</span></div>
+      <h3>草原英雄小姐妹：暴风雪里护住的384只羊</h3>
+      <p class="hook">"1964年那场暴风雪，两个小孩用身体挡住羊群。这件事后来上了全国的课本。"</p>
+      <ul>
+        <li>事发地在达尔罕茂明安联合旗草原（当时属乌兰察布盟，今归包头）</li>
+        <li>抢救集体羊群的全过程，以及两人冻伤致残的代价</li>
+        <li>为什么这一代人对"集体"两个字有特殊感情</li>
+        <li>做成一集偏温情的儿童向科普短片</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>达茂旗草原</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">09</span><span class="tag">红色·经济</span></div>
+      <h3>日本人为什么盯上包头？因为它是"皮毛之城"</h3>
+      <p class="hook">"抢包头不只是抢铁路。19世纪末，这里就已经是西北最大的皮毛集散地了。"</p>
+      <ul>
+        <li>19世纪末—20世纪初，包头成为西北著名皮毛集散地和水旱码头</li>
+        <li>1923年平绥铁路通车，包头的区位价值直接翻倍</li>
+        <li>1931年电灯面粉公司、永茂源甘草公司办起来，近代工业起步</li>
+        <li>1934年欧亚航空邮运公司开辟包头—宁夏—兰州航线</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>东河区老街巷</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">10</span><span class="tag">红色·人物</span></div>
+      <h3>乌兰夫与百灵庙：一场"策反"策了整整两年</h3>
+      <p class="hook">"不是一时冲动。从1934年蒙政会成立，到1936年深夜起义，中间是两年看不见的工作。"</p>
+      <ul>
+        <li>1934年4月德王在百灵庙成立蒙政会，保安队扩到一千多人</li>
+        <li>乌兰夫、奎壁、李森多次赴百灵庙了解情况、传递消息</li>
+        <li>绥北重镇百灵庙，一时成了各方争夺的情报战场</li>
+        <li>暴动后部队屡遭打压，是共产党把它保下来，最终改编为蒙旗独立旅</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>达茂旗百灵庙</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--red)">
+      <div class="top"><span class="no">11</span><span class="tag">红色·纪念</span></div>
+      <h3>包头的红色地标地图：一条线走完八十年</h3>
+      <p class="hook">"从东河区一条小巷，到大青山一条沟，再到昆都仑区一座高炉——包头的红色记忆是有坐标的。"</p>
+      <ul>
+        <li>泰安客栈、福征寺、王若飞纪念馆（东河区）</li>
+        <li>百灵庙暴动旧址、草原英雄小姐妹纪念地（达茂旗）</li>
+        <li>大青山抗日根据地旧址（固阳 / 土右旗山地）</li>
+        <li>包钢工业旅游区、北方兵器城（昆都仑区 / 青山区）</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>多地串拍 + 地图动画</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 02 古代史 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <h2 class="sec-title">古代史与考古题材<span class="en">ANCIENT HISTORY &amp; ARCHAEOLOGY</span></h2>
+    <span class="sec-count">10 个选题 · 12–21</span>
+  </div>
+  <p class="sec-desc">包头的土里埋着的东西太多了：5000年前的祭坛、战国赵国的九原城、秦汉的郡治、北魏的军镇、《敕勒歌》的现场。这一组适合做"遗址复原 + 时间轴"的高速科普。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">12</span><span class="tag">考古·新石器</span></div>
+      <h3>阿善遗址：5000年前黄河边就有人垒祭坛了</h3>
+      <p class="hook">"东河区往东15公里，沟里藏着一座新石器时代的村子。先民在那儿用石头垒了个祭坛。"</p>
+      <ul>
+        <li>阿善沟门格膝盖沟出土保存完好的新石器村落遗址</li>
+        <li>石筑祭坛——中国北方早期祭祀活动的实证</li>
+        <li>包头境内已发掘古人类文化遗迹10多处</li>
+        <li>为什么黄河"几"字弯顶部是人类早期活动带</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>东河区阿善沟门</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">13</span><span class="tag">古史·战国</span></div>
+      <h3>赵武灵王一脚踏到包头：九原城的诞生</h3>
+      <p class="hook">"公元前307年，一个穿胡服、骑马射箭的赵王，把赵国的北界推到了今天包头的位置。"</p>
+      <ul>
+        <li>赵武灵王设九原县，"攘地北至燕代，西至云中九原"</li>
+        <li>胡服骑射改革，才有了向北拓地筑城的底气</li>
+        <li>九原：从县→郡→五原郡的行政三级跳</li>
+        <li>为什么说九原是农耕与游牧的十字路口</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>九原区麻池古城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">14</span><span class="tag">考古·秦汉</span></div>
+      <h3>麻池古城：汉朝郡治 + 吕布老家的双料身份</h3>
+      <p class="hook">"同一片夯土，上面是汉朝五原郡的政府大楼，下面挂着'三国第一猛将'的户口本。"</p>
+      <ul>
+        <li>麻池古城＝秦汉九原郡郡治九原县故址，全国重点文物保护单位</li>
+        <li>公元前127年卫青、李息"收河南地置朔方、五原郡"，五原郡辖16县</li>
+        <li>卢芳割据称帝，把首都定在九原县（公元29—40年）</li>
+        <li>吕布：五原郡九原县人，即今九原区麻池镇</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>九原区麻池镇</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">15</span><span class="tag">地理·长城</span></div>
+      <h3>包头是中国长城的"博物馆"：赵、秦、汉、魏、北魏五朝都在这里砌过墙</h3>
+      <p class="hook">"一个市的地界里，躺着五个朝代的长城。包头简直是长城主题的自助餐。"</p>
+      <ul>
+        <li>赵长城：赵武灵王二十至二十六年（前306—前300）筑，包头境内约150公里</li>
+        <li>秦长城：包头境内累计约120公里，多修在山峦北坡，内侧每1000米一座烽火台</li>
+        <li>固阳秦长城1996年列为全国第四批重点文物保护单位，是国内保存较完整的一段</li>
+        <li>汉长城、魏长城、北魏长城在包头也各有遗存</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>固阳秦长城 / 石拐赵长城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">16</span><span class="tag">考古·隋唐</span></div>
+      <h3>三受降城：唐朝把北方防线修到了包头</h3>
+      <p class="hook">"公元708年，张仁愿在黄河以北一口气砌了三座城。中间那座，就在今天九原区。"</p>
+      <ul>
+        <li>唐朔方军总管张仁愿"于河北筑三受降城，首尾相应，以绝其南寇之路"</li>
+        <li>中受降城故址在今九原区敖陶窑子古城</li>
+        <li>723—750年，安北都护府就设在中受降城</li>
+        <li>隋唐之交的120多年，这里"人民羊马，遍满山谷"</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>九原区敖陶窑子古城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">17</span><span class="tag">文学·民歌</span></div>
+      <h3>《敕勒歌》就诞生在包头：而且是在一场败仗的大帐里</h3>
+      <p class="hook">"'天苍苍，野茫茫'你从小背到大。但这首歌第一次被唱出来，是在一场攻了五十天都没打下来的仗里。"</p>
+      <ul>
+        <li>《敕勒歌》是北朝民歌，一般认为由鲜卑语译成汉语</li>
+        <li>地理指向：阴山脚下的土默川平原，主要在今天的土右旗</li>
+        <li>546年高欢围玉壁城五十天不克，命斛律金在帐中高歌此曲，高欢当场落泪</li>
+        <li>唱这首歌的高欢，正是从包头固阳怀朔镇那片地方走出来的</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>土右旗敕勒川 / 固阳</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">18</span><span class="tag">考古·北魏</span></div>
+      <h3>怀朔镇：北魏六镇之一，养出了个皇帝</h3>
+      <p class="hook">"北魏在阴山脚下摆了六个军镇防柔然，其中一个叫怀朔。后来从这个镇里，走出了北齐的奠基人。"</p>
+      <ul>
+        <li>432年拓跋焘在阴山设六镇防柔然，怀朔镇是其中之一</li>
+        <li>524年怀朔镇改朔州；今九原区正好在怀朔镇南部</li>
+        <li>高欢——北齐神武帝，发家靠的正是六镇军人集团</li>
+        <li>六镇起义怎么把北魏拆成了东魏和西魏</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d3">较高</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>固阳怀朔镇故城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">19</span><span class="tag">考古·元代</span></div>
+      <h3>敖伦苏木城：草原上的"赵王城"，还有座教堂</h3>
+      <p class="hook">"蒙古语意思是'众多的庙'。一座元代北方城市遗址，里面居然挖出过基督教教堂的痕迹。"</p>
+      <ul>
+        <li>敖伦苏木城遗址在达茂旗，全国重点文物保护单位</li>
+        <li>元代汪古部在这里活动，一度建有基督教（景教）教堂</li>
+        <li>草原丝绸之路北线上的商贸与宗教节点</li>
+        <li>九原区的燕家梁元代遗址可以互证元代包头的经济面貌</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>达茂旗敖伦苏木城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">20</span><span class="tag">考古·明</span></div>
+      <h3>美岱召：这不是庙，这是一座"城寺合一"的王城</h3>
+      <p class="hook">"它一开始是拿来当王城用的。后来一个西藏来的活佛在这儿坐床，才被人叫成了'美岱召'。"</p>
+      <ul>
+        <li>1571年阿勒坦汗受封顺义王，统领蒙古十二土默特，建城寺一体的灵觉寺</li>
+        <li>1606年称灵觉寺，清乾隆赐名寿灵寺；因麦达力活佛坐床得名美岱召</li>
+        <li>"三娘子文化"与当地金杏节、三娘子旅游文化节</li>
+        <li>明代蒙古史、佛教史、建筑史、美术史的四合一标本</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>土右旗美岱召</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--gold)">
+      <div class="top"><span class="no">21</span><span class="tag">宗教·建筑</span></div>
+      <h3>五当召：阴山深处藏着一所"草原上的佛教学院"</h3>
+      <p class="hook">"2538间房、1500多尊佛像，还得学天文、历法、数学、占卜、医学。这哪是庙，整一所综合性大学。"</p>
+      <ul>
+        <li>原名巴达嘎尔庙（藏语"白莲花"），蒙语"五当"意为柳树</li>
+        <li>康熙年间始建，乾隆十四年（1749年）修洞科尔殿，1754年赐名"广觉寺"</li>
+        <li>四大学部：时轮（天文历法数学）、教义、医学、密宗</li>
+        <li>依山而建的白色藏式建筑，中国内蒙古最大藏传佛教寺院，全国重点文保单位</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>石拐区五当召</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 03 近现代 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-no">03</span>
+    <h2 class="sec-title">近现代与"走西口"题材<span class="en">MODERN HISTORY</span></h2>
+    <span class="sec-count">7 个选题 · 22–28</span>
+  </div>
+  <p class="sec-desc">老包头的灵魂全在东河区。复盛公、晋商、走西口、西脑包——这一组最好讲，也最容易让本地人转发，因为它讲的就是自家爷爷奶奶的事。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">22</span><span class="tag">商帮·晋商</span></div>
+      <h3>复盛公：山西人把一个村，干成了塞外第一大商埠</h3>
+      <p class="hook">"'哥哥你走西口'唱的不是浪漫，是活不下去。成千上万的山西人一路走到包头，然后把它做成了商都。"</p>
+      <ul>
+        <li>包头是走西口的目的地也是集散地，被誉为孕育500年晋商繁荣的摇篮</li>
+        <li>从旅蒙商起家，到皮毛、甘草、粮食的西北贸易网</li>
+        <li>1809年设包头镇，1870年前后筑城墙、开五门，近代城市格局成型</li>
+        <li>老包头（东河区）的街巷和商号建筑，今天还能走进去看</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>东河区老城 / 复成元巷</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">23</span><span class="tag">城市·建制</span></div>
+      <h3>一条铁路改了包头的命：镇→设治局→县→市</h3>
+      <p class="hook">"1923年火车通了，一个萨拉齐县下面的镇，十来年里连跳了好几级。"</p>
+      <ul>
+        <li>1741年（乾隆五年）萨拉齐设协理通判，包头最早行政建制</li>
+        <li>1809年设包头镇；1924年3月置包头设治局</li>
+        <li>1926年设包头县；1937年后日伪设"包头特别市"；1945年市县并存</li>
+        <li>1953年撤县留市，1954年划归内蒙古自治区</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>东河区 + 地图动画</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">24</span><span class="tag">语言·移民</span></div>
+      <h3>包头人一张嘴，你就知道他家住哪个区</h3>
+      <p class="hook">"东河区说山西话，青山区说河北话，昆都仑区说东北话。这不是段子，这是70年移民史写在声带上。"</p>
+      <ul>
+        <li>东河区：清末山西移民后裔（府谷、河曲居多），讲晋语包头话</li>
+        <li>青山区：河北援建移民多；昆都仑区：援建包钢的东北人（辽宁为主）多</li>
+        <li>1950年代至1962年，包头人口从8万涨到100多万</li>
+        <li>晋语、东北官话、蒙古语三套方言／语言并存的奇观</li>
+      </ul>
+      <p style="margin:10px 0 0;padding:8px 11px;background:#fdf7e6;border:1px solid #eadfc4;border-radius:7px;font-size:12.5px;line-height:1.7;color:#575244">
+        ✅ <b style="color:#b3403c">完整剧本已出</b>：4′10″ · 6 个分镜 · 4 个方言角色 · <a href="剧本-包头三种方言.html"><b>打开剧本</b></a>
+      </p>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4′10″（已定稿）</b></span><span>取景 <b>三区街景对比</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">25</span><span class="tag">移民·街区</span></div>
+      <h3>西脑包：一群逃荒的河曲人，怎么变成了"老包头人"</h3>
+      <p class="hook">"解放初期的包头只有8万人。后来山陕连年大旱，一批批饥民往口外走，最后在东河区西脑包扎了下来。"</p>
+      <ul>
+        <li>建国初期包头城仅8万人口</li>
+        <li>山陕旱灾，"口里出口外"，府谷、河曲人居多</li>
+        <li>靠手艺、打工、务农，在东河区西脑包定居下来</li>
+        <li>西脑包的巷弄格局，是包头城市最老的一层褶皱</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>东河区西脑包</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">26</span><span class="tag">商贸·交通</span></div>
+      <h3>水旱码头：包头凭什么同时握着两条商路</h3>
+      <p class="hook">"南边是黄河水路，北边是草原驼道。19世纪后期，包头把两个方向的货全攥在手里。"</p>
+      <ul>
+        <li>黄河包头段220公里航道、5座浮桥、1道渡口、147艘船</li>
+        <li>西北皮毛、甘草、粮食的水旱联运集散</li>
+        <li>从包头北上，一路能到喀尔喀蒙古甚至恰克图</li>
+        <li>水旱码头塑造了包头人"敢做买卖"的性格底色</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>黄河包头段 / 南海湿地</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">27</span><span class="tag">宗教·共存</span></div>
+      <h3>老包头的城墙里：一座清真寺，一座吕祖庙，隔街相望</h3>
+      <p class="hook">"同一座城里，伊斯兰的清真寺、道教背景的吕祖庙、藏传佛教的召庙、蒙古族的福征寺，全都挤在一块儿。"</p>
+      <ul>
+        <li>清真大寺：约1200㎡，70余间共800㎡，内蒙古西部有影响的清真寺</li>
+        <li>妙法禅寺（吕祖庙）：始建于1853年，包头汉传佛教活动中心</li>
+        <li>包头召（福征寺）：东河区拐子街，包头城内唯一的蒙古族召庙</li>
+        <li>为什么一座移民城市能容下这么多信仰</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>东河区吕祖庙街 / 拐子街</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--orange)">
+      <div class="top"><span class="no">28</span><span class="tag">人物·名人</span></div>
+      <h3>云亨与辛亥革命：包头城里差点出的事</h3>
+      <p class="hook">"1911年冬天，清廷驻包头的五原厅同知樊恩庆摆了场'鸿门宴'，差点把起义将领一锅端。"</p>
+      <ul>
+        <li>1911年农历十一月初五，樊恩庆策划在欢迎会上动手</li>
+        <li>云亨侥幸脱身，辗转在石拐煤矿潜伏很久</li>
+        <li>后来回到故乡教书，又去了石拐沟</li>
+        <li>辛亥革命在绥远西路（包头一带）的这段插曲，几乎没人讲过</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>东河区 / 石拐区</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 04 地理生态 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-no">04</span>
+    <h2 class="sec-title">地理与生态题材<span class="en">GEOGRAPHY &amp; ECOLOGY</span></h2>
+    <span class="sec-count">9 个选题 · 29–37</span>
+  </div>
+  <p class="sec-desc">包头的自然格局自带戏剧性：一座阴山把 27,768 平方公里劈成三层，黄河贴南边流过 220 公里，城里还长着 770 公顷草原。这一组最适合航拍级 AIGC。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">29</span><span class="tag">地理·格局</span></div>
+      <h3>一座山劈成三层：包头地形的"三层蛋糕"</h3>
+      <p class="hook">"阴山横着从中间穿过去，把包头切成了三块：中间是山，北边是高原，南边是平原。"</p>
+      <ul>
+        <li>大青山、乌拉山、色尔腾山当骨架，整体"中间高、南北低"</li>
+        <li>中部山岳海拔1200–2300米，北坡平缓、南坡陡峭</li>
+        <li>北部丘陵高原1410–1600米；南边是土默川平原和河套平原</li>
+        <li>经纬跨度：东经109°15′–111°26′，北纬40°14′–42°43′</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>三维地形动画</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">30</span><span class="tag">考古·岩画</span></div>
+      <h3>阴山岩画：1500年前郦道元就写过它</h3>
+      <p class="hook">"《水经注》里有一句：'山石之上，自然有文，尽若虎马之状'。写的就是山里的岩画。"</p>
+      <ul>
+        <li>四种做法：敲凿法、磨刻法、划刻法、颜料岩画</li>
+        <li>四代岩画：原始氏族→匈奴→突厥/回鹘/党项→元代以后蒙古族</li>
+        <li>题材：动物、狩猎、放牧、骑士、征战、穹庐毡帐、天体星象</li>
+        <li>2006年列入第六批全国重点文物保护单位，包头达茂旗、固阳均有分布</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>达茂旗 / 固阳阴山</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">31</span><span class="tag">生态·城中草原</span></div>
+      <h3>赛汗塔拉：亚洲城市里独一份的770公顷草原</h3>
+      <p class="hook">"从钢铁大街往南走4公里，就是770公顷草原。全世界的大城市，没几个敢这么干。"</p>
+      <ul>
+        <li>亚洲城市中绝无仅有的"城中草原"，面积770公顷</li>
+        <li>长约4.1公里、宽2.2公里；东边红柳、西边小叶杨，草地约380多公顷</li>
+        <li>8个功能区：民族文化博览、民族体育竞技、湿地、草原风光、生态科普</li>
+        <li>包头"公园棋布、森林围城、组团隔离、绿网相连"的城市骨架</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>赛汗塔拉生态园</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">32</span><span class="tag">生态·黄河</span></div>
+      <h3>黄河流过220公里：包头最靠得住的一条水脉</h3>
+      <p class="hook">"多年平均径流量236.8亿立方米。包头自己产的水只有7.26亿——剩下的全靠黄河给。"</p>
+      <ul>
+        <li>黄河沿南缘流过约220公里</li>
+        <li>包头黄河国家湿地公园：规划122.22平方公里，全国最大的严寒高纬度国家湿地公园</li>
+        <li>由昭君岛、小白河、南海湖、共中海、敕勒川五个片区组成</li>
+        <li>南海湿地"塞外西湖"，总面积1585公顷，黄河改道南移后留下的湖和滩</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>黄河湿地 / 南海子 / 小白河</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">33</span><span class="tag">生态·生物</span></div>
+      <h3>钢铁城市里发现了青头潜鸭：包头的302种脊椎动物</h3>
+      <p class="hook">"一座炼钢的城市，监测到了世界级濒危物种。这事听着违和，但数据是真的。"</p>
+      <ul>
+        <li>已发现野生脊椎动物302种，其中兽类50余种</li>
+        <li>鸟类17目50科251种，含留鸟和候鸟</li>
+        <li>国家Ⅰ级：大鸨、遗鸥、黑鹳、白尾海雕、金雕、蒙古野驴、青头潜鸭</li>
+        <li>国家Ⅰ级植物大花杓兰；Ⅱ级蒙古扁桃、草麻黄、绶草、黄耆</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>大青山保护区 / 湿地</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">34</span><span class="tag">地理·水系</span></div>
+      <h3>昆都仑河：把阴山切出一道口子的143公里</h3>
+      <p class="hook">"它古名叫石门水。因为它切开的那道口子，决定了包头这座城能不能活。"</p>
+      <ul>
+        <li>发源于固阳县下湿壕乡春坤山，穿行大青山和乌拉山的界谷</li>
+        <li>河长143公里，比降6‰，流域面积2761平方公里</li>
+        <li>河谷南段是古今阴山南北通行的咽喉通道</li>
+        <li>在九原区新城乡前口子出山进平原，于哈林格尔附近入黄河</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>昆都仑河谷 / 石门风景区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">35</span><span class="tag">地理·地貌</span></div>
+      <h3>春坤山：包头最高的地方，2345米的"云中草原"</h3>
+      <p class="hook">"内蒙古西部最大的高山草甸草原，居然在包头。主峰2345米，是全市最高点。"</p>
+      <ul>
+        <li>春坤山主峰红旗峰海拔2345米，包头海拔之最</li>
+        <li>昆都仑河的发源地（固阳县下湿壕乡）</li>
+        <li>内蒙古西部最大的高山草甸草原，国家4A级景区</li>
+        <li>海拔越高越凉快，夏天避暑的天然空调</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>固阳县春坤山</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">36</span><span class="tag">生态·草原</span></div>
+      <h3>希拉穆仁：为什么它俗称"召河"</h3>
+      <p class="hook">"草原上有一座清代喇嘛庙，因为庙在河边，整片草原就被叫成了'召河'。"</p>
+      <ul>
+        <li>希拉穆仁草原在达茂旗东南部，海拔约1700米，苏木面积1000平方公里</li>
+        <li>普会寺：乾隆三十四年（1769年）建，清廷赐名，汉藏混合结构</li>
+        <li>7—8月均温18–21℃，"早穿棉袄午穿纱"</li>
+        <li>那达慕的"男儿三艺"：赛马、摔跤、射箭</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>达茂旗希拉穆仁</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--green)">
+      <div class="top"><span class="no">37</span><span class="tag">气候·生活</span></div>
+      <h3>包头的风、沙、旱，和一座城的应对</h3>
+      <p class="hook">"年降水约400毫米，蒸发量却高达2100–2700毫米。在包头种活一棵树，比养个孩子还费劲。"</p>
+      <ul>
+        <li>中温带半干旱大陆性季风气候，冬季长冷少雪、多大风</li>
+        <li>2022年数据：年均温8.1℃，降水239.1毫米，日照3115.4小时</li>
+        <li>森林面积775万亩，覆盖率18.6%；草原2817万亩，盖度34.6%</li>
+        <li>2021年成内蒙古首个林草碳汇试点，2022年入选"全国林业碳汇试点市"</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>防护林带 / 草原 / 数据动画</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 05 人文非遗 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-no">05</span>
+    <h2 class="sec-title">人文与非遗题材<span class="en">CULTURE &amp; INTANGIBLE HERITAGE</span></h2>
+    <span class="sec-count">7 个选题 · 38–44</span>
+  </div>
+  <p class="sec-desc">这一组最轻松、最下饭、也最容易传播。二人台、剪纸、召庙、剪纸传承人、方言童谣——风格化的 AIGC 在这一类里最出彩。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">38</span><span class="tag">非遗·戏曲</span></div>
+      <h3>"风搅雪"：一句唱词，前半句蒙语后半句汉语</h3>
+      <p class="hook">"这种唱法只有在土默特能听到。前半句蒙古语，后半句汉语，混着来，行话叫'风搅雪'。"</p>
+      <ul>
+        <li>二人台融民歌、舞蹈、曲艺、牌子曲、戏曲于一体，在土右旗已有150多年</li>
+        <li>分硬码戏、带鞭戏、对唱三大类</li>
+        <li>传统演出有两种：戏台演出，和"打土台儿"</li>
+        <li>2021年入选第五批国家级非物质文化遗产扩展项目名录</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>土默特右旗</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">39</span><span class="tag">非遗·剪纸</span></div>
+      <h3>包头剪纸：一把剪刀剪出两种文化</h3>
+      <p class="hook">"一半是塞北草原的粗犷，一半是晋陕剪纸的细密。这两种风格在一张红纸上握了手。"</p>
+      <ul>
+        <li>北方草原文化与农耕文化交融的产物</li>
+        <li>题材分人物、动物、花鸟鱼虫、吉祥纹样几大类</li>
+        <li>风格：单纯质朴、古拙健美、犷达浪漫</li>
+        <li>2011年入选第三批国家级非遗扩展名录；传承人刘静兰、郑蝴蝶、"草原剪纸四姐妹"</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>非遗工坊 + AIGC 纸上动画</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">40</span><span class="tag">非遗·民俗</span></div>
+      <h3>梅力更召"信俗"：汉式院子 + 藏式殿堂</h3>
+      <p class="hook">"8座汉式院落僧舍，外加完整的藏式佛事经院殿堂。一座庙，两种建筑语言同时开口。"</p>
+      <ul>
+        <li>藏汉结合的古寺庙，汉藏相间的建筑群落</li>
+        <li>2011年"信俗"列入国家级非物质文化遗产名录</li>
+        <li>梅力更沟历史上是沟通阴山南北的一条通道</li>
+        <li>沟内年均温5℃、7月约22℃，植被覆盖率约90%</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>九原区梅力更</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">41</span><span class="tag">节庆·民俗</span></div>
+      <h3>包头的一年，是用节日排出来的</h3>
+      <p class="hook">"三月开河吃鱼，六月金杏看三娘子，七八月草原摔跤。包头的日历，翻开就是一个接一个的节。"</p>
+      <ul>
+        <li>九原开河鱼节：三月上旬黄河解冻"开河"时办</li>
+        <li>金杏节暨三娘子旅游文化节：六月上旬在美岱召，为期7天</li>
+        <li>达茂旗那达慕：七八月牲畜肥壮季，比"男儿三艺"</li>
+        <li>白云鄂博奇石文化旅游节、鹿城文化艺术节、敕勒川新春元宵文化节</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>多旗县实景</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">42</span><span class="tag">民俗·祭祀</span></div>
+      <h3>祭敖包、献哈达、递鼻烟壶：草原上的见面礼</h3>
+      <p class="hook">"客人来了先请安，喜宴上按辈分磕头敬酒，还有递鼻烟壶这种老礼儿——包头蒙古族的日常礼数。"</p>
+      <ul>
+        <li>献哈达：拜年、祭祀、婚宴、谒见尊长都行此礼</li>
+        <li>最普通的见面礼是递鼻烟壶</li>
+        <li>喜宴上晚辈对长辈按顺序请安叩头，再敬酒</li>
+        <li>祭敖包仪式、奶茶炒米奶皮子、手扒肉的待客规矩</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>达茂旗牧区 / 敖包</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">43</span><span class="tag">语言·文化</span></div>
+      <h3>"此地话"：包头方言里藏着的三个密码</h3>
+      <p class="hook">"包头人说'此地话'，听起来像山西话，但里面混杂着蒙古语和满语的词。"</p>
+      <ul>
+        <li>包头话属晋语，当地人称"此地话"</li>
+        <li>揉合了晋语、部分蒙古语、满语词汇</li>
+        <li>是中国保留入声的最北地区之一</li>
+        <li>一句方言，就是一部移民和民族交融的缩影</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>东河区老街区 + 方言配音</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--purple)">
+      <div class="top"><span class="no">44</span><span class="tag">城市·文化</span></div>
+      <h3>包头的"市树市花"为什么是云杉和小丽花</h3>
+      <p class="hook">"一棵耐寒的云杉，一朵不起眼的小丽花——这两样东西，其实很能说明包头是什么性格。"</p>
+      <ul>
+        <li>市树云杉，市花小丽花</li>
+        <li>云杉耐寒耐旱，是北方城市的"绿被子"</li>
+        <li>小丽花好养、开花久，适合大陆性气候</li>
+        <li>从植物选择倒推包头的城市性格：实用、耐操、低调</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>2-4 分钟</b></span><span>取景 <b>城市绿地 / 公园</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 05B 美食市井 ============ -->
+<section id="s5b">
+  <div class="sec-head">
+    <span class="sec-no">06</span>
+    <h2 class="sec-title">美食与市井生活题材<span class="en">FOOD &amp; EVERYDAY LIFE</span></h2>
+    <span class="sec-count">5 个选题 · 45–49</span>
+  </div>
+  <p class="sec-desc">美食是最容易被算法推荐的题材，也是 AIGC 最擅长的（特写、蒸汽、慢镜头）。这一组主打"看得见闻不着"的馋人效果。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--pink, #c25a86)">
+      <div class="top"><span class="no">45</span><span class="tag">美食·早餐</span></div>
+      <h3>稍美：锡林郭勒的羊肉 + 河套的面粉</h3>
+      <p class="hook">"包头人早上不吃包子，吃稍美。羊肉大葱馅，皮薄到透着光，形似石榴，一屉蒸出来能把人香醒。"</p>
+      <ul>
+        <li>稍美（shāo mài）：选用锡林郭勒草原鲜羊肉做馅，配大葱、河套优质面粉做皮</li>
+        <li>成品呈石榴状，既是宴席点心也是民间早餐</li>
+        <li>德兴源稍美以皮薄、馅嫩、味香、形美著称</li>
+        <li>一屉稍美为什么能代表整座城的口味</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>东河区德兴源 / 老字号</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--pink, #c25a86)">
+      <div class="top"><span class="no">46</span><span class="tag">美食·主食</span></div>
+      <h3>莜面：内蒙古"三件宝"之一，包头北部的救命粮</h3>
+      <p class="hook">"莜麦耐寒耐旱，只能长在阴山北坡那种地方。包头人的祖辈，是靠着它活下来的。"</p>
+      <ul>
+        <li>莜面（裸燕麦）是内蒙古"三件宝"之一，包头著名特产</li>
+        <li>北部丘陵主要种莜麦、荞麦、马铃薯、胡麻</li>
+        <li>营养丰富，且有较高药用价值</li>
+        <li>从磨面、和面到搓、卷、推，全是手上的功夫</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>固阳 / 达茂农家</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--pink, #c25a86)">
+      <div class="top"><span class="no">47</span><span class="tag">美食·硬菜</span></div>
+      <h3>羊杂碎与手扒肉：塞北冬天的两件保命装备</h3>
+      <p class="hook">"一锅羊杂碎下肚，酸辣鲜香，寒气直接被赶出体外。这是包头人在零下二十度活下来的智慧。"</p>
+      <ul>
+        <li>羊杂碎：集羊内脏于一锅，形色繁多、酸辣兼宜、无腥不腻</li>
+        <li>手扒肉：蒙古族"红食"，牧民的家常便饭</li>
+        <li>烤全羊：招待贵宾的盛宴，选40斤左右绵羊整只烤制</li>
+        <li>为什么游牧民族的饮食结构里几乎没有蔬菜</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>东河区夜市 / 牧区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--pink, #c25a86)">
+      <div class="top"><span class="no">48</span><span class="tag">美食·火锅</span></div>
+      <h3>小肥羊：从包头一家店，开到全国</h3>
+      <p class="hook">"1999年8月，一家火锅店在包头开张。十几年后，这个名字开遍了中国。"</p>
+      <ul>
+        <li>内蒙古小肥羊餐饮连锁有限公司，1999年8月诞生</li>
+        <li>以特色火锅连锁为主业，后发展为股份制企业</li>
+        <li>"不蘸小料涮羊肉"的做法，是它最早的记忆点</li>
+        <li>一个小城市的餐饮品牌，如何走向全国</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-4 分钟</b></span><span>取景 <b>老店 / 调味品工业旅游区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--pink, #c25a86)">
+      <div class="top"><span class="no">49</span><span class="tag">美食·物产</span></div>
+      <h3>荞麦、黄芪、甘草：阴山脚下的"土特产榜单"</h3>
+      <p class="hook">"包头的荞麦颗粒大、出粉高、味道美，是供不应求的出口货。黄芪和甘草，也是这里的招牌。"</p>
+      <ul>
+        <li>荞麦：颗粒大、出粉高、粉色好、味道美，出口紧俏</li>
+        <li>常用药材200多种，黄芪、甘草、麻黄、党参、枸杞产量最大</li>
+        <li>固阳黄芪是当地叫得响的地域名产</li>
+        <li>为什么这片土地的物产"药性"比"甜度"更突出</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>固阳 / 土右旗田间</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 06 工业科技 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-no">07</span>
+    <h2 class="sec-title">工业与科技题材<span class="en">INDUSTRY &amp; TECHNOLOGY</span></h2>
+    <span class="sec-count">6 个选题 · 50–55</span>
+  </div>
+  <p class="sec-desc">这一组最有"现代感"，数据也最有冲击力。稀土、硅、钢轨、核燃料——包头是那种"表面上低调、实际上卡脖子"的城市。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="top"><span class="no">50</span><span class="tag">资源·稀土</span></div>
+      <h3>白云鄂博：一座矿，撑起一个"稀土之都"</h3>
+      <p class="hook">"这里的稀土储量世界第一，铌储量世界第二。而且它是世界上唯一一种以一座山命名的矿物产地。"</p>
+      <ul>
+        <li>白云鄂博：世界最大稀土矿床，稀土、铌、铁、钾、氟、钛、钍共生</li>
+        <li>1987年中国学者在此发现新矿物"白云鄂博矿"（NaBaCe₂[F(CO₃)₄]）</li>
+        <li>已发现矿物74种，金属矿30个矿种</li>
+        <li>白云鄂博矿区：约2.3万人，303平方公里</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>白云鄂博矿区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="top"><span class="no">51</span><span class="tag">工业·钢铁</span></div>
+      <h3>包钢：世界最大的钢轨生产基地，是怎么炼成的</h3>
+      <p class="hook">"你坐的高铁，脚下那根钢轨，很可能出自包头。包钢是世界最大的钢轨生产基地。"</p>
+      <ul>
+        <li>1954年开建，1959年投产，铁、钢、材配套能力1000万吨以上</li>
+        <li>世界最大钢轨生产基地；无缝钢管品种规格最全的基地之一</li>
+        <li>西北地区最大的板材生产基地</li>
+        <li>同时是世界最大的稀土原材料供应商</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>昆都仑区包钢厂区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="top"><span class="no">52</span><span class="tag">工业·重器</span></div>
+      <h3>一机、北重、二〇二：包头的"大国重器三兄弟"</h3>
+      <p class="hook">"360吨的电动轮矿用车、世界最大的3.6万吨垂直挤压机、第四代核能系统的核燃料——全在包头。"</p>
+      <ul>
+        <li>内蒙古第一机械集团（一机）、内蒙古北方重工（北重/二〇二）</li>
+        <li>360吨电动轮矿用车，全球级矿山装备</li>
+        <li>世界最大的3.6万吨垂直挤压机</li>
+        <li>北方兵器城：华北第一家军事特色景区，包头重点爱国主义教育基地</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>青山区北方兵器城</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="top"><span class="no">53</span><span class="tag">科技·光伏</span></div>
+      <h3>"世界绿色硅都"：一座老钢城的转身</h3>
+      <p class="hook">"2022年，包头的多晶硅产量翻了一倍半。炼了一辈子钢的城市，开始生产光伏板的心脏。"</p>
+      <ul>
+        <li>2022年单晶硅17.0万吨（增长67.5%），多晶硅11.3万吨（增长148.5%）</li>
+        <li>光伏制造业增加值增长114.6%</li>
+        <li>原铝产量267.0万吨；包头铝业为中国十大铝冶炼企业之一</li>
+        <li>年末发电装机容量1700.3万千瓦</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>5-7 分钟</b></span><span>取景 <b>光伏 / 硅材料园区</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="top"><span class="no">54</span><span class="tag">交通·枢纽</span></div>
+      <h3>5条干线铁路 + 2800米跑道：包头怎么成了北疆枢纽</h3>
+      <p class="hook">"1934年，塞上草原最早的机场就修在包头。2009年，它成了华北、东北、西北第一个破百万的支线机场。"</p>
+      <ul>
+        <li>铁路枢纽衔接京包客专、包兰、唐包、包西、包白5条干线 + 4条专用线</li>
+        <li>包头西站是全路区域性编组站；包头站为主要客站</li>
+        <li>包头东河机场：1934年始建，1956年成为民航机场，4C级，跑道2800米</li>
+        <li>1980—2020年代，包头一直是"承东启西"的节点</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>包头站 / 东河机场</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--cyan)">
+      <div class="top"><span class="no">55</span><span class="tag">科技·创新</span></div>
+      <h3>18万专业技术人员：包头凭什么一直是"创新城市"</h3>
+      <p class="hook">"一个国家首批20个创新型试点城市里，它是唯一一个把钢铁和稀土都吃透的。"</p>
+      <ul>
+        <li>各类专业技术人员18万多人，国家及自治区研发机构64家</li>
+        <li>国家和自治区级重点实验室10个</li>
+        <li>国家首批20个创新型试点城市之一</li>
+        <li>2022年产业转型升级示范区建设评估被评为优秀城市</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-5 分钟</b></span><span>取景 <b>稀土高新区 / 科研院所</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 07 城市民生 ============ -->
+<section id="s6b">
+  <div class="sec-head">
+    <span class="sec-no">08</span>
+    <h2 class="sec-title">城市发展与民生题材<span class="en">URBAN DEVELOPMENT</span></h2>
+    <span class="sec-count">3 个选题 · 56–58</span>
+  </div>
+  <p class="sec-desc">这一组偏"城市说明片"，适合做城市形象宣传、招商物料，或者作为系列的收尾篇。</p>
+  <div class="grid">
+
+    <div class="card" style="--c:var(--brown)">
+      <div class="top"><span class="no">56</span><span class="tag">城市·荣誉</span></div>
+      <h3>联合国人居奖：一座移民城市拿下的国际口碑</h3>
+      <p class="hook">"8万人进城，100万人落户，277万人安居。88.52%的城镇化率，拿了个联合国人居奖。"</p>
+      <ul>
+        <li>2005年首批进入全国文明城市行列</li>
+        <li>联合国人居奖、中国人居环境范例奖、国家森林城市、国家园林城市、国家卫生城市</li>
+        <li>"一市两城、三个组团、带状布局"的城市形态</li>
+        <li>2024年常住人口277.21万，城镇化率88.52%，建成区绿化覆盖率41%</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>城市航拍 / 新旧对比</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--brown)">
+      <div class="top"><span class="no">57</span><span class="tag">城市·经济</span></div>
+      <h3>3749.9亿元是怎么来的：包头产业结构的一张体检表</h3>
+      <p class="hook">"第二产业占52.7%。包头不是一座服务业城市，它骨子里就是一座干活的城。"</p>
+      <ul>
+        <li>2022年GDP 3749.9亿元，增长7.2%；人均137,360元</li>
+        <li>三次产业比：3.5% / 52.7% / 43.8%</li>
+        <li>六大重点产业（钢铁、铝业、装备制造、稀土、电力、光伏）增长27.8%</li>
+        <li>稀土产业增长77.4%，装备制造增长59.3%</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d2">中等</span></span><span>时长 <b>4-6 分钟</b></span><span>取景 <b>数据可视化为主</b></span></div>
+    </div>
+
+    <div class="card" style="--c:var(--brown)">
+      <div class="top"><span class="no">58</span><span class="tag">城市·教育</span></div>
+      <h3>包头的高校：一座工业城市的知识底盘</h3>
+      <p class="hook">"内蒙古科技大学、包头师范学院、包头医学院……一座三线时期的工业城市，硬是办出了一整套高校。"</p>
+      <ul>
+        <li>普通高等院校8所（含高职），在校生11.6万余人</li>
+        <li>内蒙古科技大学、包头师范学院、包头医学院</li>
+        <li>高职院校：包头职业技术学院、包头轻工、铁道、钢铁职业技术等</li>
+        <li>全国首批20个创新型试点城市的底气从哪来</li>
+      </ul>
+      <div class="meta"><span>难度 <span class="diff d1">容易</span></span><span>时长 <b>3-5 分钟</b></span><span>取景 <b>高校校园</b></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 附录 ============ -->
+<section id="s7">
+  <div class="appendix">
+    <h2>附录：包头 AIGC 制作速查资料</h2>
+    <p class="lead">写脚本时最容易被问到、也最容易记错的东西，全在这儿。可以直接当事实核查表用。</p>
+    <div class="cols">
+      <div class="col">
+        <h4>一、行政区划（10个旗县级单位）</h4>
+        <p><b>5个市辖区</b>：昆都仑区（301 km²，78.8万人）、青山区（280 km²，53.5万人）、东河区（470 km²，48.4万人）、九原区（约734 km²，24.5万人）、石拐区（761 km²，2.5万人）</p>
+        <p><b>1个矿区</b>：白云鄂博矿区（303 km²，2.3万人）</p>
+        <p><b>2个旗</b>：土默特右旗（2368 km²，23.7万人，驻萨拉齐镇）、达尔罕茂明安联合旗（17,410 km²，7.0万人，驻百灵庙镇）</p>
+        <p><b>1个县</b>：固阳县（5025 km²，11.9万人，驻金山镇）</p>
+        <p><b>1个国家级开发区</b>：包头稀土高新技术产业开发区（行政区域在九原区）</p>
+      </div>
+      <div class="col">
+        <h4>二、关键时间线</h4>
+        <p><b>约5000年前</b>：阿善新石器村落与石筑祭坛</p>
+        <p><b>前307/306年</b>：赵武灵王设九原县、筑九原城</p>
+        <p><b>前221年</b>：秦设九原郡</p>
+        <p><b>前127年</b>：西汉改五原郡，卫青、李息收河南地</p>
+        <p><b>433年</b>：北魏设怀朔镇（六镇之一）</p>
+        <p><b>708年</b>：张仁愿筑三受降城，中受降城在今九原区</p>
+        <p><b>1571年</b>：阿勒坦汗受封顺义王，建美岱召</p>
+        <p><b>1741年</b>：萨拉齐设协理通判（包头最早行政建制）</p>
+        <p><b>1809年</b>：设包头镇；1870年前后筑城墙辟五门</p>
+        <p><b>1911年</b>：云亨在包头险遭樊恩庆"鸿门宴"</p>
+        <p><b>1923年</b>：平绥铁路通车包头</p>
+        <p><b>1925年</b>：中共包头工委成立（福征寺）；石拐矿工罢工7天</p>
+        <p><b>1931.11.21</b>：王若飞在泰安客栈被捕</p>
+        <p><b>1936.2.21</b>：百灵庙暴动</p>
+        <p><b>1949.9.19</b>：绥远起义，包头和平解放</p>
+        <p><b>1950.2.13</b>：包头市人民政府成立</p>
+        <p><b>1954年</b>：包钢开建；划归内蒙古自治区</p>
+        <p><b>1959.9.26</b>：包钢一号高炉出第一炉铁水</p>
+      </div>
+      <div class="col">
+        <h4>三、地理与生态数据</h4>
+        <p><b>总面积</b>：27,768 km²（一说27,569.55 km²）</p>
+        <p><b>经纬</b>：东经109°15′12″—111°26′25″，北纬40°14′56″—42°43′49″</p>
+        <p><b>北界</b>：与蒙古国东戈壁省接壤；南临黄河，隔河与鄂尔多斯相望</p>
+        <p><b>黄河</b>：境内约220公里，多年平均径流量236.8亿m³</p>
+        <p><b>昆都仑河</b>：长143公里，流域面积2761 km²</p>
+        <p><b>气候</b>：中温带半干旱大陆性季风气候</p>
+        <p><b>2022年</b>：年均温8.1℃，降水239.1 mm，日照3115.4小时</p>
+        <p><b>森林</b>：775万亩，覆盖率18.6%</p>
+        <p><b>草原</b>：2817万亩，综合植被盖度34.6%</p>
+        <p><b>脊椎动物</b>：302种；鸟类251种</p>
+        <p><b>自然保护地</b>：12处，占全市国土10.7%</p>
+        <p><b>最高峰</b>：春坤山红旗峰 2345 米</p>
+      </div>
+      <div class="col">
+        <h4>四、经济与工业数据</h4>
+        <p><b>2022年GDP</b>：3749.9亿元，增长7.2%；人均137,360元</p>
+        <p><b>三次产业</b>：3.5% / 52.7% / 43.8%</p>
+        <p><b>稀土产业</b>：2022年增长77.4%</p>
+        <p><b>光伏制造</b>：2022年增长114.6%</p>
+        <p><b>装备制造</b>：2022年增长59.3%</p>
+        <p><b>单晶硅</b>：17.0万吨（+67.5%）；多晶硅11.3万吨（+148.5%）</p>
+        <p><b>原铝</b>：267.0万吨（+2.3%）</p>
+        <p><b>装机</b>：1700.3万千瓦</p>
+        <p><b>科研</b>：专业技术人员18万多人；研发机构64家；重点实验室10个</p>
+        <p><b>人口</b>：2024年常住277.21万，城镇化率88.52%</p>
+        <p><b>高校</b>：普通高等院校8所（含高职），在校生11.6万余人</p>
+      </div>
+      <div class="col">
+        <h4>五、红色遗址与场馆坐标</h4>
+        <p><b>泰安客栈—王若飞革命故址</b>：东河区通顺街3号（原复成元巷），自治区文物保护单位</p>
+        <p><b>福征寺（包头召）</b>：东河区拐子街，约7000㎡，包头城内唯一蒙古族召庙，1925年中共包头工委机关</p>
+        <p><b>百灵庙暴动旧址</b>：达茂旗百灵庙镇</p>
+        <p><b>大青山抗日游击根据地</b>：横跨固阳、土右旗、武川山地</p>
+        <p><b>北方兵器城</b>：青山区北重厂区外侧</p>
+        <p><b>包钢工业旅游区</b>：昆都仑区，国家3A级，全国工业旅游示范点</p>
+        <p><b>包头博物馆 / 敕勒川博物馆</b>：市级与旗县级综合展馆</p>
+        <p><b>包头古城红色记忆博物馆</b>：石拐区，683亩景区内</p>
+      </div>
+      <div class="col">
+        <h4>六、易错点提醒（脚本避坑）</h4>
+        <p>① 王若飞出生在贵州安顺，<b>不是包头人</b>；包头是他的活动地和被捕地。</p>
+        <p>② 吕布是五原郡九原县人，故址在今<b>九原区麻池镇</b>，别说成"市区出生"。</p>
+        <p>③ 百灵庙暴动发生在<b>达尔罕草原</b>，今属<b>包头市达茂旗</b>；1936年这一带不属包头建制。</p>
+        <p>④ 草原英雄小姐妹事发地当时属乌兰察布盟，<b>今划归包头达茂旗</b>——叙述时要交代建制变化。</p>
+        <p>⑤ 阴山岩画核心密集区在巴彦淖尔段；包头达茂旗、固阳也有分布，别混写。</p>
+        <p>⑥ 美岱召在<b>土默特右旗</b>，五当召在<b>石拐区</b>（市区西北约50–70公里，各资料口径略有不同）。</p>
+        <p>⑦ "世界绿色硅都"是近年新称号，与"稀土之都""草原钢城"并列，不冲突。</p>
+        <p>⑧ 《敕勒歌》地理有朔州说、阴山说、土默川说三种，讲的时候说"主流认为在土默川"最稳。</p>
+      </div>
+    </div>
+    <div class="src">
+      <b>主要资料来源（已抓取核实）：</b>
+      <ol>
+        <li>包头市人民政府《包头概况》— <a href="https://www.baotou.gov.cn/yxbt/yxbt_btgk/btgk/202509/t20250910_491363.html" target="_blank">baotou.gov.cn</a></li>
+        <li>360百科「包头市」词条（历史沿革／地理环境／自然资源／区域经济／历史文化／风景名胜）— <a href="https://baike.so.com/doc/2727494-2879078.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「九原区」词条（麻池古城、五原郡、中受降城、怀朔镇、吕布、燕家梁）— <a href="https://baike.so.com/doc/5569142-5784322.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「百灵庙暴动」词条（事件全过程、云继先、云蔚、朱实夫）— <a href="https://baike.so.com/doc/44609-46623.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「李裕智」词条（1925年包头工委、福征寺、石拐矿工罢工）— <a href="https://baike.so.com/doc/7913849-8187944.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「王若飞」词条 — <a href="https://baike.so.com/doc/130803-138154.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「泰安客栈」词条（三号房间原貌、被捕经过）— <a href="https://baike.so.com/doc/8548626-8869260.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「包头召／福征寺」词条 — <a href="https://baike.so.com/doc/6500668-6714383.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「敕勒川」词条（《敕勒歌》全文、地理争议、玉壁之战背景）— <a href="https://baike.so.com/doc/773061-817947.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「五当召」词条（四大学部、建寺沿革、活佛世系）— <a href="https://baike.so.com/doc/6590296-6804073.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「希拉穆仁草原」词条（普会寺、海拔、那达慕）— <a href="https://baike.so.com/doc/5373253-5609226.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「阴山岩画」词条（《水经注》记载、四代岩画、作画方式）— <a href="https://baike.so.com/doc/5635293-32402525.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「包钢集团」词条（1954开建、1959投产、产业规模）— <a href="https://baike.so.com/doc/30508599-32305012.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「白云鄂博矿」词条（新矿物、稀土铌共生）— <a href="https://baike.so.com/doc/2387087-2524072.html" target="_blank">baike.so.com</a></li>
+        <li>360百科「赵长城」「秦长城」「固阳秦长城遗址」词条（包头段长度、烽火台间距）— <a href="https://baike.so.com/doc/8791492-9380226.html" target="_blank">baike.so.com</a></li>
+      </ol>
+      <p style="margin-top:10px;color:#9c9484">注：百科类数据存在版本差异（如包头面积、GDP年份、五当召距市区里程），出片前建议以包头市统计局最新《国民经济和社会发展统计公报》复核一次。</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    内蒙古包头市 AIGC 科普视频选题库 · 共 58 个选题 · 9 大方向<br>
+    选好编号告诉我，我继续帮你展开：分镜脚本 / 旁白文案 / AIGC 画面提示词 / 素材清单
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑<small>顶部</small></button>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var secs  = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var nav   = document.querySelector('.nav');
+  var top   = document.getElementById('toTop');
+  var prog  = document.getElementById('prog');
+
+  // 点击导航 → 平滑滚动到对应板块
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var el = document.getElementById(ch.dataset.s);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', '#' + el.id);
+    });
+  });
+
+  // 滚动时高亮当前板块
+  function onScroll(){
+    var y = window.scrollY + (nav.offsetHeight || 60) + 40;
+    var cur = null;
+    secs.forEach(function(s){
+      if(s.offsetTop <= y) cur = s.id;
+    });
+    chips.forEach(function(ch){
+      ch.classList.toggle('on', ch.dataset.s === cur);
+    });
+    // 回到顶部按钮显示
+    top.classList.toggle('show', window.scrollY > 420);
+    // 进度条
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // 回到顶部
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 支持地址栏 #s3 直接跳转
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>

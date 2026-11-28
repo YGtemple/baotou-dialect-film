@@ -1,0 +1,1247 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目立项书｜包头三种方言（AIGC 科普短片）</title>
+<style>
+  :root{
+    --bg:#faf8f3; --bg2:#f3eee3; --card:#ffffff; --line:#e3dccd; --line2:#d5cab2;
+    --txt:#2b2a26; --sub:#575244; --dim:#8c8574;
+    --red:#b3403c; --gold:#a87510; --blue:#2f6fa8; --green:#3f7d4e;
+    --purple:#7a5aa6; --orange:#b8632a; --cyan:#2b7d84;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.78; padding-bottom:70px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== 封面 ===== */
+  header{
+    background:linear-gradient(170deg,#fdfbf6 0%,#f5efe1 60%,#efe7d6 100%);
+    border-bottom:2px solid var(--line2); padding:44px 0 32px;
+  }
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:.3em;color:var(--red);
+    border:1px solid #e3c4bd;background:#fdf2f0;border-radius:4px;padding:4px 13px;margin-bottom:16px;
+    font-weight:700;
+  }
+  h1{font-size:34px;font-weight:800;line-height:1.32;letter-spacing:.3px;margin-bottom:8px}
+  h1 em{font-style:normal;color:var(--red)}
+  .subtitle{font-size:16px;color:var(--sub);margin-bottom:22px;font-weight:500}
+  .doc-meta{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+  }
+  .doc-meta div{font-size:12.8px;color:var(--sub)}
+  .doc-meta div b{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:2px;font-weight:600}
+  .doc-meta div span{font-weight:700;color:var(--txt)}
+
+  /* ===== 导航 ===== */
+  .anchors{
+    position:sticky;top:0;z-index:70;background:rgba(250,248,243,.97);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);
+    padding:9px 0;box-shadow:0 2px 10px rgba(120,100,70,.06);
+  }
+  .anchors .wrap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+  .anchors .wrap::-webkit-scrollbar{height:4px}
+  .anchors .wrap::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .anchors a{
+    flex:none;font-size:12.5px;color:var(--sub);border:1px solid var(--line2);
+    background:#fff;border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.16s;
+  }
+  .anchors a:hover{background:#fdf8ec;border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+  /* ===== 章节 ===== */
+  section{padding-top:42px;scroll-margin-top:62px}
+  h2.sec{
+    font-size:21px;font-weight:800;display:flex;align-items:center;gap:11px;
+    padding-bottom:11px;margin-bottom:6px;border-bottom:2px solid var(--line2);
+  }
+  h2.sec .n{
+    font-family:Georgia,serif;font-size:13px;color:#fff;background:var(--red);
+    min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border-radius:7px;flex:none;font-weight:700;padding:0 6px;
+  }
+  .sec-sub{color:var(--dim);font-size:12.5px;margin-bottom:18px;letter-spacing:.02em}
+  h3.sub{
+    font-size:15.5px;font-weight:800;color:var(--txt);margin:22px 0 10px;
+    padding-left:10px;border-left:3px solid var(--gold);
+  }
+  .lead{color:var(--sub);font-size:13.8px;margin-bottom:14px}
+
+  /* ===== 卡片通用 ===== */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:13px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 17px;box-shadow:0 1px 3px rgba(120,100,70,.05)}
+  .box h4{font-size:13.5px;font-weight:800;margin-bottom:7px;color:var(--c,var(--blue))}
+  .box p{font-size:13px;color:var(--sub);margin-bottom:5px;line-height:1.7}
+  .box p b{color:var(--txt)}
+  .box ul{list-style:none;margin-top:4px}
+  .box li{font-size:12.8px;color:var(--sub);padding-left:13px;position:relative;margin-bottom:4px;line-height:1.66}
+  .box li::before{content:"·";position:absolute;left:2px;color:var(--c,var(--blue));font-weight:900}
+
+  /* 提示词块 */
+  .prompt{
+    background:#f7f5ef;border:1px solid #e8e2d4;border-left:3px solid var(--purple);
+    border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;line-height:1.72;
+    color:#5b5648;font-family:"SF Mono",Consolas,"Courier New",monospace;
+    white-space:pre-wrap;word-break:break-word;margin:6px 0 4px;
+  }
+  .prompt .lab{color:var(--purple);font-weight:700;font-family:inherit}
+
+  /* ===== 立项信息表 ===== */
+  table.tb{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.tb th{background:#fbf8f1;text-align:left;padding:9px 12px;font-size:12px;color:var(--dim);font-weight:700;border-bottom:1px solid var(--line2);white-space:nowrap}
+  table.tb td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top;line-height:1.65}
+  table.tb tr:last-child td{border-bottom:none}
+  table.tb td:first-child{color:var(--txt);font-weight:700;white-space:nowrap;width:1%}
+  table.tb td b{color:var(--red)}
+
+  /* ===== 方向卡 ===== */
+  .dir{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 18px;
+    position:relative;border-top:4px solid var(--c,var(--red));margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(120,100,70,.05);
+  }
+  .dir .tagline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+  .dir .dname{font-size:16px;font-weight:800}
+  .dir .dn{
+    font-family:Georgia,serif;font-size:11px;background:var(--c,var(--red));color:#fff;
+    border-radius:4px;padding:1px 7px;font-weight:700;
+  }
+  .dir .kind{font-size:11px;color:var(--c,var(--red));border:1px solid;border-radius:4px;padding:0 7px;font-weight:600;
+    border-color:color-mix(in srgb,var(--c,var(--red)) 35%,#fff)}
+  .dir .pick{font-size:11px;background:#fdf2f0;color:var(--red);border:1px solid #e8cdc7;border-radius:4px;padding:1px 8px;font-weight:700}
+  .dir .why{font-size:13px;color:var(--sub);margin:8px 0 10px;line-height:1.72}
+  .dir .why b{color:var(--txt)}
+  .dir .struct{
+    font-size:12.5px;color:var(--sub);background:#fbf9f3;border-radius:7px;padding:9px 12px;
+    line-height:1.75;border:1px dashed var(--line2);
+  }
+  .dir .struct b{color:var(--c,var(--red))}
+
+  /* ===== 分镜表 ===== */
+  .shot{
+    background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:13px;
+    overflow:hidden;box-shadow:0 1px 3px rgba(120,100,70,.05);
+  }
+  .shot .head{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 15px;
+    background:#fbf8f1;border-bottom:1px solid var(--line);
+  }
+  .shot .sn{font-family:Georgia,serif;font-size:12px;font-weight:700;color:#fff;background:var(--sc,var(--blue));border-radius:5px;padding:2px 9px}
+  .shot .ttl{font-size:14.5px;font-weight:800;flex:1;min-width:140px}
+  .shot .tm{font-size:11.5px;color:var(--dim);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .shot .body{padding:13px 15px 15px;display:grid;gap:13px}
+  @media(min-width:860px){ .shot .body{grid-template-columns:1fr 1fr} }
+  .col-v{font-size:10.5px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+  .cv-vo{color:var(--red)} .cv-vi{color:var(--blue)} .cv-au{color:var(--purple)}
+  .vo p{font-size:14px;line-height:1.82;color:#26241f;padding:8px 12px;background:#fdfaf4;
+    border-left:3px solid #ecdfc2;border-radius:0 6px 6px 0;margin-bottom:7px}
+  .vo p:last-child{margin-bottom:0}
+  .vo p b{color:var(--red)}
+  .vi p{font-size:12.8px;color:var(--sub);line-height:1.7;margin-bottom:6px;padding-left:13px;position:relative}
+  .vi p::before{content:"▸";position:absolute;left:0;color:#c9bda1;font-size:11px;top:1px}
+  .vi p b{color:var(--txt);font-weight:600}
+  .au{font-size:12.5px;color:var(--sub);line-height:1.7}
+  .au b{color:var(--purple)}
+
+  /* ===== 资产卡 ===== */
+  .asset{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:0;overflow:hidden;
+    margin-bottom:13px;box-shadow:0 1px 3px rgba(120,100,70,.05);
+  }
+  .asset .ah{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 15px;
+    background:color-mix(in srgb,var(--c,var(--blue)) 7%,#fff);
+    border-bottom:1px solid var(--line);
+  }
+  .asset .code{
+    font-family:"SF Mono",Consolas,monospace;font-size:11.5px;font-weight:700;
+    color:#fff;background:var(--c,var(--blue));border-radius:4px;padding:1px 8px;letter-spacing:.04em;
+  }
+  .asset .aname{font-size:14px;font-weight:800;flex:1;min-width:120px}
+  .asset .atag{font-size:11px;color:var(--c,var(--blue));border:1px solid;border-radius:4px;
+    padding:0 7px;font-weight:600;border-color:color-mix(in srgb,var(--c,var(--blue)) 32%,#fff)}
+  .asset .ab{padding:12px 15px 14px;display:grid;gap:11px}
+  @media(min-width:860px){ .asset .ab{grid-template-columns:1fr 1.25fr} }
+  .asset .spec{font-size:12.6px;color:var(--sub);line-height:1.75}
+  .asset .spec b{color:var(--txt);display:inline-block}
+  .kv{font-size:12.4px;color:var(--sub);line-height:1.7;margin-bottom:3px}
+  .kv b{color:var(--txt);font-weight:600}
+
+  /* ===== 视频提示词卡 ===== */
+  .vp{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;
+    margin-bottom:12px;border-left:4px solid var(--c,var(--purple));
+    box-shadow:0 1px 3px rgba(120,100,70,.05);
+  }
+  .vp .vph{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+  .vp .vsn{font-family:"SF Mono",Consolas,monospace;font-size:11.5px;font-weight:700;color:#fff;background:var(--c,var(--purple));border-radius:4px;padding:1px 8px}
+  .vp .vpt{font-size:14px;font-weight:800;flex:1;min-width:130px}
+  .vp .vpd{font-size:11.5px;color:var(--dim);white-space:nowrap}
+  .vp .prow{display:grid;gap:4px;margin-top:6px}
+  @media(min-width:780px){ .vp .prow{grid-template-columns:78px 1fr;gap:10px;align-items:start} }
+  .vp .pk{font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.06em;padding-top:4px}
+  .vp .pv{font-size:11.8px;line-height:1.72;color:#5b5648;
+    background:#f7f5ef;border-radius:6px;padding:7px 10px;font-family:"SF Mono",Consolas,monospace;
+    word-break:break-word;white-space:pre-wrap}
+  .vp .neg{background:#fdf3f2;color:#8f4a45}
+
+  /* ===== 排期 ===== */
+  .gantt{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .grow{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line);align-items:center}
+  .grow:last-child{border-bottom:none}
+  .gk{padding:10px 13px;font-size:12.8px;font-weight:700;color:var(--txt);border-right:1px solid var(--line);background:#fbf9f3}
+  .gb{padding:8px 10px;display:flex;gap:3px}
+  .gd{height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;color:#fff;font-weight:700;background:var(--c,var(--blue));min-width:0;overflow:hidden;white-space:nowrap}
+  .gd.empty{background:transparent}
+
+  /* ===== 风险 ===== */
+  .risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .rk{background:#fff;border:1px solid var(--line);border-left:4px solid var(--lv,var(--gold));border-radius:0 10px 10px 0;padding:13px 15px}
+  .rk .rh{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+  .rk .rn{font-size:13.5px;font-weight:800}
+  .rk .lvl{font-size:10.5px;font-weight:700;color:#fff;background:var(--lv,var(--gold));border-radius:4px;padding:1px 7px}
+  .rk p{font-size:12.6px;color:var(--sub);line-height:1.7}
+  .rk p b{color:var(--txt)}
+
+  /* ===== 验收 ===== */
+  .chk{list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+  .chk li{font-size:13px;color:var(--sub);padding-left:24px;position:relative;margin-bottom:8px;line-height:1.7}
+  .chk li::before{content:"☐";position:absolute;left:0;top:0;color:var(--gold);font-size:14px;font-weight:700}
+  .chk li b{color:var(--txt)}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);line-height:1.95}
+
+  #toTop{position:fixed;right:20px;bottom:22px;z-index:95;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line2);background:#fff;color:var(--red);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(120,100,70,.18);
+    transition:.2s;opacity:0;pointer-events:none;transform:translateY(10px)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff}
+
+  @media(max-width:700px){
+    h1{font-size:23px} .subtitle{font-size:14px}
+    .doc-meta{grid-template-columns:1fr 1fr}
+    .grow{grid-template-columns:100px 1fr}
+    .gk{font-size:11.5px;padding:8px 9px}
+    h2.sec{font-size:18px}
+    .vo p{font-size:13.5px}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <div class="badge">PROJECT PROPOSAL · AIGC 科普短片</div>
+    <h1>《包头三种方言》<em>项目立项书</em></h1>
+    <div class="subtitle">包头人一张嘴，你就知道他家住哪个区 —— 一座移民城市的声音档案</div>
+    <div class="doc-meta">
+      <div><b>项目编号</b><span>BT-AIGC-024</span></div>
+      <div><b>选题来源</b><span>选题库 24 号</span></div>
+      <div><b>片长</b><span>3′55″（3–5 分钟区间）</span></div>
+      <div><b>画幅</b><span>16:9 横屏 · 9:16 竖版可裁切</span></div>
+      <div><b>类型</b><span>语言科普 / 城市人文</span></div>
+      <div><b>制作方式</b><span>AIGC + 少量实拍</span></div>
+      <div><b>提案日期</b><span>2026-10-17</span></div>
+      <div><b>版本</b><span>V1.0</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#s1">① 项目概述</a>
+    <a href="#s2">② 创作方向</a>
+    <a href="#s3">③ 分镜脚本</a>
+    <a href="#s4">④ 美术资产</a>
+    <a href="#s5">⑤ 视频提示词</a>
+    <a href="#s6">⑥ 制作排期</a>
+    <a href="#s7">⑦ 风险与验收</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ==================== 1 项目概述 ==================== -->
+<section id="s1">
+  <h2 class="sec"><span class="n">01</span>项目概述</h2>
+  <div class="sec-sub">PROJECT OVERVIEW</div>
+
+  <h3 class="sub">1.1 一句话立项</h3>
+  <p class="lead" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 17px;font-size:14.5px;color:var(--txt)">
+    用 AIGC 影像 + 三组真实方言样本，讲清楚<b>包头为什么一个市有三种口音</b>——把「移民史」这个宏大命题，压缩进一句「说三句话，我猜你住哪个区」的社交游戏里。
+  </p>
+
+  <h3 class="sub">1.2 项目背景与立意</h3>
+  <div class="grid2">
+    <div class="box" style="--c:var(--red)">
+      <h4>为什么是包头</h4>
+      <p>包头不是一座"有历史"的城，它是一座<b>"被搬来"</b>的城。70 年间三次移民潮，把山西话、河北话、东北话一起按在了一张地图上。</p>
+      <p>建国初期城区仅 <b>8 万人</b>，到 1962 年突破 <b>100 多万</b>——十几年翻了十几倍。这种人口结构在全世界城市史上都很罕见。</p>
+    </div>
+    <div class="box" style="--c:var(--blue)">
+      <h4>为什么这个选题值得拍</h4>
+      <p>方言是最容易做"身份辨认"的题材。<b>每个包头人都能对号入座</b>，天然带评论区互动，极易引发本地转发。</p>
+      <p>同时它不只是一个语言段子——底层逻辑是<b>移民、融合与共存</b>，立意可以拔到"多样性"的高度，避免沦为刻板印象玩梗。</p>
+    </div>
+    <div class="box" style="--c:var(--green)">
+      <h4>差异化优势</h4>
+      <p>市面上讲内蒙古的内容大多讲草原、讲蒙古族。而这条片子讲的是<b>汉人移民的城市化</b>，视角更新鲜。</p>
+      <p>AIGC 擅长做"年代感复原"和"数据可视化"，而这正是这条片子最缺的素材。</p>
+    </div>
+    <div class="box" style="--c:var(--purple)">
+      <h4>传播目标</h4>
+      <p>本地观众：<b>认领自己所在区，参与评论</b>。</p>
+      <p>外地观众：<b>"原来包头是这样的"</b>——建立对这座城市的好奇。</p>
+    </div>
+  </div>
+
+  <h3 class="sub">1.3 核心信息与观众收获</h3>
+  <table class="tb">
+    <tr><th style="width:130px">项目</th><th>内容</th></tr>
+    <tr><td>核心命题</td><td>一座城的方言地图，就是一部移民史的声带切片</td></tr>
+    <tr><td>一句话看点</td><td>"说三句话，我猜出你家住哪个区"</td></tr>
+    <tr><td>知识内核</td><td>东河区（晋语包头话·走西口）/ 青山区（河北话·一五援建）/ 昆都仑区（东北话·包钢）</td></tr>
+    <tr><td>情绪落点</td><td>"搬来的人，最后都成了本地人"</td></tr>
+    <tr><td>目标观众</td><td>① 包头本地人（主力，25–55 岁）② 内蒙古其他盟市 ③ 对城市人文感兴趣的外地观众</td></tr>
+  </table>
+
+  <h3 class="sub">1.4 影片基本信息</h3>
+  <table class="tb">
+    <tr><th style="width:130px">参数</th><th>规格</th></tr>
+    <tr><td>成片时长</td><td>3 分 55 秒（旁白 1054 字，按 250–270 字/分钟测算）</td></tr>
+    <tr><td>画幅与分辨率</td><td>16:9 横屏主发，3840×2160 / 25fps；同步输出 9:16 竖版</td></tr>
+    <tr><td>语言</td><td>普通话旁白 + 三种方言角色 + 一处蒙古语</td></tr>
+    <tr><td>字幕</td><td>简体中文硬字幕；关键词高亮；方言台词用引号 + 手写体区分</td></tr>
+    <tr><td>镜头总数</td><td>6 个主镜（SH01–SH06），内部拆分为约 28 个画面单元</td></tr>
+    <tr><td>AIGC 占比</td><td>约 70% 生成画面 + 20% 实拍 + 10% 图表动画</td></tr>
+    <tr><td>交付物</td><td>成片 MP4、封面图 3 张、字幕文件 SRT、横屏切片 3 条</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 2 创作方向 ==================== -->
+<section id="s2">
+  <h2 class="sec"><span class="n">02</span>剧本创作方向（5 个发散方案）</h2>
+  <div class="sec-sub">CREATIVE DIRECTIONS · 同素材的 5 种讲法</div>
+  <p class="lead">
+    同一个选题，可以有完全不同的叙事骨架。下面 5 个方向共享同一批史料，但<b>结构、情绪、视觉风格完全不同</b>。建议先内部评估选一个，或做成系列。
+  </p>
+
+  <div class="dir" style="--c:var(--red)">
+    <div class="tagline">
+      <span class="dn">A</span>
+      <span class="dname">"侦探推理"版：三句话破译你的区</span>
+      <span class="kind">悬疑感 · 强互动</span>
+      <span class="pick">★ 推荐采用</span>
+    </div>
+    <p class="why">
+      把观众放进"被观察者"的位置。开场抛出游戏规则，中间逐个"破译"，最后揭晓答案。每个区对应一个<b>声音线索 + 一个历史原因</b>，形成"听到→猜出→为什么"的闭环。
+      <b>优势：</b>前三秒钩子最强，完播率高，评论区会自发玩起来。<b>风险：</b>容易滑向刻板印象，需要结尾价值观托底。
+    </p>
+    <div class="struct">
+      <b>结构：</b>钩子（说三句话猜区）→ 东河线索 + 解谜 → 青山线索 + 解谜 → 昆区线索 + 解谜 → 数据反转（8万→100万）→ 为什么三种话能共存 → 价值观收尾（搬来的人成了本地人）<br>
+      <b>视觉风格：</b>米白纸感 + 红色标记，像一本翻开的市政档案。<br>
+      <b>适用：</b>主发版，抖音 / 视频号 / 小红书。
+    </div>
+  </div>
+
+  <div class="dir" style="--c:var(--gold)">
+    <div class="tagline">
+      <span class="dn">B</span>
+      <span class="dname">"老照片复活"版：从一张 1950 年代的火车票说起</span>
+      <span class="kind">年代感 · 温情叙事</span>
+    </div>
+    <p class="why">
+      以一件实物（火车票、搪瓷缸、家属院钥匙、包钢工作证）为线索，倒推一个人的迁徙路径，再引出他带来的口音。
+      <b>优势：</b>AIGC 最擅长"老照片上色 + 动态化"，视觉冲击强，情绪浓度高。<b>风险：</b>史料真实度要求高，虚构人物需标注"艺术化处理"。
+    </p>
+    <div class="struct">
+      <b>结构：</b>特写一件旧物 → 展开它的主人是谁 → 他从哪来、坐哪趟车 → 到了哪个区 → 他的孩子现在说什么话 → 三种旧物并置，三种方言响起<br>
+      <b>视觉风格：</b>胶片颗粒 + 褪色暖调，黑白转彩色。<br>
+      <b>适用：</b>纪念日节点、中老年受众、视频号长视频。
+    </div>
+  </div>
+
+  <div class="dir" style="--c:var(--blue)">
+    <div class="tagline">
+      <span class="dn">C</span>
+      <span class="dname">"声音地图"版：把包头做成一张会说话的地图</span>
+      <span class="kind">数据可视化 · 实验感</span>
+    </div>
+    <p class="why">
+      全片结构就是一张地图。镜头在地图上移动，每到一个区，地图就"长出"一段声音波形和历史照片。
+      <b>优势：</b>可视化完成度高，适合做知识类账号的"硬科普"。<b>风险：</b>情绪较弱，不容易引发非本地观众共鸣。
+    </p>
+    <div class="struct">
+      <b>结构：</b>俯视全图 → 热区扫描（哪里说什么话）→ 逐区停留 → 波形与人口曲线叠加 → 结论：语言地图＝移民地图<br>
+      <b>视觉风格：</b>米白底 + 等高线 + 声波线，极简信息图。<br>
+      <b>适用：</b>B 站中长视频、知识类账号。
+    </div>
+  </div>
+
+  <div class="dir" style="--c:var(--green)">
+    <div class="tagline">
+      <span class="dn">D</span>
+      <span class="dname">"三代人对话"版：奶奶、爸爸、我，三种口音</span>
+      <span class="kind">人物驱动 · 情感共鸣</span>
+    </div>
+    <p class="why">
+      虚构（或采访真实）一个家庭三代人：奶奶说晋语，爸爸说东北话，孙子说普通话。三代人同桌吃饭，语言在两代之间断裂又缝合。
+      <b>优势：</b>人物立得住，情感最重。<b>风险：</b>需要真实演员或高质量数字人，成本最高。
+    </p>
+    <div class="struct">
+      <b>结构：</b>一家人吃饭 → 奶奶说了句土话，孙子没听懂 → 爸爸翻译 → 追述三代人怎么走到同一张桌上 → 结尾孙子学着说了一句<br>
+      <b>视觉风格：</b>写实电影感，室内暖光。<br>
+      <b>适用：</b>剧情向账号、纪录片频道。
+    </div>
+  </div>
+
+  <div class="dir" style="--c:var(--purple)">
+    <div class="tagline">
+      <span class="dn">E</span>
+      <span class="dname">"城市自白"版：包头自己开口说话</span>
+      <span class="kind">拟人化 · 创意脑洞</span>
+    </div>
+    <p class="why">
+      用第一人称把城市拟人化："我是包头，我有三副嗓子。"全片由"城市"自述自己的来历。
+      <b>优势：</b>创意独特，AIGC 视觉可以做得非常风格化。<b>风险：</b>拟人化容易失真，史料必须严格锚定在旁白里。
+    </p>
+    <div class="struct">
+      <b>结构：</b>城市第一人称开场 → "第一副嗓子来自山西" → "第二副来自河北" → "第三副来自辽宁" → "但我只有一个心脏" → 收尾<br>
+      <b>视觉风格：</b>超现实、诗意、非写实（如城市化成巨人 / 河流化成声带）。<br>
+      <b>适用：</b>创意短片、品牌宣传片。
+    </div>
+  </div>
+
+  <h3 class="sub">2.1 五个方向的横向对比</h3>
+  <table class="tb">
+    <tr><th>方向</th><th>钩子强度</th><th>情绪浓度</th><th>制作成本</th><th>史料风险</th><th>推荐场景</th></tr>
+    <tr><td>A 侦探推理</td><td><b>★★★★★</b></td><td>★★★☆☆</td><td>中</td><td>低</td><td>主发，全平台</td></tr>
+    <tr><td>B 老照片复活</td><td>★★★★☆</td><td><b>★★★★★</b></td><td>中高</td><td>中（需标注虚构）</td><td>纪念日 / 中老年受众</td></tr>
+    <tr><td>C 声音地图</td><td>★★★☆☆</td><td>★★☆☆☆</td><td>低</td><td>低</td><td>B 站 / 知识号</td></tr>
+    <tr><td>D 三代人对话</td><td>★★★★☆</td><td><b>★★★★★</b></td><td><b>高</b></td><td>中</td><td>剧情号 / 纪录片</td></tr>
+    <tr><td>E 城市自白</td><td>★★★★☆</td><td>★★★★☆</td><td>中</td><td>中</td><td>品牌片 / 创意短片</td></tr>
+  </table>
+  <div class="box" style="--c:var(--red);margin-top:12px">
+    <p><b>立项建议：</b>采用 <b>A 方案</b>作为主版本，把 B、E 的视觉手法（老照片复活、河流化作声带）作为 A 方案中的"插入镜头"，取长补短。C 方案可留作系列第二集。D 方案成本过高，暂缓。</p>
+  </div>
+</section>
+
+<!-- ==================== 3 分镜脚本 ==================== -->
+<section id="s3">
+  <h2 class="sec"><span class="n">03</span>分镜脚本（A 方案定稿）</h2>
+  <div class="sec-sub">STORYBOARD · 6 主镜 / 28 画面单元 / 3′55″</div>
+  <p class="lead">
+    左侧为<b>可直接录制的旁白</b>，中间为<b>画面与转场</b>，右侧为<b>声音设计</b>。加粗处为重音。
+  </p>
+
+  <div class="shot" style="--sc:var(--red)">
+    <div class="head">
+      <span class="sn">SH 01</span>
+      <span class="ttl">钩子：三种人，三种口音</span>
+      <span class="tm">00:00 – 00:15 · 15s</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v cv-vo">旁白 VO</div>
+        <div class="vo">
+          <p>包头有个特别邪门的现象——</p>
+          <p>你在街上随便拉一个本地人，让他说三句话，我基本能猜出他家住哪个区。</p>
+          <p>不信？咱们试一下。</p>
+        </div>
+        <div class="col-v cv-vi" style="margin-top:10px">画面 / 转场</div>
+        <div class="vi">
+          <p><b>画面：</b>快切三连——稍美摊、菜市场、钢厂门口。三个中景人物正面直视镜头。</p>
+          <p><b>转场：</b>硬切，每切一次画面"咚"一声重鼓。</p>
+          <p><b>字幕：</b>人物脸侧打标签「东河」「青山」「昆区」。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v cv-au">声音设计</div>
+        <div class="au">
+          <p><b>BGM：</b>轻快拨弦 + 鼓点，音量 −18dB。</p>
+          <p><b>SFX：</b>三次"咚"重鼓，第三次拖出混响。</p>
+          <p><b>混音：</b>旁白在中置，−6dB 峰值。</p>
+        </div>
+        <div class="prompt" style="margin-top:10px"><span class="lab">AIGC 提示词：</span>
+realistic documentary photograph, Chinese street scene in Baotou Inner Mongolia, middle-aged man selling shaomai at a breakfast stall in early morning, warm golden light, shallow depth of field, handheld camera, 16:9 horizontal, landscape orientation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--gold)">
+    <div class="head">
+      <span class="sn">SH 02</span>
+      <span class="ttl">东河区：走西口带来的短促感</span>
+      <span class="tm">00:15 – 00:50 · 35s</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v cv-vo">旁白 VO</div>
+        <div class="vo">
+          <p>先说东河区。老包头的心脏，当年叫"包头镇"。</p>
+          <p>这儿的口音，叫<b>"此地话"</b>，属于晋语。说白了就是——山西味儿。</p>
+          <p>为啥？因为清朝末年，成千上万的山西人一路往北走，走到包头就不走了。这就是"走西口"。东河区的移民后代，府谷、河曲来的最多。</p>
+          <p>所以东河人说话，短、快、往下砸。最绝的是，直到今天，包头话还是<b>中国保留入声的最北地区之一</b>。</p>
+          <p>啥叫入声？就是字念到一半"咔"一声就停住，特别有劲儿。</p>
+        </div>
+        <div class="col-v cv-vi" style="margin-top:10px">画面 / 转场</div>
+        <div class="vi">
+          <p><b>画面：</b>东河老城巷弄，砖墙、青瓦、老门楼，老人坐门口择菜。</p>
+          <p><b>插入：</b>走西口路线图动画——山西→杀虎口→归化→包头，一线点亮。</p>
+          <p><b>转场：</b>路线动画的线延伸到实拍画面，叠化。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v cv-au">声音设计</div>
+        <div class="au">
+          <p><b>BGM：</b>远处二人台小调，压低做人声背景。</p>
+          <p><b>SFX：</b>说到"咔一声"时，配木鱼短促音。</p>
+          <p><b>表演：</b>老人真的把一句话掐断，制造笑点。</p>
+        </div>
+        <div class="prompt" style="margin-top:10px"><span class="lab">AIGC 提示词：</span>
+old Chinese town alley in Donghe district Baotou, grey brick walls and tiled roof gate, elderly Chinese man sitting on a wooden stool sorting vegetables, warm afternoon sunlight, documentary photography style, 16:9 horizontal, landscape orientation</div>
+        <div class="prompt"><span class="lab">走西口地图：</span>
+animated infographic map of western migration route, from Shanxi province through Shahukou pass to Guihua and Baotou, thin red line drawing progressively across aged paper background, minimal motion graphic style, 16:9</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--blue)">
+    <div class="head">
+      <span class="sn">SH 03</span>
+      <span class="ttl">青山区：一口"援建味儿"的河北话</span>
+      <span class="tm">00:50 – 01:30 · 40s</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v cv-vo">旁白 VO</div>
+        <div class="vo">
+          <p>再往北走，青山区。</p>
+          <p>这儿的老人一张嘴，你可能会以为自己在河北。没错——青山区是"一五"时期为包钢配套建起来的，大批河北、天津、山东的援建人员被分配到这儿。</p>
+          <p>所以青山话，儿化音特别重，句尾还爱往上扬。</p>
+          <p>"您<b>吃饭儿</b>了吗？""<b>哪儿</b>去呀？"——听着倍儿亲切。</p>
+          <p>有意思的是，这些人的孩子生在这儿、长在这儿，说的是普通话，但只要一着急，那个河北味儿"唰"就上来了。</p>
+        </div>
+        <div class="col-v cv-vi" style="margin-top:10px">画面 / 转场</div>
+        <div class="vi">
+          <p><b>画面：</b>青山区家属楼，红砖楼、水泥台阶、楼下一排晾着的被子。阿姨在阳台收衣服，冲楼下喊人。</p>
+          <p><b>插入：</b>1950 年代火车站，扛行李的年轻人下车。</p>
+          <p><b>字幕：</b>一五计划·内蒙古 5 个苏援项目全部落地包头。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v cv-au">声音设计</div>
+        <div class="au">
+          <p><b>BGM：</b>换成稍明快的手风琴，提示"年代感"。</p>
+          <p><b>关键音效：</b>"只要一着急"这句，配"平时普通话 → 突然河北话"瞬切，卡点换音。</p>
+          <p>这是<b>全片最好笑的点</b>，务必卡准。</p>
+        </div>
+        <div class="prompt" style="margin-top:10px"><span class="lab">AIGC 提示词：</span>
+1950s Soviet-style red brick residential building in Qingshan district Baotou, Chinese woman on balcony hanging laundry and shouting to neighbor below, laundry hanging on lines, vintage film grain, warm nostalgic tone, 16:9 horizontal, landscape orientation</div>
+        <div class="prompt"><span class="lab">火车站镜头：</span>
+1950s Chinese railway station platform, young workers carrying luggage stepping off steam train, black and white photograph with subtle colorization, dust in air, crowd in motion blur, 16:9</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--green)">
+    <div class="head">
+      <span class="sn">SH 04</span>
+      <span class="ttl">昆都仑区：钢厂门口的辽宁话</span>
+      <span class="tm">01:30 – 02:10 · 40s</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v cv-vo">旁白 VO</div>
+        <div class="vo">
+          <p>然后是昆都仑区。这个区更直接——它是<b>包钢</b>长出来的。</p>
+          <p>1954 年包钢开建，全国支援。鞍钢的人、设备，一火车一火车地往这儿拉。来的人里头，辽宁的最多。</p>
+          <p>所以昆区话，是东北话。</p>
+          <p>"你<b>咋</b>才来呢？""这玩意儿<b>贼</b>好吃！""<b>整</b>两口？"——一句话三个东北词，不带喘气的。</p>
+          <p>有意思的地方在这儿：昆区人和青山人，一个说东北话，一个说河北话，明明是两个省的口音，坐在同一张桌上吃饭，居然完全不觉得别扭。</p>
+        </div>
+        <div class="col-v cv-vi" style="margin-top:10px">画面 / 转场</div>
+        <div class="vi">
+          <p><b>画面：</b>包钢厂区外景，高炉剪影、蒸汽、管道。</p>
+          <p><b>转场：</b>切到老钢厂食堂，几个老工人围桌吃饭、笑着说话。</p>
+          <p><b>字幕：</b>「咋 / 贼 / 整」三个词依次弹出，配叮叮叮。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v cv-au">声音设计</div>
+        <div class="au">
+          <p><b>BGM：</b>工业感低频铺底，加金属敲击。</p>
+          <p><b>SFX：</b>三个词各配一声"叮"，音高递增。</p>
+          <p><b>混音：</b>厂区环境音 −20dB，仅作空间感。</p>
+        </div>
+        <div class="prompt" style="margin-top:10px"><span class="lab">AIGC 提示词：</span>
+industrial steel plant in Baotou Inner Mongolia, blast furnace silhouette with steam rising at dusk, long pipes and chimneys, cinematic wide shot, cold blue and warm orange contrast, documentary, 16:9 horizontal, landscape orientation</div>
+        <div class="prompt"><span class="lab">食堂镜头：</span>
+old Chinese factory canteen in 1980s, four elderly workers sitting around a round table eating and laughing, enamel bowls and chopsticks, fluorescent light, warm kitchen steewarm, documentary photography, 16:9</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--orange)">
+    <div class="head">
+      <span class="sn">SH 05</span>
+      <span class="ttl">数据高潮：8 万 → 100 多万</span>
+      <span class="tm">02:10 – 02:35 · 25s</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v cv-vo">旁白 VO</div>
+        <div class="vo">
+          <p>你现在捋一下：</p>
+          <p>东河区，山西话。青山区，河北话。昆都仑区，东北话。</p>
+          <p>一个市，三个区，三种口音，互相还都能听懂。</p>
+          <p>凭什么？看一组数字——</p>
+          <p>建国初期，包头城只有 <b>8 万人</b>。到 1962 年，<b>一百多万</b>。</p>
+          <p>十几年，人口翻了十几倍。</p>
+        </div>
+        <div class="col-v cv-vi" style="margin-top:10px">画面 / 转场</div>
+        <div class="vi">
+          <p><b>画面：</b>包头市域地图，三个区依次亮起，各配口音图标。</p>
+          <p><b>核心：</b>人口计数器动画，80,000 一路滚到 1,000,000+。</p>
+          <p><b>转场：</b>滚到顶后画面静一拍，再切。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v cv-au">声音设计</div>
+        <div class="au">
+          <p><b>BGM：</b>鼓点加速，营造冲刺感。</p>
+          <p><b>SFX：</b>火车汽笛 + 打字机声，配合数字滚动。</p>
+          <p><b>关键：</b>滚到 1,000,000 后<b>全部静音半秒</b>，再进旁白。</p>
+        </div>
+        <div class="prompt" style="margin-top:10px"><span class="lab">AIGC 提示词：</span>
+animated map of Baotou city districts glowing sequentially, data visualization infographic style, population counter rolling from 80000 to 1000000, clean modern editorial aesthetic, cream paper background with red accent, 16:9</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shot" style="--sc:var(--purple)">
+    <div class="head">
+      <span class="sn">SH 06</span>
+      <span class="ttl">反转 + 落点：包头是"被搬来"的城</span>
+      <span class="tm">02:35 – 03:55 · 80s</span>
+    </div>
+    <div class="body">
+      <div>
+        <div class="col-v cv-vo">旁白 VO</div>
+        <div class="vo">
+          <p>那这 90 多万人，都是从哪儿来的？</p>
+          <p>一部分是山西、陕西的农民，走西口走过来的；一部分是东北、河北的军转人员和技术工人，坐着火车来的；还有一部分，是本地世居的蒙古族。</p>
+          <p>三种人，挤进一座城。</p>
+          <p>然后你猜怎么着——他们谁也没说服谁。山西话没吃掉东北话，东北话也没改成山西话。就这么并存了七十年。</p>
+          <p>而且你知道吗，包头话里其实还混着蒙古语和满语的词。所以严格来说，"此地话"本身就已经是一次混血了。</p>
+          <p>再说个更反常识的：官方语言里还有蒙古语，全市机关单位和商店招牌上都有。你在包头街头，可能同时看见三种文字：<b>汉字、蒙古文、拼音</b>。</p>
+          <p>所以下回你在包头听到一个人说话，觉得"这口音怎么这么熟"——</p>
+          <p>别怀疑，你听到的不是口音，是<b>一座城市的身世</b>。</p>
+          <p>包头不是一座"有历史"的城。它是一座"被搬来"的城。</p>
+          <p>而它最厉害的地方在于：搬来的人，最后都成了本地人。</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-v cv-vi">画面 / 转场</div>
+        <div class="vi">
+          <p><b>画面：</b>三条支流汇成一条河的水墨动画（三股移民）。</p>
+          <p><b>接：</b>街头招牌特写——汉字、蒙古文、拼音同框。</p>
+          <p><b>接：</b>快速蒙太奇——老人下棋、小孩上学、工人下班、菜市场。</p>
+          <p><b>结尾：</b>黄河流过包头的远景，镜头缓缓拉起，字幕浮现。</p>
+        </div>
+        <div class="col-v cv-au" style="margin-top:10px">声音设计</div>
+        <div class="au">
+          <p><b>BGM：</b>从鼓点切到钢琴单音或马头琴长音。</p>
+          <p><b>节奏：</b>最后四句放慢、压低。</p>
+          <p><b>处理：</b>前面越闹，这里越静，反差才成立。</p>
+        </div>
+        <div class="prompt" style="margin-top:10px"><span class="lab">AIGC 提示词：</span>
+three streams of water merging into one river, traditional Chinese ink wash animation style, elegant minimal, grey and gold tones, 16:9 horizontal, landscape orientation</div>
+        <div class="prompt"><span class="lab">招牌镜头：</span>
+close-up of bilingual Chinese and Mongolian street signage in Baotou, warm dusk light, shallow depth of field, documentary photography, 16:9</div>
+        <div class="prompt"><span class="lab">结尾远景：</span>
+aerial wide shot of Yellow River flowing past Baotou city, golden hour, subtle haze, slow camera pull-back, cinematic documentary, 16:9</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4 美术资产 ==================== -->
+<section id="s4">
+  <h2 class="sec"><span class="n">04</span>美术资产需求清单</h2>
+  <div class="sec-sub">ART ASSETS · 场景 / 人物 / 物品 / 图形 / 字体 / 色彩</div>
+  <p class="lead">
+    全片共需 <b>16 项实体美术资产</b>（7 场景 + 5 人物 + 4 物品），外加 <b>3 项图形与视觉规范</b>，合计 19 项。每项标注编号、类型、详细要求与可直接使用的 AIGC 提示词。资产编号与分镜编号对应，便于追踪。
+  </p>
+
+  <h3 class="sub">4.1 场景资产（SC）· 7 项</h3>
+
+  <div class="asset" style="--c:var(--gold)">
+    <div class="ah"><span class="code">SC-01</span><span class="aname">东河区老城巷弄</span><span class="atag">实拍优先</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH02 主场景</div>
+        <div class="kv"><b>时代感：</b>当代，但保留清末民初街巷肌理</div>
+        <div class="kv"><b>关键元素：</b>青灰色砖墙、木门楼、斑驳门牌、石板/水泥地面、晾衣绳</div>
+        <div class="kv"><b>光线：</b>午后侧光，暖调，有长短阴影</div>
+        <div class="kv"><b>构图：</b>纵深巷道，人物坐右侧三分之一处</div>
+        <div class="kv"><b>禁止出现：</b>现代玻璃幕墙、共享单车、明显连锁招牌</div>
+      </div>
+      <div>
+        <div class="col-v cv-vi">提示词</div>
+        <div class="prompt">old Chinese town alley in Donghe district, Baotou Inner Mongolia, grey brick walls with weathered wooden gate, faded house number plate, stone paved ground, laundry lines overhead, warm afternoon side light, long shadows, documentary photography, 35mm lens, 16:9 horizontal, landscape orientation
+
+NEGATIVE: modern glass building, neon sign, chain store logo, cars, crowd</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--blue)">
+    <div class="ah"><span class="code">SC-02</span><span class="aname">青山区家属楼（红砖楼）</span><span class="atag">实拍 + AIGC 复原</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH03 主场景</div>
+        <div class="kv"><b>时代感：</b>1950–1980 年代苏式家属院</div>
+        <div class="kv"><b>关键元素：</b>红砖外墙、水泥台阶、铁栏杆阳台、晾晒的被子与衣物、楼下几棵树</div>
+        <div class="kv"><b>光线：</b>上午顺光，明亮清爽</div>
+        <div class="kv"><b>情绪：</b>朴素、热闹、有生活气</div>
+      </div>
+      <div>
+        <div class="prompt">1950s Soviet-style red brick residential building in Qingshan district Baotou, four storey, iron railing balconies, hanging quilts and clothes, cement staircase, a few leafy trees, morning sunlight, nostalgic warm tone, documentary photography, 16:9 horizontal, landscape orientation
+
+NEGATIVE: high-rise, glass curtain wall, air conditioner outdoor units in bulk</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--green)">
+    <div class="ah"><span class="code">SC-03</span><span class="aname">包钢厂区外景</span><span class="atag">实拍 / AIGC</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH04 主场景</div>
+        <div class="kv"><b>关键元素：</b>高炉剪影、蒸汽柱、纵横管道、烟囱、铁轨</div>
+        <div class="kv"><b>光线：</b>傍晚逆光，冷蓝天空 + 暖橙炉火</div>
+        <div class="kv"><b>构图：</b>大远景，建筑体量占画面 2/3</div>
+        <div class="kv"><b>情绪：</b>工业史诗感，但不要脏乱差</div>
+      </div>
+      <div>
+        <div class="prompt">large steel plant in Baotou Inner Mongolia at dusk, blast furnace silhouette with tall steam plumes, dense pipes and chimneys, railway tracks in foreground, cold blue sky with warm orange glow from furnace, cinematic wide shot, epic industrial documentary, 16:9 horizontal, landscape orientation
+
+NEGATIVE: smoke pollution close-up, trash, dirty workers, disaster scene</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--purple)">
+    <div class="ah"><span class="code">SC-04</span><span class="aname">老钢厂食堂（1980s）</span><span class="atag">AIGC 生成</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH04 插入镜头</div>
+        <div class="kv"><b>关键元素：</b>圆桌、搪瓷缸、白瓷碗、长条凳、白墙、日光灯</div>
+        <div class="kv"><b>人物：</b>4 位 50 岁左右老工人围坐，边吃边笑</div>
+        <div class="kv"><b>光线：</b>荧光灯 + 窗外自然光，略偏绿</div>
+        <div class="kv"><b>时代道具：</b>蓝布工装、铝饭盒、搪瓷口杯</div>
+      </div>
+      <div>
+        <div class="prompt">old Chinese factory canteen in the 1980s, four workers in blue uniforms sitting around a round table eating and laughing, enamel bowls, aluminium lunch boxes, white tiled walls, fluorescent lighting, faint steam from food, film grain, warm documentary photography, 16:9 horizontal, landscape orientation
+
+NEGATIVE: modern restaurant, plastic chairs, price tags, brand packaging</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--orange)">
+    <div class="ah"><span class="code">SC-05</span><span class="aname">1950s 火车站台</span><span class="atag">AIGC 生成</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH03 插入镜头</div>
+        <div class="kv"><b>关键元素：</b>蒸汽机车、行李卷、扛包人群、站台立柱</div>
+        <div class="kv"><b>风格：</b>黑白老照片 + 轻微上色</div>
+        <div class="kv"><b>情绪：</b>远行、希望、拥挤</div>
+      </div>
+      <div>
+        <div class="prompt">1950s Chinese railway station platform, young workers carrying luggage and bedding rolls stepping off a steam train, steam and dust in the air, black and white photograph with subtle colorization, motion blur crowd, historical documentary archive look, 16:9 horizontal, landscape orientation
+
+NEGATIVE: bullet train, modern suitcases, neon signs, digital screens</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--cyan)">
+    <div class="ah"><span class="code">SC-06</span><span class="aname">街头双语招牌</span><span class="atag">实拍优先</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH06 反转段</div>
+        <div class="kv"><b>要求：</b>同一画面内出现汉字 + 蒙古文（传统蒙文）+ 拼音/英文</div>
+        <div class="kv"><b>注意：</b>必须使用真实招牌，AIGC 生造蒙文极易出错</div>
+        <div class="kv"><b>光线：</b>黄昏暖光，浅景深</div>
+      </div>
+      <div>
+        <div class="prompt">close-up of a bilingual street sign in Baotou with Chinese characters and traditional Mongolian script, warm dusk sunlight, shallow depth of field, real signage only, documentary photography, 16:9 horizontal, landscape orientation
+
+⚠️ 重要：此镜头必须实拍，不要用 AIGC 生成蒙古文，生成文字会有错别字。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--red)">
+    <div class="ah"><span class="code">SC-07</span><span class="aname">黄河与包头城市远景</span><span class="atag">航拍 / AIGC</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH06 结尾落点</div>
+        <div class="kv"><b>构图：</b>大远景，黄河横贯画面下三分之一，城市在中远景</div>
+        <div class="kv"><b>光线：</b>黄金时刻，薄雾，暖金调</div>
+        <div class="kv"><b>运动：</b>缓慢后拉 + 轻微上升</div>
+      </div>
+      <div>
+        <div class="prompt">aerial wide shot of the Yellow River flowing past Baotou city Inner Mongolia, golden hour, thin atmospheric haze, distant city skyline and mountains, slow cinematic camera pull-back and rise, documentary, 16:9 horizontal, landscape orientation
+
+NEGATIVE: polluted water, floating trash, construction cranes dominating frame</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">4.2 人物资产（CH）· 5 项</h3>
+
+  <div class="asset" style="--c:var(--gold)">
+    <div class="ah"><span class="code">CH-01</span><span class="aname">东河大爷</span><span class="atag">60岁 / 晋语</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>年龄：</b>58–65 岁</div>
+        <div class="kv"><b>外形：</b>偏瘦，肤色偏深，皱纹明显，短寸头或光头</div>
+        <div class="kv"><b>服装：</b>深蓝/灰色夹克，套袖，格子布围裙（卖稍美的老板设定）</div>
+        <div class="kv"><b>道具：</b>抹布、笼屉、搪瓷碗</div>
+        <div class="kv"><b>表情：</b>松弛、带笑、有"我啥没见过"的神情</div>
+        <div class="kv"><b>参考口音：</b>晋语大同包头片，入声短促</div>
+      </div>
+      <div>
+        <div class="prompt">Chinese man aged around 60, thin build, weathered face with deep wrinkles, short cropped hair, wearing dark blue jacket with cloth sleeve covers and plaid apron, standing behind a steamer basket of shaomai, looking directly at camera with relaxed smile, warm morning light, realistic portrait photography, 85mm lens, 16:9 horizontal, landscape orientation
+
+NEGATIVE: young, muscular, modern suit, cartoon, exaggerated expression</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--blue)">
+    <div class="ah"><span class="code">CH-02</span><span class="aname">青山阿姨</span><span class="atag">55岁 / 河北话</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>年龄：</b>52–58 岁</div>
+        <div class="kv"><b>外形：</b>微胖，短发烫卷，面色红润</div>
+        <div class="kv"><b>服装：</b>碎花/亮色针织开衫，脖子里可能挂个布袋子</div>
+        <div class="kv"><b>场景：</b>阳台，手里抱着一摞衣服或被子</div>
+        <div class="kv"><b>表情：</b>热情、嗓门大、爱反问，眉毛上扬</div>
+        <div class="kv"><b>参考口音：</b>河北话，儿化重，句尾上扬</div>
+      </div>
+      <div>
+        <div class="prompt">Chinese woman aged around 55, slightly plump, short curly hair, rosy cheeks, wearing bright floral knit cardigan, holding a pile of folded clothes, standing on a balcony, shouting cheerfully toward camera, morning sunlight, realistic portrait photography, 85mm lens, 16:9 horizontal, landscape orientation
+
+NEGATIVE: glamour makeup, fashion model, elderly frail woman, studio backdrop</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--green)">
+    <div class="ah"><span class="code">CH-03</span><span class="aname">昆区大哥</span><span class="atag">50岁 / 东北话</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>年龄：</b>48–55 岁</div>
+        <div class="kv"><b>外形：</b>壮实，肩膀宽，脸型方，可能有胡子茬</div>
+        <div class="kv"><b>服装：</b>深色夹克或旧卫衣，胸口口袋露出工作证/笔</div>
+        <div class="kv"><b>场景：</b>厂区门口或食堂，手里端搪瓷缸</div>
+        <div class="kv"><b>表情：</b>爽朗大笑，眼睛眯起来，自带幽默</div>
+        <div class="kv"><b>参考口音：</b>东北话（辽宁），平翘舌不分，语调平</div>
+      </div>
+      <div>
+        <div class="prompt">Chinese man aged around 50, sturdy build with broad shoulders, square face with slight stubble, wearing dark jacket with a work ID badge clipped on chest pocket, holding an enamel mug, laughing warmly at camera, factory gate background, warm light, realistic portrait photography, 85mm lens, 16:9 horizontal, landscape orientation
+
+NEGATIVE: CEO suit, young athlete, exaggerated comic expression, gym body</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--purple)">
+    <div class="ah"><span class="code">CH-04</span><span class="aname">达茂老牧人</span><span class="atag">70岁 / 蒙古语</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>年龄：</b>66–75 岁</div>
+        <div class="kv"><b>外形：</b>瘦削，颧骨高，皮肤被晒成深棕色，眼窝深</div>
+        <div class="kv"><b>服装：</b>深蓝或棕色蒙古袍（可简化为棉布长衫），可见腰带</div>
+        <div class="kv"><b>表情：</b>安静、平和，眼神望向远处</div>
+        <div class="kv"><b>关键：</b>这是情绪落点，<b>不要任何搞笑处理</b></div>
+      </div>
+      <div>
+        <div class="prompt">elderly Mongolian herdsman aged around 70, lean weathered face, high cheekbones, deep sun-tanned skin, wearing traditional dark blue deel robe with belt, standing on grassland, gazing calmly into the distance, soft overcast light, respectful cinematic portrait, 85mm lens, 16:9 horizontal, landscape orientation
+
+NEGATIVE: comic expression, costume party, fake beard, cartoon, poverty stereotype</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--orange)">
+    <div class="ah"><span class="code">CH-05</span><span class="aname">"外地人"（彩蛋）</span><span class="atag">30岁 / 普通话</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>片尾 3 秒彩蛋</div>
+        <div class="kv"><b>外形：</b>普通年轻上班族，双肩包，一脸懵</div>
+        <div class="kv"><b>表演：</b>左右看，张嘴欲言又止，最后一句"……啊？"</div>
+      </div>
+      <div>
+        <div class="prompt">young Chinese office worker with backpack, standing in the middle of a busy street, looking left and right with confused blank expression, urban daylight, candid documentary style, 50mm lens, 16:9 horizontal, landscape orientation</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">4.3 物品 / 道具资产（PR）· 4 项</h3>
+
+  <div class="asset" style="--c:var(--red)">
+    <div class="ah"><span class="code">PR-01</span><span class="aname">稍美笼屉与稍美</span><span class="atag">美食特写</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>形态：</b>竹制笼屉，热气腾腾；稍美形似石榴，皮薄透光，顶口捏褶</div>
+        <div class="kv"><b>光线：</b>侧顶光，突出蒸汽与半透皮质</div>
+        <div class="kv"><b>运动：</b>揭盖瞬间，蒸汽涌出</div>
+        <div class="kv"><b>背景：</b>深色木桌，配搪瓷碟与醋瓶</div>
+      </div>
+      <div>
+        <div class="prompt">close-up macro shot of Chinese shaomai dumplings in a bamboo steamer basket, thin translucent wrappers, pleated top shaped like a pomegranate, steam rising, dark wooden table, enamel saucer and vinegar bottle, side top lighting, appetizing food photography, 100mm macro, 16:9 horizontal, landscape orientation
+
+NEGATIVE: burnt food, plastic plate, cartoon, artificial steam</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--gold)">
+    <div class="ah"><span class="code">PR-02</span><span class="aname">搪瓷缸 / 铝饭盒 / 工作证</span><span class="atag">年代道具</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>搪瓷缸：</b>白底红边，印"为人民服务"或劳动模范字样</div>
+        <div class="kv"><b>铝饭盒：</b>长方形，有磕碰凹痕，边角磨损</div>
+        <div class="kv"><b>工作证：</b>蓝色塑料封皮，内页手写姓名</div>
+        <div class="kv"><b>质感：</b>旧、用过、有包浆，不要崭新</div>
+      </div>
+      <div>
+        <div class="prompt">vintage Chinese enamel mug with red rim, old dented aluminium lunch box, and a blue plastic work ID holder, arranged on a wooden table, worn surfaces with patina, shallow depth of field, nostalgic still life photography, warm side light, 16:9 horizontal, landscape orientation
+
+NEGATIVE: brand new industrial product photos, modern stainless steel, clean white studio background</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--blue)">
+    <div class="ah"><span class="code">PR-03</span><span class="aname">走西口时代物件（扁担 / 布包）</span><span class="atag">年代复原</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>SH02 路线动画的情绪锚点</div>
+        <div class="kv"><b>元素：</b>木扁担、粗布包袱、草鞋、破棉袄</div>
+        <div class="kv"><b>情绪：</b>艰难、迁移、希望</div>
+      </div>
+      <div>
+        <div class="prompt">an old wooden carrying pole with rough cloth bundles, straw sandals and worn cotton jacket, lying on dusty ground, warm sepia tone, 1920s Chinese rural migration props, documentary still life, 16:9 horizontal, landscape orientation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="asset" style="--c:var(--green)">
+    <div class="ah"><span class="code">PR-04</span><span class="aname">地图 / 路线图底纹</span><span class="atag">图形资产</span></div>
+    <div class="ab">
+      <div class="spec">
+        <div class="kv"><b>用途：</b>走西口路线动画、三区地图点亮</div>
+        <div class="kv"><b>风格：</b>泛黄纸底 + 细红线 + 极简等高线</div>
+        <div class="kv"><b>注意：</b>行政区划需与真实一致，<b>建议直接用真实底图</b></div>
+      </div>
+      <div>
+        <div class="prompt">aged parchment paper texture with thin red route lines and minimal contour lines, antique map aesthetic, cream and gold tones, flat lay top view, high resolution, 16:9 horizontal, landscape orientation</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">4.4 图形与视觉规范（GF）· 3 项</h3>
+  <div class="grid3">
+    <div class="box" style="--c:var(--red)">
+      <h4>GF-01 色彩系统</h4>
+      <p><b>主色：</b>米白 #FAF8F3（背景）</p>
+      <p><b>强调：</b>砖红 #B3403C（关键词、标题）</p>
+      <p><b>辅助：</b>赭金 #A87510、靛蓝 #2F6FA8、墨绿 #3F7D4E</p>
+      <p><b>原则：</b>整体低饱和，只有关键词高饱和，形成跳色</p>
+    </div>
+    <div class="box" style="--c:var(--blue)">
+      <h4>GF-02 字幕规范</h4>
+      <p><b>主字体：</b>思源黑体 Medium</p>
+      <p><b>方言台词：</b>手写体 + 引号 + 浅黄底框</p>
+      <p><b>关键词：</b>放大 1.3 倍，砖红色，可加下划线</p>
+      <p><b>安全区：</b>横屏上下各留 8%，左右各留 15%</p>
+    </div>
+    <div class="box" style="--c:var(--purple)">
+      <h4>GF-03 动态图形</h4>
+      <p><b>线条：</b>手绘感细线，轻微抖动</p>
+      <p><b>转场：</b>硬切为主，重要节点用"纸片翻页"</p>
+      <p><b>数据：</b>计数器、条形、地图点亮，统一用米白底 + 红字</p>
+      <p><b>禁止：</b>花哨 3D 翻转、彩虹渐变、表情包</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5 视频提示词 ==================== -->
+<section id="s5">
+  <h2 class="sec"><span class="n">05</span>视频生成提示词包</h2>
+  <div class="sec-sub">VIDEO PROMPTS · 按镜头拆分，可直接投喂 Veo / 可灵 / 即梦</div>
+  <p class="lead">
+    每条提示词按 <b>主体 → 动作 → 环境 → 光线 → 镜头 → 质感 → 画幅</b> 七段式编写。另附通用负面词与参数建议。
+  </p>
+
+  <div class="vp" style="--c:var(--red)">
+    <div class="vph"><span class="vsn">VP-01</span><span class="vpt">略美摊老板 · 直视镜头</span><span class="vpd">SH01 · 5s · 中景</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">A Chinese man aged 60, thin, weathered face, dark blue jacket with cloth sleeve covers, plaid apron</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">He wipes the counter with a cloth, lifts the steamer lid, steam pours out, then looks up directly into the camera with a relaxed smile</div></div>
+    <div class="prow"><div class="pk">环境</div><div class="pv">A small shaomai breakfast stall on a street in Baotou Inner Mongolia, early morning</div></div>
+    <div class="prow"><div class="pk">光线</div><div class="pv">warm golden morning sunlight from the side, soft shadows</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">medium shot, handheld, slight slow push in, shallow depth of field</div></div>
+    <div class="prow"><div class="pk">质感</div><div class="pv">realistic documentary, 35mm film look, natural skin texture</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 5s · 24fps · motion strength 0.5</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">cartoon, distorted face, extra fingers, watermark, text artifacts, modern neon</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--gold)">
+    <div class="vph"><span class="vsn">VP-02</span><span class="vpt">东河老巷 · 时空推移</span><span class="vpd">SH02 · 6s · 全景</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">An old alley in Donghe district Baotou, grey brick walls, weathered wooden gate</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">Camera slowly tracks forward along the lane; an elderly man sits on a stool sorting vegetables; light shifts as clouds pass</div></div>
+    <div class="prow"><div class="pk">光线</div><div class="pv">warm afternoon side light, long shadows across the ground</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">wide shot, slow dolly forward at walking pace, steady</div></div>
+    <div class="prow"><div class="pk">质感</div><div class="pv">documentary photography, 35mm, subtle film grain</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 6s · 24fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">modern glass, cars, tourists, watermark, warping walls, unstable geometry</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--blue)">
+    <div class="vph"><span class="vsn">VP-03</span><span class="vpt">青山家属楼阳台 · 收衣服喊人</span><span class="vpd">SH03 · 5s · 中景</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">A Chinese woman aged 55, slightly plump, short curly hair, bright floral knit cardigan</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">She collects clothes from a drying line on a balcony, then leans over the railing and shouts cheerfully downward</div></div>
+    <div class="prow"><div class="pk">环境</div><div class="pv">1950s Soviet-style red brick residential building, cement stairs, hanging quilts</div></div>
+    <div class="prow"><div class="pk">光线</div><div class="pv">bright morning sunlight, clear</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">medium shot from below, slight handheld, natural movement</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 5s · 24fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">glamour makeup, fashion model, high-rise, distorted hands, watermark</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--green)">
+    <div class="vph"><span class="vsn">VP-04</span><span class="vpt">包钢高炉 · 蒸汽升腾</span><span class="vpd">SH04 · 8s · 大远景</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">A large steel plant in Baotou, blast furnaces, dense pipes, chimneys</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">Thick steam plumes rise slowly against a dusk sky; camera pushes in very slowly</div></div>
+    <div class="prow"><div class="pk">光线</div><div class="pv">dusk, cold blue sky with warm orange furnace glow, high contrast</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">extreme wide shot, slow push-in, ultra steady</div></div>
+    <div class="prow"><div class="pk">质感</div><div class="pv">cinematic industrial documentary, anamorphic feel</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 8s · 24fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">disaster, fire, explosion, black smoke pollution, chaotic crowd</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--purple)">
+    <div class="vph"><span class="vsn">VP-05</span><span class="vpt">老食堂圆桌 · 笑着说话</span><span class="vpd">SH04 · 6s · 中景</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">Four Chinese workers in their 50s, in blue work uniforms, sitting around a round table</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">They eat from enamel bowls, laugh, one gestures while speaking, steam rises from food</div></div>
+    <div class="prow"><div class="pk">环境</div><div class="pv">old factory canteen, white tiled walls, 1980s Chinese setting</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">medium shot, slightly low angle, subtle handheld</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 6s · 24fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">modern restaurant, plastic chairs, brand packaging, distorted faces</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--orange)">
+    <div class="vph"><span class="vsn">VP-06</span><span class="vpt">地图点亮 + 人口计数</span><span class="vpd">SH05 · 10s · 图表动画</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">An infographic map of Baotou city districts on a cream paper background</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">Three districts light up sequentially in red, each with a small speech bubble icon; a large counter rolls from 80,000 to over 1,000,000</div></div>
+    <div class="prow"><div class="pk">风格</div><div class="pv">clean editorial data visualization, minimal, red and gold accents</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">locked overhead flat lay, static</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 10s · 30fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">3D bevel effects, rainbow gradient, glitch, unreadable numbers</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--cyan)">
+    <div class="vph"><span class="vsn">VP-07</span><span class="vpt">三流汇一河 · 水墨</span><span class="vpd">SH06 · 8s · 概念镜头</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">Three separate streams of ink-wash water flowing on a blank paper surface</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">The three streams gradually merge into one wide river, ink spreads softly, particles settle</div></div>
+    <div class="prow"><div class="pk">风格</div><div class="pv">traditional Chinese ink wash animation, minimal, controlled fluid motion</div></div>
+    <div class="prow"><div class="pk">光线</div><div class="pv">soft even light, no harsh shadows</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">overhead flat lay, locked, very slow zoom out</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 8s · 24fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">realistic ocean, waves crashing, photo, water splash, 3D render</div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--red)">
+    <div class="vph"><span class="vsn">VP-08</span><span class="vpt">双语招牌特写 · 实拍提示</span><span class="vpd">SH06 · 4s · 特写</span></div>
+    <div class="prow"><div class="pk">说明</div><div class="pv">⚠️ 此镜<b>建议实拍</b>。如必须生成，仅用于氛围垫底，不可让文字清晰可读（避免蒙文错字）</div></div>
+    <div class="prow"><div class="pk">提示词</div><div class="pv">close-up of an outdoor street sign with Chinese characters and traditional Mongolian script, warm dusk light, shallow depth of field, shallow focus with slight bokeh, documentary, 16:9</div></div>
+    <div class="prow"><div class="pk">后期</div><div class="pv">生成后必须叠真实招牌实拍或做虚化处理，<b>确保屏幕不出现可辨认的错误文字</b></div></div>
+  </div>
+
+  <div class="vp" style="--c:var(--gold)">
+    <div class="vph"><span class="vsn">VP-09</span><span class="vpt">黄河包头段 · 航拍后拉</span><span class="vpd">SH06 · 10s · 结尾</span></div>
+    <div class="prow"><div class="pk">主体</div><div class="pv">The Yellow River flowing past Baotou city, distant skyline and mountains</div></div>
+    <div class="prow"><div class="pk">动作</div><div class="pv">Slow powerful camera pull-back and slight rise, river shimmering, thin haze drifting</div></div>
+    <div class="prow"><div class="pk">光线</div><div class="pv">golden hour, warm amber light, atmospheric haze</div></div>
+    <div class="prow"><div class="pk">镜头</div><div class="pv">aerial extreme wide, smooth drone pull-out</div></div>
+    <div class="prow"><div class="pk">参数</div><div class="pv">16:9 · 10s · 24fps</div></div>
+    <div class="prow"><div class="pk">负面</div><div class="pv neg">polluted water, floating trash, storm, dramatic clouds, fast motion</div></div>
+  </div>
+
+  <h3 class="sub">5.1 通用参数建议</h3>
+  <div class="grid3">
+    <div class="box" style="--c:var(--blue)">
+      <h4>模型选择</h4>
+      <p><b>人物近景：</b>可灵 / 即梦（人物一致性较好）</p>
+      <p><b>大场景：</b>Veo / Sora（运镜稳定）</p>
+      <p><b>水墨 / 概念：</b>即梦 / Runway（风格化强）</p>
+      <p><b>图表动画：</b>建议 AE 制作，不用生成</p>
+    </div>
+    <div class="box" style="--c:var(--green)">
+      <h4>一致性控制</h4>
+      <p><b>人物：</b>用同一张参考图做图生视频，锁 seed</p>
+      <p><b>色彩：</b>统一套 LUT，米白 + 砖红</p>
+      <p><b>胶片感：</b>统一加 5% 颗粒</p>
+      <p><b>画幅：</b>全部 16:9 生成，避免裁切丢构图</p>
+    </div>
+    <div class="box" style="--c:var(--red)">
+      <h4>通用负面词</h4>
+      <p style="font-family:Consolas,monospace;font-size:11.5px;color:#8f4a45;line-height:1.75">
+        cartoon, anime, 3D render, plastic skin, oversaturated, watermark, logo, text artifacts, extra fingers, deformed hands, distorted faces, morphed geometry, blurry, low resolution, comic expression
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6 排期 ==================== -->
+<section id="s6">
+  <h2 class="sec"><span class="n">06</span>制作排期</h2>
+  <div class="sec-sub">SCHEDULE · 建议 12 个工作日</div>
+
+  <div class="gantt">
+    <div class="grow"><div class="gk">1. 资料复核</div><div class="gb">
+      <div class="gd" style="--c:var(--gold);flex:2">D1–D2</div><div class="gd empty" style="flex:10"></div></div></div>
+    <div class="grow"><div class="gk">2. 脚本定稿</div><div class="gb">
+      <div class="gd empty" style="flex:1"></div><div class="gd" style="--c:var(--red);flex:2">D2–D3</div><div class="gd empty" style="flex:9"></div></div></div>
+    <div class="grow"><div class="gk">3. 查找方言样本</div><div class="gb">
+      <div class="gd empty" style="flex:2"></div><div class="gd" style="--c:var(--purple);flex:3">D3–D5</div><div class="gd empty" style="flex:7"></div></div></div>
+    <div class="grow"><div class="gk">4. 美术资产生成</div><div class="gb">
+      <div class="gd empty" style="flex:3"></div><div class="gd" style="--c:var(--blue);flex:5">D4–D8</div><div class="gd empty" style="flex:4"></div></div></div>
+    <div class="grow"><div class="gk">5. 实拍（4 处）</div><div class="gb">
+      <div class="gd empty" style="flex:4"></div><div class="gd" style="--c:var(--green);flex:3">D5–D7</div><div class="gd empty" style="flex:5"></div></div></div>
+    <div class="grow"><div class="gk">6. 视频生成</div><div class="gb">
+      <div class="gd empty" style="flex:5"></div><div class="gd" style="--c:var(--orange);flex:4">D6–D9</div><div class="gd empty" style="flex:3"></div></div></div>
+    <div class="grow"><div class="gk">7. 配音录制</div><div class="gb">
+      <div class="gd empty" style="flex:7"></div><div class="gd" style="--c:var(--purple);flex:2">D8–D9</div><div class="gd empty" style="flex:3"></div></div></div>
+    <div class="grow"><div class="gk">8. 剪辑与调色</div><div class="gb">
+      <div class="gd empty" style="flex:8"></div><div class="gd" style="--c:var(--red);flex:3">D9–D11</div><div class="gd empty" style="flex:1"></div></div></div>
+    <div class="grow"><div class="gk">9. 审核与交付</div><div class="gb">
+      <div class="gd empty" style="flex:10"></div><div class="gd" style="--c:var(--gold);flex:2">D11–D12</div></div></div>
+  </div>
+
+  <h3 class="sub">6.1 人力与分工建议</h3>
+  <table class="tb">
+    <tr><th style="width:130px">角色</th><th>职责</th><th style="width:110px">投入</th></tr>
+    <tr><td>编导 / 策划</td><td>脚本定稿、史料核查、统筹进度</td><td>全程，约 12 天</td></tr>
+    <tr><td>美术 / AIGC 生成</td><td>16 项实体资产 + 3 项图形规范 + 9 组视频提示词执行</td><td>D4–D9，约 6 天</td></tr>
+    <tr><td>摄影 / 实拍</td><td>4 处实景拍摄（东河、青山、昆区、招牌）</td><td>D5–D7，约 3 天</td></tr>
+    <tr><td>方言配音顾问</td><td>提供三地方言样本、校准发音</td><td>D3–D6，约 4 天</td></tr>
+    <tr><td>后期剪辑</td><td>剪辑、调色、字幕、音效</td><td>D9–D11，约 3 天</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 7 风险与验收 ==================== -->
+<section id="s7">
+  <h2 class="sec"><span class="n">07</span>风险控制与验收标准</h2>
+  <div class="sec-sub">RISK CONTROL &amp; ACCEPTANCE</div>
+
+  <h3 class="sub">7.1 风险清单</h3>
+  <div class="risk">
+    <div class="rk" style="--lv:var(--red)">
+      <div class="rh"><span class="rn">R1 方言不地道</span><span class="lvl">高风险</span></div>
+      <p><b>风险：</b>AI 生成的方言配音没有本地味儿，本地观众一听就出戏。</p>
+      <p><b>对策：</b>优先找东河、青山、昆区各一位本地人录真声；AI 配音仅作为兜底，且必须由本地顾问审核。</p>
+    </div>
+    <div class="rk" style="--lv:var(--red)">
+      <div class="rh"><span class="rn">R2 史料数据被挑错</span><span class="lvl">高风险</span></div>
+      <p><b>风险：</b>"8 万人""100 多万""5 个苏援项目"等数字口径不一。</p>
+      <p><b>对策：</b>统一标注"据地方志资料"，对易混点（如"156 项全在包头"）逐一核对，必要时做字幕脚注。</p>
+    </div>
+    <div class="rk" style="--lv:var(--gold)">
+      <div class="rh"><span class="rn">R3 刻板印象翻车</span><span class="lvl">中风险</span></div>
+      <p><b>风险：</b>把东北话、山西话、河北话做成"搞笑口音"。</p>
+      <p><b>对策：</b>所有台词禁止贬损性描述；结尾加"没有谁的话更标准，只有谁先来"。</p>
+    </div>
+    <div class="rk" style="--lv:var(--gold)">
+      <div class="rh"><span class="rn">R4 生成画面与史料不符</span><span class="lvl">中风险</span></div>
+      <p><b>风险：</b>1950 年代场景出现现代元素，或建筑形制错误。</p>
+      <p><b>对策：</b>每帧生成后逐项检查时代道具；关键场景优先实拍。</p>
+    </div>
+    <div class="rk" style="--lv:var(--gold)">
+      <div class="rh"><span class="rn">R5 蒙古文错字</span><span class="lvl">中风险</span></div>
+      <p><b>风险：</b>AIGC 生成的蒙古文几乎必有错字，会引发不满。</p>
+      <p><b>对策：</b>招牌镜头必须实拍；生成画面中的文字一律虚化或遮挡。</p>
+    </div>
+    <div class="rk" style="--lv:var(--green)">
+      <div class="rh"><span class="rn">R6 人物一致性</span><span class="lvl">低风险</span></div>
+      <p><b>风险：</b>同一角色在不同镜头里长相不一。</p>
+      <p><b>对策：</b>锁 seed + 图生视频，先出定妆图再逐镜生成。</p>
+    </div>
+  </div>
+
+  <h3 class="sub">7.2 验收标准（Checklist）</h3>
+  <ul class="chk">
+    <li>时长落在 <b>3′30″–4′30″</b> 区间，且前 3 秒即出现钩子</li>
+    <li>四个方言角色全部有真实音频样本，<b>并经本地人确认"像"</b></li>
+    <li>所有数据与年份已逐条对照官方/地方志资料复核，无口径冲突</li>
+    <li>画面中<b>不出现可辨认的错误蒙古文</b></li>
+    <li>全片<b>不出现</b>贬损任何地区口音的表达</li>
+    <li>字幕无错别字，关键词高亮一致，横屏安全区内无裁切</li>
+    <li>结尾四句已被放慢处理，音乐收尾干净</li>
+    <li>交付：成片 MP4、封面 3 张、SRT 字幕、3 条横屏切片</li>
+  </ul>
+
+  <h3 class="sub">7.3 项目关联文件</h3>
+  <table class="tb">
+    <tr><th style="width:150px">文件</th><th>说明</th></tr>
+    <tr><td><a href="剧本-包头三种方言.html">剧本-包头三种方言.html</a></td><td>本项目的 V1 剧本（旁白、分镜、配音表、素材清单），本立项书在其基础上扩展</td></tr>
+    <tr><td><a href="包头AIGC科普视频选题库.html">包头AIGC科普视频选题库.html</a></td><td>58 个选题总库，本项目对应 24 号</td></tr>
+  </table>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    包头 AIGC 科普短片《包头三种方言》项目立项书 · V1.0<br>
+    项目编号 BT-AIGC-024 · 3′55″ · 6 主镜 · 19 项美术资产 · 9 组视频提示词<br>
+    需要我继续拆成 <b>拍摄通告单</b> 或 <b>逐镜 AI 生成任务表</b>，说一声。
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>

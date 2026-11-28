@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宣传片执行规范 V3｜包头三种方言</title>
+<style>
+  :root{
+    --bg:#faf8f3; --card:#ffffff; --line:#e3dccd; --line2:#d5cab2;
+    --txt:#2b2a26; --sub:#575244; --dim:#8c8574;
+    --red:#b3403c; --gold:#a87510; --blue:#2f6fa8; --green:#3f7d4e;
+    --purple:#7a5aa6; --orange:#b8632a; --cyan:#2b7d84;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    line-height:1.78;padding-bottom:70px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(170deg,#fdfbf6,#f5efe1 60%,#eee5d4);
+    border-bottom:2px solid var(--line2);padding:44px 0 32px}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--red);
+    border:1px solid #e3c4bd;background:#fdf2f0;border-radius:4px;padding:4px 13px;margin-bottom:15px;font-weight:700}
+  h1{font-size:32px;font-weight:800;line-height:1.32;margin-bottom:10px}
+  h1 em{font-style:normal;color:var(--red)}
+  .intro{font-size:15px;color:var(--sub);margin-bottom:22px;max-width:900px;line-height:1.85}
+  .intro b{color:var(--txt)}
+  .doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .doc-meta div{font-size:12.8px;color:var(--sub)}
+  .doc-meta div b{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:2px;font-weight:600}
+  .doc-meta div span{font-weight:700;color:var(--txt)}
+
+  .anchors{position:sticky;top:0;z-index:70;background:rgba(250,248,243,.97);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:9px 0;
+    box-shadow:0 2px 10px rgba(120,100,70,.06)}
+  .anchors .wrap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+  .anchors .wrap::-webkit-scrollbar{height:4px}
+  .anchors .wrap::-webkit-scrollbar-thumb{background:#d8cfba;border-radius:9px}
+  .anchors a{flex:none;font-size:12.5px;color:var(--sub);border:1px solid var(--line2);
+    background:#fff;border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.16s}
+  .anchors a:hover{background:#fdf8ec;border-color:var(--gold);color:var(--gold);text-decoration:none}
+
+  section{padding-top:42px;scroll-margin-top:62px}
+  h2.sec{font-size:21px;font-weight:800;display:flex;align-items:center;gap:11px;
+    padding-bottom:11px;margin-bottom:6px;border-bottom:2px solid var(--line2)}
+  h2.sec .n{font-family:Georgia,serif;font-size:13px;color:#fff;background:var(--red);
+    min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border-radius:7px;flex:none;font-weight:700;padding:0 6px}
+  .sec-sub{color:var(--dim);font-size:12.5px;margin-bottom:18px}
+  h3.sub{font-size:15px;font-weight:800;margin:24px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+  .lead{color:var(--sub);font-size:13.8px;margin-bottom:14px}
+
+  .note{font-size:12.5px;color:var(--sub);background:#f4f8f3;border-left:3px solid var(--green);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .note b{color:var(--green)}
+  .warn{font-size:12.5px;color:var(--sub);background:#fdf7ec;border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .warn b{color:var(--gold)}
+  .danger{font-size:12.5px;color:var(--sub);background:#fdf2f0;border-left:3px solid var(--red);
+    border-radius:0 6px 6px 0;padding:9px 12px;line-height:1.75;margin:10px 0}
+  .danger b{color:var(--red)}
+
+  .tbl-wrap{overflow-x:auto;border-radius:10px}
+  table.tb{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.tb th{background:#fbf8f1;text-align:left;padding:9px 11px;font-size:11.5px;
+    color:var(--dim);font-weight:700;border-bottom:1px solid var(--line2)}
+  table.tb td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top;line-height:1.65}
+  table.tb tr:last-child td{border-bottom:none}
+  table.tb td:first-child{color:var(--txt);font-weight:700}
+  table.tb td b{color:var(--red)}
+  .ok{color:var(--green);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+
+  /* 资产替换卡 */
+  .swap{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:12px;overflow:hidden;
+    box-shadow:0 1px 3px rgba(120,100,70,.05)}
+  .swap .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 15px;
+    background:linear-gradient(90deg,#fdf2f0,#fbf8f1);border-bottom:1px solid var(--line)}
+  .swap .no1{font-family:Consolas,monospace;font-size:11.5px;font-weight:700;color:#fff;
+    background:var(--red);border-radius:4px;padding:1px 8px}
+  .swap .st{font-size:14px;font-weight:800;flex:1;min-width:140px}
+  .swap .risk{font-size:10.5px;font-weight:700;color:#fff;background:var(--red);border-radius:4px;padding:1px 8px}
+  .swap .sb{display:grid;gap:0}
+  @media(min-width:820px){ .swap .sb{grid-template-columns:1fr 1fr} }
+  .swap .cell{padding:11px 15px;font-size:12.6px;color:var(--sub);line-height:1.72;border-bottom:1px solid var(--line)}
+  .swap .cell b{color:var(--txt)}
+  .swap .cell.old{background:#fdf7f6}
+  .swap .cell.new{background:#f6faf6}
+  .swap .cell .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-bottom:4px;display:block}
+  .swap .cell.old .lbl{color:var(--red)}
+  .swap .cell.new .lbl{color:var(--green)}
+  .swap .prompt{grid-column:1/-1;background:#f7f5ef;padding:9px 15px;font-size:11.5px;
+    line-height:1.7;color:#5b5648;font-family:Consolas,monospace;border-bottom:1px solid var(--line)}
+  .swap .prompt b{color:var(--purple);font-family:inherit}
+
+  /* 韵脚卡片 */
+  .rhyme{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);
+    border-radius:0 11px 11px 0;padding:14px 18px;margin-bottom:11px}
+  .rhyme .rh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+  .rhyme .rn{font-family:Georgia,serif;font-size:11px;font-weight:700;background:var(--gold);color:#fff;border-radius:4px;padding:1px 8px}
+  .rhyme .rt{font-size:13px;font-weight:800;color:var(--gold)}
+  .rhyme .voline{font-size:14.5px;color:#26241f;line-height:1.85;
+    background:#fdfaf4;border-left:3px solid #ecdfc2;border-radius:0 6px 6px 0;padding:8px 12px;margin-bottom:6px}
+  .rhyme .voline b{color:var(--red)}
+  .rhyme .ansline{font-size:14.5px;color:#26241f;line-height:1.85;
+    background:#eef5ef;border-left:3px solid #bcd8c2;border-radius:0 6px 6px 0;padding:8px 12px}
+  .rhyme .ansline b{color:var(--green)}
+  .rhyme .role{font-size:11px;color:var(--dim);margin-top:5px}
+  .rhyme .tip{font-size:11.8px;color:var(--sub);margin-top:6px;line-height:1.7;padding-left:10px;border-left:2px dotted var(--line2)}
+
+  /* 色调板 */
+  .pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+  .sw{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .sw .chip{height:52px}
+  .sw .inf{padding:7px 10px;font-size:11.5px;line-height:1.55}
+  .sw .inf b{display:block;font-size:12px;color:var(--txt)}
+  .sw .inf span{color:var(--dim);font-family:Consolas,monospace;font-size:10.5px}
+
+  footer{text-align:center;color:var(--dim);font-size:12px;margin-top:36px;padding-top:18px;
+    border-top:1px solid var(--line);line-height:1.95}
+  #toTop{position:fixed;right:20px;bottom:22px;z-index:95;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line2);background:#fff;color:var(--red);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(120,100,70,.18);
+    transition:.2s;opacity:0;pointer-events:none;transform:translateY(10px)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toTop:hover{background:var(--red);color:#fff}
+  @media(max-width:700px){ h1{font-size:22px} .intro{font-size:13.5px} }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap">
+    <div class="badge">PRODUCTION SPEC · V3 · 品牌安全 + 低饱和 + 押韵梗</div>
+    <h1>《包头三种方言》<em>宣传片执行规范</em></h1>
+    <p class="intro">
+      这一版是把项目从「内容短片」升级成「<b>可安全投播的宣传片</b>」。三条硬约束：<br>
+      <b>①</b> <b>文旅景点、地标建筑可以出现</b>（它们是城市公共景观，拍出来反而是加分项）；<b>但不出现任何商标</b>——企业 logo、品牌名、有辨识度的商号招牌、带企业字样的墙体和设备；<br>
+      <b>②</b> 视觉走<b>低饱和</b>，安静、耐看、有质感；<br>
+      <b>③</b> 语气<b>轻微搞笑</b>，用<b>旁白起头 + 角色接梗</b>的押韵顺口溜做记忆点。
+    </p>
+    <div class="doc-meta">
+      <div><b>项目编号</b><span>BT-AIGC-024</span></div>
+      <div><b>画幅</b><span>16:9 横屏</span></div>
+      <div><b>视觉基调</b><span>低饱和 · 暖灰</span></div>
+      <div><b>语气</b><span>轻微搞笑 · 押韵</span></div>
+      <div><b>商标风险</b><span>零商标 · 景点可拍</span></div>
+      <div><b>日常场景</b><span>保留</span></div>
+      <div><b>版本</b><span>V3.0</span></div>
+      <div><b>日期</b><span>2026-10-17</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#s1">① 三条硬约束</a>
+    <a href="#s2">② 商标规避方案</a>
+    <a href="#s3">③ 低饱和调色规范</a>
+    <a href="#s4">④ 押韵梗库</a>
+    <a href="#s5">⑤ 讽刺尺度红线</a>
+    <a href="#s6">⑥ AIGC 负面词</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2 class="sec"><span class="n">1</span>三条硬约束</h2>
+  <div class="sec-sub">HARD CONSTRAINTS · 违反任何一条，片子需要重做</div>
+
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:120px">约束</th><th>具体要求</th><th style="width:180px">为什么</th></tr>
+    <tr>
+      <td>① 景点可拍 · 商标不可拍</td>
+      <td><b>可以出现：</b>景区、地标建筑、城市公共景观、博物馆外观、寺庙、公园、河流、老街。<br>
+          <b>不可以出现：</b>企业 logo、品牌名、商标、有辨识度的商号招牌、厂区门牌上的企业名称、设备上的厂标、带企业字样的墙体标牌。</td>
+      <td>公共景观属于城市，拍到是加分；商标属于企业资产，拍到就是侵权风险。</td>
+    </tr>
+    <tr>
+      <td>② 低饱和</td>
+      <td>整体降饱和约 35–45%，以暖灰、米白、陶土色为主。只有关键词和少量"记忆点"保留饱和色。</td>
+      <td>低饱和有质感、耐看、显高级，也天然弱化"商业广告感"。</td>
+    </tr>
+    <tr>
+      <td>③ 轻微搞笑</td>
+      <td>用押韵顺口溜做记忆点，<b>旁白起头，角色接梗</b>。分寸在"会心一笑"，不在"哈哈大笑"。</td>
+      <td>方言题材天生带喜感，但过度就变刻板印象。</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="danger">
+    <b>最重要的一条判断标准：</b>如果一帧画面里出现了<b>能读到企业名字、品牌名、商标图案</b>的东西——就<b>不能过</b>。
+    但如果是<b>景点、建筑、街景本身</b>（哪怕一眼认得出是哪儿）——<b>可以过，而且是加分项</b>。
+  </div>
+
+  <div class="note">
+    <b>保留什么：</b>稍美摊、老巷子、家属楼、阳台、出租车、菜市场、厂区外景、河岸、博物馆、寺庙——<b>全部可以用</b>。唯一要做的是：把镜头里那些<b>带字的牌子</b>避掉。
+  </div>
+
+  <h3 class="sub">2.1 商标规避的四个具体动作</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:130px">动作</th><th>怎么做</th><th>例子</th></tr>
+    <tr><td>挪机位</td><td>把牌子挪出画框，或换一个角度让它不朝镜头</td><td>厂房外墙有企业名 → 从侧面拍，只拍到管道和结构</td></tr>
+    <tr><td>虚化</td><td>浅景深或后期模糊，让文字不可辨认</td><td>小吃店招牌 → 焦点放在人身上，招牌自然糊掉</td></tr>
+    <tr><td>遮掉 / 改掉</td><td>用道具、布、后期修补遮住，或改为无字版本</td><td>设备上的厂标 → 后期修掉，留一个干净的面板</td></tr>
+    <tr><td>换物件</td><td>如果位置太核心，直接换一个没有商标的同类物件</td><td>"某某牌"工作证 → 换成一块磨光的工作牌背面</td></tr>
+  </table>
+  </div>
+
+  <div class="warn">
+    <b>判断"标志性商标"的方法：</b>把画面截一张图给别人看，如果他能说出"这是某某公司的"——那就是商标，必须处理。
+    如果他说"这是某某景区 / 这是老城区"——没问题。<b>能被叫出企业名的，才要躲。</b>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2 class="sec"><span class="n">2</span>商标规避方案</h2>
+  <div class="sec-sub">TRADEMARK AVOIDANCE · 景点放开，商标躲开</div>
+
+  <p class="lead">
+    按最新口径，<b>文旅景点和地标建筑全部放开</b>——五当召、赛汗塔拉、南海湿地、美岱召、包钢高炉、博物馆用不了再替换。
+    <b>唯一要做的是：把画面里那些"带企业名字和商标的牌子"处理掉。</b>
+  </p>
+
+  <h3 class="sub">2.1 可以放心用的（原来被误禁的）</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:160px">场景</th><th style="width:80px">状态</th><th>使用建议</th></tr>
+    <tr><td>五当召、美岱召、昆都仑召</td><td class="ok">可用</td><td>建筑、经堂、白墙、金顶都可拍。<b>注意</b>：殿内佛像前常有"某某功德碑"石刻，避开带字的碑</td></tr>
+    <tr><td>赛汗塔拉城中草原</td><td class="ok">可用</td><td>草原、树林、步道、敖包都好。避开园内商业摊位的招牌</td></tr>
+    <tr><td>南海湿地 / 黄河段</td><td class="ok">可用</td><td>水面、芦苇、候鸟、岸边栈道都可以</td></tr>
+    <tr><td>包钢厂区外景、高炉</td><td class="ok">可用</td><td>高炉、管道、蒸汽剪影都可以拍。<b>唯一要躲的是墙面上的企业全称标牌和设备上的厂标</b></td></tr>
+    <tr><td>北方兵器城</td><td class="ok">可用</td><td>火炮、坦克、户外展品都可以。<b>注意</b>：展品旁铭牌上的生产厂名要避开</td></tr>
+    <tr><td>博物馆、美术馆外观</td><td class="ok">可用</td><td>建筑外部造型是加分项（城市气质），内部展签避开</td></tr>
+    <tr><td>老街、老巷、家属楼</td><td class="ok">可用</td><td>无条件可用，这是全片的主场景</td></tr>
+  </table>
+  </div>
+
+  <h3 class="sub">2.2 需要处理的（商标）</h3>
+
+  <div class="swap">
+    <div class="sh"><span class="no1">01</span><span class="st">包钢厂区里的企业标牌</span><span class="risk">高风险 · 企业名称</span></div>
+    <div class="sb">
+      <div class="cell old"><span class="lbl">画面里会出现的</span>
+        厂区建筑墙面上的企业全称标牌、"某某集团"字样的门头、设备上的厂标铭牌。<br>
+        <b>这才是真正要躲的东西</b>——不是建筑本身。
+      </div>
+      <div class="cell new"><span class="lbl">处理方式</span>
+        <b>建筑照常拍。</b>机位注意：<br>
+        · 拍高炉、管道、蒸汽 —— <b>从侧面或低角度</b>，避开正墙的标牌<br>
+        · 如果标牌入了画 —— 后期<b>修掉或用景深虚化</b><br>
+        · 需要"人的细节"时 —— 补一个<b>无字工作牌背面</b>的特写
+      </div>
+      <div class="prompt"><b>AIGC 提示词（补拍细节）：</b>
+close-up of a worn enamel mug on a wooden table, chipped rim, faded paint, no text or logo visible, soft window light, shallow depth of field, muted desaturated tones, film grain, 16:9 horizontal</div>
+    </div>
+  </div>
+
+  <div class="swap">
+    <div class="sh"><span class="no1">02</span><span class="st">稍美摊 / 老字号店招</span><span class="risk">高风险 · 商号商标</span></div>
+    <div class="sb">
+      <div class="cell old"><span class="lbl">问题在哪</span>
+        "德兴源"这类老字号是<b>注册商号</b>，招牌上的字号、字体、配色都可能有商标权。
+      </div>
+      <div class="cell new"><span class="lbl">处理方式</span>
+        <b>摊子照拍，招牌躲开。</b><br>
+        · 拍<b>锅、笼屉、桌子、塑料凳、蒸汽</b>——这些才是"生活感"的来源<br>
+        · 招牌<b>不出画框或后期虚化</b><br>
+        · 台词不提任何店名，只说"这家摊子"
+      </div>
+      <div class="prompt"><b>AIGC 提示词：</b>
+small roadside breakfast stall in northern China, large iron pot and stacked bamboo steamers, plain wooden tables and plastic stools, steam rising, early morning light, muted desaturated tones, no visible signage or text, 16:9 horizontal</div>
+    </div>
+  </div>
+
+  <div class="swap">
+    <div class="sh"><span class="no1">03</span><span class="st">双语招牌（汉字 + 蒙古文）</span><span class="risk">中风险 · 文字错字 + 店招</span></div>
+    <div class="sb">
+      <div class="cell old"><span class="lbl">问题在哪</span>
+        ① AIGC 生成蒙古文<b>几乎必有错字</b>，在本地人眼里是硬伤；<br>
+        ② 具体店招本身是商号。
+      </div>
+      <div class="cell new"><span class="lbl">处理方式</span>
+        <b>不生成文字。</b>用<b>声音</b>体现多语言：三句不同方言叠着说。<br>
+        如果确实需要"多语言"的视觉证据，拍<b>手写记账本</b>的特写（字迹模糊化处理）。
+      </div>
+      <div class="prompt"><b>AIGC 提示词：</b>
+close-up of a handwritten notebook page with pencil scribbles, blurred illegible writing, worn paper, warm dim light, extremely shallow depth of field, muted warm grey tones, 16:9 horizontal</div>
+    </div>
+  </div>
+
+  <div class="swap">
+    <div class="sh"><span class="no1">04</span><span class="st">街头品牌店 / 连锁店 / 广告牌</span><span class="risk">高风险 · 明确商标</span></div>
+    <div class="sb">
+      <div class="cell old"><span class="lbl">问题在哪</span>
+        取景街景时，背景里很可能扫到<b>连锁品牌门头、广告牌、车身广告</b>。
+      </div>
+      <div class="cell new"><span class="lbl">处理方式</span>
+        · 拍摄前先勘景，把有品牌的位置<b>标在地图上</b><br>
+        · 构图时用建筑、树木、人物<b>挡住背景品牌</b><br>
+        · 实在躲不开的，后期<b>逐帧修补</b>（这条要预留后期工时）
+      </div>
+      <div class="prompt"><b>提示：</b>街景空镜尽量选<b>背街小巷</b>而非商业主干道，品牌密度低得多</div>
+    </div>
+  </div>
+
+  <div class="swap">
+    <div class="sh"><span class="no1">05</span><span class="st">车辆品牌 / 车牌</span><span class="risk">中风险 · 商标 + 隐私</span></div>
+    <div class="sb">
+      <div class="cell old"><span class="lbl">问题在哪</span>
+        出租车内景会拍到车标、计价器品牌、车牌号。
+      </div>
+      <div class="cell new"><span class="lbl">处理方式</span>
+        · 车内机位避开方向盘车标<br>
+        · 车牌<b>后期全部模糊</b>（既是商标也是隐私）<br>
+        · 计价器画面模糊处理
+      </div>
+      <div class="prompt"><b>提示：</b>可以用<b>无标识的白色小摆件</b>替代仪表台上的品牌logo区域</div>
+    </div>
+  </div>
+
+  <div class="swap">
+    <div class="sh"><span class="no1">06</span><span class="st">人物服装上的 logo</span><span class="risk">低风险 · 但容易忽略</span></div>
+    <div class="sb">
+      <div class="cell old"><span class="lbl">问题在哪</span>
+        演员穿的衣服胸口常有<b>品牌 logo</b>，尤其是运动服、夹克。
+      </div>
+      <div class="cell new"><span class="lbl">处理方式</span>
+        · 服装组<b>提前检查</b>：领口、胸口、袖口、帽子<br>
+        · 选<b>纯色、无标识</b>的衣服<br>
+        · 工装、老式夹克、白背心都很好，天然无 logo
+      </div>
+      <div class="prompt"><b>提示：</b>这比后期修图省事一百倍——开机前看一眼就行</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>一句话总结：</b>镜头里的<b>建筑、风景、人物、生活物件</b> —— 全部放开拍；
+    镜头里的<b>字和标志</b> —— 一律处理掉。这个界限清楚之后，创作空间反而更大了。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2 class="sec"><span class="n">3</span>低饱和调色规范</h2>
+  <div class="sec-sub">COLOR GRADE · 降饱和，但别降成黑白</div>
+
+  <h3 class="sub">3.1 主色板</h3>
+  <div class="pal">
+    <div class="sw"><div class="chip" style="background:#d9d2c5"></div><div class="inf"><b>暖灰</b><span>#D9D2C5</span>主背景</div></div>
+    <div class="sw"><div class="chip" style="background:#c4b8a5"></div><div class="inf"><b>燕麦</b><span>#C4B8A5</span>墙面 / 纸</div></div>
+    <div class="sw"><div class="chip" style="background:#a99a86"></div><div class="inf"><b>陶土</b><span>#A99A86</span>中间调</div></div>
+    <div class="sw"><div class="chip" style="background:#6b6154"></div><div class="inf"><b>深褐</b><span>#6B6154</span>阴影</div></div>
+    <div class="sw"><div class="chip" style="background:#8c9a92"></div><div class="inf"><b>灰绿</b><span>#8C9A92</span>点缀</div></div>
+    <div class="sw"><div class="chip" style="background:#b8735a"></div><div class="inf"><b>砖红</b><span>#B8735A</span><b style="color:#b3403c">唯一强调色</b></div></div>
+  </div>
+
+  <div class="warn">
+    <b>低饱和不是只降饱和度。</b>很多人调低饱和后画面发灰、发脏。正确的做法是：<b>降饱和 35–45%，同时把对比度和中间调稍稍提亮</b>，保留一点暖调。目标是"旧照片洗过一遍"的质感，不是"阴天"。
+  </div>
+
+  <h3 class="sub">3.2 具体参数建议</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:130px">参数</th><th>建议值</th><th>说明</th></tr>
+    <tr><td>饱和度</td><td><b>−35% ~ −45%</b></td><td>全片统一，不要一段高一段低</td></tr>
+    <tr><td>对比度</td><td>+5% ~ +10%</td><td>降饱和后要补一点对比，否则发灰</td></tr>
+    <tr><td>高光</td><td>−10</td><td>压高光，避免过曝抢眼</td></tr>
+    <tr><td>阴影</td><td>+15</td><td>提阴影，保留暗部细节</td></tr>
+    <tr><td>色温</td><td>偏暖 +300K</td><td>整体暖调，符合"生活感"</td></tr>
+    <tr><td>颗粒</td><td>5%</td><td>胶片颗粒，去数码感</td></tr>
+    <tr><td>暗角</td><td>轻微 −15</td><td>视觉聚焦，别太重</td></tr>
+  </table>
+  </div>
+
+  <h3 class="sub">3.3 色调分段（暗线：从冷到暖）</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:110px">段落</th><th>基调</th><th>说明</th></tr>
+    <tr><td>开场 / 到站</td><td>冷灰蓝</td><td>陌生、疏离，小周"以为不对"</td></tr>
+    <tr><td>稍美摊</td><td>暖灰</td><td>蒸汽是画面里唯一的暖白</td></tr>
+    <tr><td>出租车上</td><td>偏黄的自然光</td><td>车窗外流动，人暖景冷</td></tr>
+    <tr><td>厂门口那段</td><td>冷调为主</td><td>情绪最低点，画面最冷</td></tr>
+    <tr><td>三人同桌到结尾</td><td>暖橙</td><td>钨丝灯色，巷子里的灯一盏盏亮</td></tr>
+  </table>
+  </div>
+  <div class="note">
+    <b>这条暗线很关键：</b>观众不会察觉，但情绪会被色调带着走。从冷到暖，正好对应"陌生 → 熟悉"的心理过程。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2 class="sec"><span class="n">4</span>押韵梗库（旁白起头 + 角色接梗）</h2>
+  <div class="sec-sub">RHYME BANK · 可直接用，也可改</div>
+
+  <p class="lead">
+    每一条都是 <b>旁白抛一句押韵 → 角色用方言接一句</b>的结构。
+    押韵用 <b>ao / iao</b>（"调、着、好、叫"）和 <b>an / ian</b>（"饭、看、干、办"）两组，普通话读起来顺口，方言念也不别扭。
+  </p>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R1</span><span class="rt">开场 · 建立"三种腔"</span></div>
+    <div class="voline"><b>旁白：</b>"都说包头的天，一刮风就黄；<br>可包头的话，<b>一句能分三样腔</b>。"</div>
+    <div class="ansline"><b>东河大爷（接）：</b>"坐哇，就好，<b>先吃再说</b>。"</div>
+    <div class="role">用在：片头 5 秒内，三句话把核心信息抛出来</div>
+    <div class="tip">"黄 / 腔"押 ang 韵，第二句的"三样腔"是钩子，观众会想"哪三样"。</div>
+  </div>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R2</span><span class="rt">东河区 · 短快往下砸</span></div>
+    <div class="voline"><b>旁白：</b>"东河人说话，短、快、往下砸；<br>一个字砸下来，<b>像钉钉子没商量</b>。"</div>
+    <div class="ansline"><b>东河大爷（接）：</b>"<b>就好</b>——这就叫好。"</div>
+    <div class="role">用在：东河段，解释入声的段落</div>
+    <div class="tip">"砸 / 商"押 a 韵（开口音），配木鱼音效，节奏感很强。"钉钉子"这个比喻比"入声"这个词好懂十倍。</div>
+  </div>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R3</span><span class="rt">青山区 · 儿化音上扬</span></div>
+    <div class="voline"><b>旁白：</b>"青山的调，尾音往上翘；<br>一句'<b>哪儿去呀</b>'，能把你问得没了招。"</div>
+    <div class="ansline"><b>青山阿姨（接）：</b>"<b>吃饭儿了没？</b>没吃来家吃！"</div>
+    <div class="role">用在：青山段</div>
+    <div class="tip">"翘 / 招"押 iao 韵。阿姨接梗用反问句，既有喜感又能体现"河北人热情好客"。</div>
+  </div>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R4</span><span class="rt">昆都仑区 · 东北平舌</span></div>
+    <div class="voline"><b>旁白：</b>"昆区的爷们儿，说话不带弯儿；<br>一开口就是——<b>'你咋才来呢'</b>。"</div>
+    <div class="ansline"><b>昆区大哥（接）：</b>"<b>这玩意儿贼好吃，整两口呗？</b>"</div>
+    <div class="role">用在：昆区段</div>
+    <div class="tip">"弯儿 / 呢"押 er/ne 韵（不过分严格，靠语气撑）。东北话的幽默感天生强，这句必须让演员自由发挥一下。</div>
+  </div>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R5</span><span class="rt">一个市三个调（核心记忆点）</span></div>
+    <div class="voline"><b>旁白：</b>"一个市，三个区，<b>三个调</b>；<br>一个山西，一个河北，<b>一个东北来报到</b>。"</div>
+    <div class="ansline"><b>三人（齐）：</b>"吃吧！"</div>
+    <div class="role">用在：三人同桌那段，全片情绪最高点</div>
+    <div class="tip">这是全片最该被记住的一句。建议做成<b>三行字幕同时砸下来</b>，配三声"咚"。三人齐说"吃吧"是不同的腔，会非常抓耳。</div>
+  </div>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R6</span><span class="rt">收尾 · 不煽情版</span></div>
+    <div class="voline"><b>旁白：</b>"这城不问你打哪儿来，<br>只问你——<b>明儿早上来不来</b>。"</div>
+    <div class="ansline"><b>贾大爷（接）：</b>"<b>明天早上还来不？给你留一屉。</b>"</div>
+    <div class="role">用在：结尾落点</div>
+    <div class="tip">"来 / 来"是回环不是严格押韵，但读起来极顺。<b>旁白的"明儿早上来不来"和大爷的"明天早上还来不"形成呼应</b>，这是整个片子最妙的一处。</div>
+  </div>
+
+  <div class="rhyme">
+    <div class="rh"><span class="rn">R7</span><span class="rt">备用 · 自嘲式（搞笑加强）</span></div>
+    <div class="voline"><b>旁白：</b>"外地人来了先懵三秒，<br>不是听不懂，是<b>不知道该用哪个耳朵听</b>。"</div>
+    <div class="ansline"><b>小周（接）：</b>"……<b>啊？</b>"</div>
+    <div class="role">用在：B4 或开场后第一个笑点</div>
+    <div class="tip">"秒 / 听"押 iao/ing（宽韵）。"不知道该用哪个耳朵听"是很强的笑点比喻，可以做成字幕卡单独停 1 秒。</div>
+  </div>
+
+  <div class="warn">
+    <b>押韵的使用纪律：</b>全片押韵梗<b>不超过 7 处</b>，平均 40 秒一个。押得太密会像快板，破坏低饱和的质感。<b>押韵负责"抓耳"，留白负责"高级"。</b>两者必须交替出现。
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2 class="sec"><span class="n">5</span>搞笑的分寸：三条红线</h2>
+  <div class="sec-sub">COMEDY BOUNDARY · 会心一笑，不是哄堂大笑</div>
+
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:140px">可以做</th><th style="width:140px">不能做</th><th>原因</th></tr>
+    <tr>
+      <td class="ok">自嘲"外地人听不懂"</td>
+      <td class="no">嘲笑某地方言"土"</td>
+      <td>自嘲是安全的，嘲笑别人是攻击性的</td>
+    </tr>
+    <tr>
+      <td class="ok">方言的音调差异当笑点（"往下砸""往上翘"）</td>
+      <td class="no">用方言说粗话、脏话</td>
+      <td>音调差异是"特征"，粗话是"贬低"</td>
+    </tr>
+    <tr>
+      <td class="ok">人物之间斗嘴、接梗、互相打趣</td>
+      <td class="no">把某个区/某种口音塑造成"low"</td>
+      <td>斗嘴是关系亲密的表现，划等级就是歧视</td>
+    </tr>
+    <tr>
+      <td class="ok">"一个市三个调"的荒诞感</td>
+      <td class="no">暗示"口音不统一所以城市不成熟"</td>
+      <td>荒诞感是卖点，后者是负面暗示</td>
+    </tr>
+    <tr>
+      <td class="ok">押韵顺口溜</td>
+      <td class="no">网络烂梗（"YYDS""绝绝子"）</td>
+      <td>烂梗三个月就过时，押韵不会</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="danger">
+    <b>最重要的一句：</b>这个片子的笑点应该让观众觉得"<b>这地方真有意思</b>"，而不是"<b>这地方真奇怪</b>"。
+    <br>判断方法：把片子放给一个<b>非包头人</b>看，如果他笑完说的是"<b>我想去趟包头</b>"，就对了；如果他说"<b>那边人好怪</b>"，就重写。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2 class="sec"><span class="n">6</span>AIGC 负面词总表</h2>
+  <div class="sec-sub">NEGATIVE PROMPTS · 每条提示词都要带上</div>
+
+  <p class="lead">为了确保"画面里不出现可辨认的商标文字"和"低饱和"，所有生成都要带下面这组负面词。可以直接复制粘贴。</p>
+
+  <div class="swap" style="border-left:4px solid var(--red)">
+    <div class="sh" style="background:#fdf2f0"><span class="no1">通用</span><span class="st">负面提示词（Negative Prompt）</span></div>
+    <div class="sb">
+      <div class="cell" style="grid-column:1/-1;background:#fdf7f6;font-family:Consolas,monospace;font-size:11.8px;line-height:1.85">
+        logo, brand name, trademark, company logo, brand logo on clothing, factory nameplate,<br>
+        corporate sign with readable text, shop sign with readable text, storefront with brand name,<br>
+        billboard with brand, license plate with readable numbers, price tag with numbers,<br>
+        readable Chinese characters, readable Mongolian script, any legible text,<br>
+        high saturation, vivid colors, neon, HDR, oversaturated sky, golden sunset cliche,<br>
+        cartoon, anime, 3D render, plastic skin, oversmooth,<br>
+        watermark, timestamp, stock photo look, lens flare heavy
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>负面词分两组：</b>一组管<b>商标</b>（logo、brand name、nameplate、readable text），一组管<b>低饱和</b>（high saturation、HDR、oversaturated sky）。
+    <b>地标类词已经删掉</b>——景点现在正常拍。低饱和宣传片最容易被生成的"过饱和夕阳""高清大蓝天"毁掉，加负面词比后期往回压更省事。
+  </div>
+
+  <h3 class="sub">6.1 正向词补充（每条都加）</h3>
+  <div class="swap" style="border-left:4px solid var(--green)">
+    <div class="sh" style="background:#f6faf6"><span class="no1">通用</span><span class="st">正向风格词（Positive Style）</span></div>
+    <div class="sb">
+      <div class="cell" style="grid-column:1/-1;background:#f6faf6;font-family:Consolas,monospace;font-size:11.8px;line-height:1.85">
+        muted desaturated color palette, warm grey and oatmeal tones, soft diffused natural light,<br>
+        low contrast, gentle film grain, documentary realism, candid everyday life,<br>
+        shallow depth of field, 16:9 horizontal, landscape orientation, <br>
+        quiet atmosphere, tactile textures, weathered surfaces, no visible signage
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>完整提示词模板：</b><span style="font-family:Consolas,monospace;font-size:11.5px">[主体] + [动作] + [环境] + muted desaturated color palette, warm grey tones, soft natural light, film grain, 16:9 horizontal, landscape orientation</span>
+  </div>
+
+  <h3 class="sub">6.2 与现有文件的关系</h3>
+  <div class="tbl-wrap">
+  <table class="tb">
+    <tr><th style="width:200px">文件</th><th>需要做的调整</th></tr>
+    <tr><td><a href="立项书-包头三种方言.html">立项书-包头三种方言.html</a></td><td><b>SC-03 包钢外景照常拍</b>（只需避开墙面企业标牌）；<b>SC-06 双语招牌</b>改为不生成文字；<b>GF-01 色彩系统</b>需按第 3 节更新为低饱和版</td></tr>
+    <tr><td><a href="剧本-反转结构-包头你到底算哪儿的人.html">剧本-反转结构版</a></td><td>第 5 节"可植入的城市元素清单"<b>全部保留可用</b>（包钢、钢铁大街都是景点/地名，不是商标）；押韵梗可嵌入 B1、B4、B6、B10</td></tr>
+    <tr><td><a href="剧本-故事版-一碗稍美三种口音.html">故事版</a></td><td>押韵梗可嵌入 S2、S5、S7；台词中不出现任何店名、品牌名</td></tr>
+    <tr><td><a href="剧本-包头三种方言.html">知识讲述版</a></td><td>包钢高炉可正常拍；只需确保画面里不出现可辨认的企业标牌和设备厂标</td></tr>
+    <tr><td><a href="项目总览与版本决策.html">项目总览与版本决策</a></td><td>各版本卡片补充"商标安全"评分维度</td></tr>
+  </table>
+  </div>
+
+  <div class="warn">
+    <b>下一步建议：</b>定稿版本之后，我可以直接把选定的那一版<b>全文重写一遍</b>——把商标类元素全部清理掉、押韵梗嵌进去、每一条 AIGC 提示词都补上低饱和风格词和负面词。<b>那样拿到的就是可以直接开机的版本。</b>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    《包头三种方言》宣传片执行规范 V3 · 品牌安全 / 低饱和 / 押韵梗<br>
+    项目编号 BT-AIGC-024 · 16:9 横屏 · 景点可拍 / 商标回避 · 会心一笑不哄堂大笑<br>
+    告诉我最终选哪一版，我把那一版整篇重写成可开机版本。
+  </div>
+</footer>
+
+<button id="toTop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if(location.hash){
+    var t = document.querySelector(location.hash);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 80);
+  }
+})();
+</script>
+</body>
+</html>
